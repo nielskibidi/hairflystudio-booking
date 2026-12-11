@@ -4,8 +4,30 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
-    return Inertia::render('Welcome');
+    return Inertia::render('Booking/SelectService');
 })->name('home');
+
+Route::prefix('booking')->group(function () {
+    Route::get('service', function () {
+        return Inertia::render('Booking/SelectService');
+    })->name('booking.service');
+
+    Route::get('barber', function () {
+        return Inertia::render('Booking/SelectBarber');
+    })->name('booking.barber');
+
+    Route::get('datetime', function () {
+        return Inertia::render('Booking/SelectDateTime');
+    })->name('booking.datetime');
+
+    Route::get('details', function () {
+        return Inertia::render('Booking/CustomerDetails');
+    })->name('booking.details');
+
+    Route::get('confirmation', function () {
+        return Inertia::render('Booking/Confirmation');
+    })->name('booking.confirmation');
+});
 
 Route::get('dashboard', function () {
     return Inertia::render('Dashboard');

@@ -12,14 +12,11 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Instrument Sans', ...defaultTheme.fontFamily.sans],
-            },
-            borderRadius: {
-                lg: 'var(--radius)',
-                md: 'calc(var(--radius) - 2px)',
-                sm: 'calc(var(--radius) - 4px)',
+                sans: ['Google Sans', 'ui-sans-serif', 'system-ui', ...defaultTheme.fontFamily.sans],
+                serif: ['Young Serif', 'Georgia', ...defaultTheme.fontFamily.serif],
             },
             colors: {
+                // shadcn base (existing components)
                 background: 'hsl(var(--background))',
                 foreground: 'hsl(var(--foreground))',
                 card: {
@@ -70,6 +67,41 @@ export default {
                     border: 'hsl(var(--sidebar-border))',
                     ring: 'hsl(var(--sidebar-ring))',
                 },
+                // hairflystudio design tokens (DESIGN.md)
+                espresso: '#2A1A12',
+                walnut: '#5B290C',
+                leather: '#82512F',
+                brass: '#B88A44',
+                linen: '#F6F0E8',
+                sand: '#E6D8C6',
+                paper: '#FFFBF5',
+                // status colors
+                success: '#4F7A4A',
+                error: '#A23B2A',
+            },
+            borderRadius: {
+                lg: 'var(--radius)',
+                md: 'calc(var(--radius) - 2px)',
+                sm: 'calc(var(--radius) - 4px)',
+                card: '12px',
+                chip: '10px',
+                pill: '9999px',
+            },
+            spacing: {
+                screen: '20px',
+                section: '24px',
+                item: '12px',
+            },
+            fontSize: {
+                'page-title': ['28px', { lineHeight: '34px' }],
+                'section-title': ['20px', { lineHeight: '26px' }],
+                'body': ['16px', { lineHeight: '24px' }],
+                'label': ['15px', { lineHeight: '20px' }],
+                'caption': ['13px', { lineHeight: '18px' }],
+                'booking-code': ['32px', { lineHeight: '40px' }],
+            },
+            maxWidth: {
+                content: '480px',
             },
         },
     },
