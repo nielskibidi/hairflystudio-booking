@@ -19,7 +19,7 @@ Desain ini masih berupa arah visual prototype. Warna dan tipografi dapat dievalu
 | `linen` | `#F6F0E8` | Latar halaman |
 | `sand` | `#E6D8C6` | Border, divider, dan slot tidak tersedia |
 | `paper` | `#FFFBF5` | Permukaan kartu dan input |
-| `muted` | `#8C7A68` | Teks sekunder di atas `sand` atau `paper` |
+| `muted` | `#706050` | Teks sekunder di atas `sand` atau `paper` |
 
 Warna status, hanya jika dibutuhkan:
 - Success: `#4F7A4A`

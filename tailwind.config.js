@@ -75,9 +75,9 @@ export default {
                 linen: '#F6F0E8',
                 sand: '#E6D8C6',
                 paper: '#FFFBF5',
-                // hairflystudio muted text (DESIGN.md: #8C7A68)
+                // hairflystudio muted text (DESIGN.md: #706050)
                 // Note: shadcn's muted (light gray bg) is kept separate above
-                mutedText: '#8C7A68',
+                mutedText: '#706050',
                 // status colors
                 success: '#4F7A4A',
                 error: '#A23B2A',
