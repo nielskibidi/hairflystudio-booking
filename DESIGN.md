@@ -8,6 +8,8 @@ Elemen visual utama adalah **barber card dengan state terpilih beraksen brass**.
 
 Desain ini masih berupa arah visual prototype. Warna dan tipografi dapat dievaluasi setelah owner memberikan masukan.
 
+**Tema terang saja.** Customer booking hanya menggunakan tema terang (linen/paper). Tidak mengikuti dark mode sistem. Teks sekunder selalu memakai token `mutedText` (`#706050`), bukan token shadcn (`muted`, `muted-foreground`).
+
 ## 2. Color tokens
 
 | Token | Hex | Penggunaan |

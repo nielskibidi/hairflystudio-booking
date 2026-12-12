@@ -48,37 +48,37 @@ function newBooking() {
 
         <main class="mx-auto max-w-content px-5 pb-32 pt-6">
             <div class="mb-6 text-center">
-                <p class="text-caption text-muted">Booking kamu sudah tercatat</p>
+                <p class="text-caption text-mutedText">Booking kamu sudah tercatat</p>
                 <div class="mx-auto mt-3 inline-block rounded-card border-2 border-dashed border-leather bg-paper px-8 py-4">
                     <p class="font-serif text-booking-code text-espresso">{{ code }}</p>
                 </div>
-                <p class="mt-3 text-caption text-muted">Simpan kode ini ya.</p>
+                <p class="mt-3 text-caption text-mutedText">Simpan kode ini ya.</p>
             </div>
 
             <div class="rounded-card border border-sand bg-paper p-4">
                 <div class="flex flex-col gap-2 text-body">
                     <div class="flex justify-between">
-                        <span class="text-muted">Layanan</span>
+                        <span class="text-mutedText">Layanan</span>
                         <span class="text-espresso">{{ selectedService?.name }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-muted">Barber</span>
+                        <span class="text-mutedText">Barber</span>
                         <span class="text-espresso">{{ selectedBarber?.name }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-muted">Tanggal</span>
+                        <span class="text-mutedText">Tanggal</span>
                         <span class="text-espresso">{{ formatDate(selectedDate) }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-muted">Jam</span>
+                        <span class="text-mutedText">Jam</span>
                         <span class="text-espresso">{{ selectedTime }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-muted">Nama</span>
+                        <span class="text-mutedText">Nama</span>
                         <span class="text-espresso">{{ customer.name }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-muted">WhatsApp</span>
+                        <span class="text-mutedText">WhatsApp</span>
                         <span class="text-espresso">{{ formatPhone(customer.phone) }}</span>
                     </div>
                     <div class="flex justify-between border-t border-sand pt-2">
@@ -88,7 +88,7 @@ function newBooking() {
                 </div>
             </div>
 
-            <p class="mt-4 text-center text-caption text-muted">Bayar di tempat (tunai atau QRIS).</p>
+            <p class="mt-4 text-center text-caption text-mutedText">Bayar di tempat (tunai atau QRIS).</p>
 
             <div class="mt-6 flex flex-col gap-3">
                 <button
@@ -114,7 +114,7 @@ function newBooking() {
                 </button>
             </div>
 
-            <p class="mt-4 text-center text-caption text-muted">
+            <p class="mt-4 text-center text-caption text-mutedText">
                 Tombol di atas adalah elemen demonstrasi dan belum menjalankan integrasi sungguhan.
             </p>
         </main>

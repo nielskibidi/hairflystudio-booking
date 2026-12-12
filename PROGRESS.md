@@ -59,6 +59,7 @@ Fase 1 — Customer booking prototype (Selesai)
 - Komponen StyleChips dihapus (Commit 5).
 - Warna muted diperbarui dari #8C7A68 ke #706050 (WCAG AA compliant).
 - Kursor nomor WhatsApp dapat melompat ke akhir saat edit di tengah angka: diterima untuk prototype.
+- Customer booking hanya tema terang (tidak mengikuti dark mode sistem). Teks sekunder memakai token mutedText (#706050).
 
 ## Temuan Penyebab Revisi
 

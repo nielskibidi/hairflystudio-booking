@@ -29,7 +29,7 @@ const emit = defineEmits<{
             :inputmode="inputmode"
             :autocomplete="autocomplete"
             :maxlength="maxlength"
-            class="h-12 rounded-card border border-sand bg-paper px-4 text-body text-espresso placeholder:text-muted-foreground focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/40"
+            class="h-12 rounded-card border border-sand bg-paper px-4 text-body text-espresso placeholder:text-mutedText/60 focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/40"
             @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
         />
         <p v-if="error" class="text-caption text-error">{{ error }}</p>

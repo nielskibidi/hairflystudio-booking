@@ -1,6 +1,6 @@
 import '../css/app.css';
 
-import { createInertiaApp } from '@inertiajs/vue3';
+import { createInertiaApp, router } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import type { DefineComponent } from 'vue';
 import { createApp, h } from 'vue';
@@ -38,3 +38,14 @@ createInertiaApp({
 
 // This will set light / dark mode on page load...
 initializeTheme();
+
+// Force light mode on booking routes (booking is light-only)
+function enforceBookingLightMode() {
+    const path = window.location.pathname;
+    if (path === '/' || path.startsWith('/booking')) {
+        document.documentElement.classList.remove('dark');
+    }
+}
+
+enforceBookingLightMode();
+router.on('navigate', enforceBookingLightMode);

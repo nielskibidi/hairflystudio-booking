@@ -21,7 +21,7 @@ const emit = defineEmits<{
             </div>
             <button
                 type="button"
-                class="flex h-[52px] w-full items-center justify-center rounded-pill bg-walnut text-body font-semibold text-paper transition-colors hover:bg-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass disabled:cursor-not-allowed disabled:bg-sand disabled:text-muted-foreground"
+                class="flex h-[52px] w-full items-center justify-center rounded-pill bg-walnut text-body font-semibold text-paper transition-colors hover:bg-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass disabled:cursor-not-allowed disabled:bg-sand disabled:text-mutedText"
                 :disabled="primaryDisabled"
                 @click="emit('primary')"
             >

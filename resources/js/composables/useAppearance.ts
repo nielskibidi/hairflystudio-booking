@@ -13,17 +13,29 @@ export function updateTheme(value: Appearance) {
 
 const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
+function isBookingRoute() {
+    const path = window.location.pathname;
+    return path === '/' || path.startsWith('/booking');
+}
+
 const handleSystemThemeChange = () => {
+    if (isBookingRoute()) {
+        document.documentElement.classList.remove('dark');
+        return;
+    }
     const currentAppearance = localStorage.getItem('appearance') as Appearance | null;
     updateTheme(currentAppearance || 'system');
 };
 
 export function initializeTheme() {
-    // Initialize theme from saved preference or default to system...
+    if (isBookingRoute()) {
+        document.documentElement.classList.remove('dark');
+        return;
+    }
+
     const savedAppearance = localStorage.getItem('appearance') as Appearance | null;
     updateTheme(savedAppearance || 'system');
 
-    // Set up system theme change listener...
     mediaQuery.addEventListener('change', handleSystemThemeChange);
 }
 

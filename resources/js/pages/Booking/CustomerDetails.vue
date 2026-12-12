@@ -119,7 +119,7 @@ function handleConfirm() {
                         autocomplete="tel"
                         :value="formatPhone(phoneDigits)"
                         placeholder="08xx xxxx xxxx"
-                        class="h-12 rounded-card border border-sand bg-paper px-4 text-body text-espresso placeholder:text-muted-foreground focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/40"
+                        class="h-12 rounded-card border border-sand bg-paper px-4 text-body text-espresso placeholder:text-mutedText/60 focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/40"
                         @input="handlePhoneInput"
                         @blur="phoneBlurred = true"
                     />
