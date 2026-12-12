@@ -36,10 +36,11 @@ Keputusan berikut menjadi acuan selama implementasi, kecuali diubah melalui revi
 - **Tanpa landing page terpisah.** Halaman booking menjadi halaman utama, dengan header kecil berisi nama, jam operasional, dan tautan Maps serta Instagram.
 - **Layanan wajib dipilih.** Regular menjadi pilihan awal agar customer dapat melanjutkan dengan cepat.
 - **Harga dan durasi layanan.** Harga ditampilkan kepada customer. Durasi digunakan pada sistem produksi untuk menghitung slot.
-- **Model potongan opsional.** Customer dapat memilih chip model potongan dan menambahkan catatan teks.
 - **Pembayaran.** Booking tidak memerlukan pembayaran di website. Pembayaran dilakukan di tempat menggunakan tunai atau QRIS. Tidak ada pembayaran online pada ruang lingkup awal.
-- **Pilihan barber.** Customer dapat memilih barber tertentu atau `Siapa saja` untuk mendapatkan jadwal paling cepat.
+- **Pilihan barber.** `Siapa saja` menjadi pilihan default pada layar Pilih barber agar customer dapat melanjutkan dengan cepat. Customer juga dapat memilih barber tertentu untuk mendapatkan jadwal paling cepat.
 - **Ketersediaan barber.** Barber tersedia secara default. Ketidakhadiran dicatat sebagai exception berdasarkan tanggal dan rentang waktu, bukan toggle status permanen.
+- **Nomor WhatsApp.** Hanya angka, diawali `08`, panjang 10–13 digit. Ditampilkan dengan spasi setiap 4 angka (contoh `0812 3456 7890`). Menggunakan keyboard angka pada perangkat mobile.
+- **Kartu layanan dan barber.** Semua kartu memiliki ukuran sama besar. Nama layanan dan nama barber menggunakan font semibold. State terpilih tidak mengubah ukuran kartu; tampilan terpilih memakai ring inset (`ring-1 ring-inset ring-brass`) dengan border tetap 1 px.
 
 ## 5. Customer booking flow
 
@@ -54,8 +55,8 @@ Flow terdiri dari empat langkah input dan satu layar hasil konfirmasi. Dengan de
 
 ### Layar 2 — Pilih barber
 
+- `Siapa saja` menjadi pilihan default dengan keterangan `Jadwal paling cepat`.
 - Tampilkan setiap barber menggunakan placeholder foto, nama, dan spesialisasi.
-- Pilihan pertama adalah `Siapa saja` dengan keterangan `Jadwal paling cepat`.
 - Barber yang tidak tersedia tetap ditampilkan dalam keadaan disabled.
 - Tombol bawah: `Pilih jam`.
 
@@ -69,11 +70,10 @@ Flow terdiri dari empat langkah input dan satu layar hasil konfirmasi. Dengan de
 ### Layar 4 — Isi data diri
 
 - Input nama.
-- Input nomor WhatsApp.
-- Chip model potongan opsional: Fade, Undercut, Klasik, Crop, dan Lainnya.
-- Catatan tambahan opsional.
+- Input nomor WhatsApp (keyboard angka, hanya angka, diawali 08, panjang 10–13 digit, ditampilkan dengan spasi setiap 4 angka).
 - Ringkasan layanan, barber, tanggal, jam, dan harga.
 - Tombol bawah: `Konfirmasi booking`.
+- Caption kecil di bawah form: `Model potongan bisa kamu sampaikan langsung ke barber ya.`
 
 ### Layar 5 — Booking dikonfirmasi
 

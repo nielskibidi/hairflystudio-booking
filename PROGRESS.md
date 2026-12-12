@@ -50,14 +50,19 @@ Fase 1 — Customer booking prototype (Selesai)
 | 6 | Tombol demo Confirmation menggunakan `alert()` | `Confirmation.vue` | Rendah | Dipertahankan (sesuai keputusan) |
 | 7 | Pesan "tidak masuk" tidak tampil pada initial load | `SelectDateTime.vue` | Rendah | Selesai (watch dengan immediate: true) |
 
-## Keputusan
+## Keputusan Terbaru (Revisi Prototype)
 
-- Path di AGENTS.md diubah ke huruf kecil (`pages/`, `components/`).
-- Mock data slot dibuat dinamis: 7 hari ke depan mulai hari ini (tanggal lokal).
-- offDays Bima relatif terhadap hari ini.
-- Barber tidak di-reset diam-diam; pesan ditampilkan sebelum reset.
-- SelectBarber menandai barber tidak tersedia menggunakan tanggal default hari ini.
-- `alert()` di Confirmation dipertahankan.
+- Model potongan (chip) dan catatan tambahan dihapus dari layar 4. Customer menyampaikan model potongan langsung ke barber.
+- `Siapa saja` menjadi pilihan default di layar Pilih barber.
+- Nomor WhatsApp: hanya angka, diawali 08, panjang 10–13 digit, tampil dengan spasi tiap 4 angka, keyboard angka di HP.
+- Kartu layanan dan barber: ukuran sama besar, nama semibold, tidak bergeser saat dipilih (ring inset).
+- Komponen StyleChips akan dihapus (Commit 5).
+
+## Temuan Penyebab Revisi
+
+- Card bergeser saat dipilih: border 1 px → border-2 mengubah ukuran isi.
+- Judul menyatu dengan keterangan: nama dan deskripsi tanpa perbedaan weight yang cukup.
+- Placeholder hitam pekat: warna placeholder sama dengan teks input.
 
 ## Langkah Berikutnya
 

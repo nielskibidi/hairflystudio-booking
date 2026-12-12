@@ -107,6 +107,13 @@ Layout satu kolom dan rata kiri.
 - Tampilkan teks, misalnya `Langkah 2 dari 4`.
 - Sertakan tombol kembali.
 
+### Kartu layanan dan barber
+- Semua kartu memiliki ukuran sama besar (tinggi tetap atau min-height cukup untuk deskripsi 2–3 baris pada lebar 360 px).
+- Nama layanan dan nama barber: font-semibold (600), warna espresso.
+- Keterangan (deskripsi, spesialisasi, durasi): ukuran caption, warna muted, weight normal.
+- State terpilih tidak mengubah ukuran kartu. Border tetap 1 px; tampilan 2 px dibuat dengan `ring-1 ring-inset ring-brass` + `border-brass`.
+- Isi kartu di-center secara vertikal. Teks tidak boleh terpotong.
+
 ### Service option
 
 - Gunakan baris full-width, bukan tumpukan kartu besar.
@@ -159,11 +166,11 @@ Layout satu kolom dan rata kiri.
 - Focus ring brass 2 px.
 - Label berada di atas field, bukan hanya placeholder.
 
-### Style chips (opsional)
-
-- Gunakan tombol pill yang dapat dipilih/dibatalkan.
-- State terpilih menggunakan walnut.
-- Label grup: `Model potongan (boleh dilewati)`.
+### Input nomor WhatsApp
+- Keyboard angka (`inputmode="numeric"`, `autocomplete="tel"`).
+- Hanya angka, diawali `08`, panjang 10–13 digit.
+- Ditampilkan dengan spasi setiap 4 angka (contoh `0812 3456 7890`).
+- Placeholder terlihat abu-abu/lebih terang dari teks yang diketik.
 
 ### Primary button
 

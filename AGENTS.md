@@ -74,6 +74,7 @@ Data prototype berada di `resources/js/data/mock.js`. Database MySQL baru masuk 
 - Barber dianggap tersedia secara default.
 - Jangan menambahkan properti boolean `isAvailable` pada data barber.
 - Gunakan `offDays` berupa array tanggal ISO `YYYY-MM-DD` untuk demonstrasi tanggal barber tidak masuk.
+- `Siapa saja` menjadi pilihan default pada layar Pilih barber.
 - Barber yang tidak masuk tetap ditampilkan, tetapi disabled, dengan label `Tidak masuk hari ini`.
 - Opsi `Siapa saja` tidak boleh memilih barber yang tidak tersedia.
 - Jika semua barber tidak tersedia pada tanggal tersebut, tampilkan empty state dengan arahan untuk memilih tanggal lain.
