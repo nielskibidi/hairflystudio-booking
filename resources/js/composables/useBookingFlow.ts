@@ -4,7 +4,7 @@ import { computed, reactive } from 'vue';
 
 const state = reactive<BookingSelection>({
     service: services[0] ?? null,
-    barber: null,
+    barber: barbers.find((b) => b.isAnyone) ?? null,
     date: null,
     time: null,
     customer: {
@@ -44,7 +44,7 @@ export function useBookingFlow() {
 
     function reset() {
         state.service = services[0] ?? null;
-        state.barber = null;
+        state.barber = barbers.find((b) => b.isAnyone) ?? null;
         state.date = null;
         state.time = null;
         state.customer = {

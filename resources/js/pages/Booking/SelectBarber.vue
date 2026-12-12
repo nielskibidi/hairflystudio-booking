@@ -6,7 +6,7 @@ import { useBookingFlow } from '@/composables/useBookingFlow';
 import { barbers } from '@/data/mock';
 import type { Barber } from '@/types/booking';
 import { Head, router } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
 
 const { selectedBarber, selectedService, setBarber, isBarberAvailableOn, allBarbersUnavailable, selectedDate } = useBookingFlow();
 
@@ -21,6 +21,12 @@ function localDateISO(offset = 0) {
 
 const today = localDateISO(0);
 const date = computed(() => selectedDate.value ?? today);
+
+onMounted(() => {
+    if (allBarbersUnavailable(today)) {
+        setBarber(null);
+    }
+});
 
 const priceLabel = computed(() => {
     if (!selectedService.value) return 'Rp0';
