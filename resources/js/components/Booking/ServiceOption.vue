@@ -14,20 +14,20 @@ const emit = defineEmits<{
 <template>
     <button
         type="button"
-        class="flex w-full items-center justify-between gap-3 rounded-card border px-4 py-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
-        :class="selected ? 'border-2 border-brass bg-paper' : 'border-sand bg-paper'"
+        class="flex min-h-[108px] w-full items-center justify-between gap-3 rounded-card border px-4 py-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+        :class="selected ? 'border-brass bg-paper ring-1 ring-inset ring-brass' : 'border-sand bg-paper'"
         @click="emit('select', service)"
     >
-        <div class="flex min-w-0 flex-1 flex-col gap-1">
+        <div class="flex min-w-0 flex-1 flex-col justify-center gap-1">
             <div class="flex items-center gap-2">
-                <span class="text-label text-espresso">{{ service.name }}</span>
+                <span class="text-label font-semibold text-espresso">{{ service.name }}</span>
                 <span v-if="service.badge" class="rounded-chip bg-sand px-2 py-0.5 text-caption text-espresso">
                     {{ service.badge }}
                 </span>
             </div>
             <span class="text-caption text-muted">{{ service.description }}</span>
         </div>
-        <div class="flex shrink-0 flex-col items-end gap-0.5">
+        <div class="flex shrink-0 flex-col items-end justify-center gap-0.5">
             <span class="text-label font-semibold text-espresso">Rp{{ service.price.toLocaleString('id-ID') }}</span>
             <span class="text-caption text-muted">{{ service.duration }} mnt</span>
         </div>
