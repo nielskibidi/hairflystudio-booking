@@ -61,6 +61,14 @@ for (let i = 0; i < 7; i++) {
 
 export const businessHours = { open: '07.00', close: '22.00' };
 
+export function formatPhone(digits) {
+    const groups = [];
+    for (let i = 0; i < digits.length; i += 4) {
+        groups.push(digits.slice(i, i + 4));
+    }
+    return groups.join(' ');
+}
+
 export const barberInitials = {
     bima: 'B',
     yoga: 'Y',

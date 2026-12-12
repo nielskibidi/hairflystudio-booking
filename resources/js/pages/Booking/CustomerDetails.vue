@@ -3,6 +3,7 @@ import BottomActionBar from '@/components/Booking/BottomActionBar.vue';
 import InputField from '@/components/Booking/InputField.vue';
 import StepHeader from '@/components/Booking/StepHeader.vue';
 import { useBookingFlow } from '@/composables/useBookingFlow';
+import { formatPhone } from '@/data/mock';
 import { Head, router } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 
@@ -10,7 +11,22 @@ const flow = useBookingFlow();
 const { selectedService, selectedBarber, selectedDate, selectedTime, customer, setCustomer } = flow;
 
 const name = ref(customer.value.name);
-const phone = ref(customer.value.phone);
+const phoneDigits = ref(customer.value.phone);
+
+function normalizePhoneInput(raw: string): string {
+    let digits = raw.replace(/\D/g, '');
+    if (digits.startsWith('62') && digits.length > 2) {
+        digits = '0' + digits.slice(2);
+    }
+    return digits.slice(0, 13);
+}
+
+const phoneDisplay = computed({
+    get: () => formatPhone(phoneDigits.value),
+    set: (val: string) => {
+        phoneDigits.value = normalizePhoneInput(val);
+    },
+});
 
 const errors = ref<{ name?: string; phone?: string }>({});
 
@@ -31,9 +47,10 @@ function validate(): boolean {
     if (!name.value.trim()) {
         errors.value.name = 'Nama wajib diisi ya.';
     }
-    if (!phone.value.trim()) {
+    const digits = phoneDigits.value;
+    if (!digits) {
         errors.value.phone = 'Nomor WhatsApp wajib diisi ya.';
-    } else if (!/^08[0-9]{8,11}$/.test(phone.value.trim())) {
+    } else if (!/^08[0-9]{8,11}$/.test(digits)) {
         errors.value.phone = 'Nomor WhatsApp belum benar. Cek lagi ya.';
     }
     return Object.keys(errors.value).length === 0;
@@ -45,7 +62,7 @@ function goBack() {
 
 function handleConfirm() {
     if (!validate()) return;
-    setCustomer({ name: name.value.trim(), phone: phone.value.trim() });
+    setCustomer({ name: name.value.trim(), phone: phoneDigits.value });
     router.visit('/booking/confirmation');
 }
 </script>
@@ -66,7 +83,16 @@ function handleConfirm() {
 
             <div class="flex flex-col gap-4">
                 <InputField label="Nama" v-model="name" placeholder="Nama kamu" required :error="errors.name" />
-                <InputField label="Nomor WhatsApp" v-model="phone" type="tel" placeholder="08xxxxxxxxxx" required :error="errors.phone" />
+                <InputField
+                    label="Nomor WhatsApp"
+                    v-model="phoneDisplay"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    placeholder="08xx xxxx xxxx"
+                    required
+                    :error="errors.phone"
+                />
                 <p class="text-caption text-mutedText">Model potongan bisa kamu sampaikan langsung ke barber ya.</p>
             </div>
 
@@ -89,6 +115,14 @@ function handleConfirm() {
                     <div class="flex justify-between">
                         <span class="text-mutedText">Jam</span>
                         <span class="text-espresso">{{ selectedTime }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-mutedText">Nama</span>
+                        <span class="text-espresso">{{ name }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-mutedText">WhatsApp</span>
+                        <span class="text-espresso">{{ formatPhone(phoneDigits) }}</span>
                     </div>
                     <div class="flex justify-between border-t border-sand pt-2">
                         <span class="font-semibold text-espresso">Total</span>

@@ -6,6 +6,9 @@ defineProps<{
     placeholder?: string;
     required?: boolean;
     error?: string;
+    inputmode?: string;
+    autocomplete?: string;
+    maxlength?: number;
 }>();
 
 const emit = defineEmits<{
@@ -23,6 +26,9 @@ const emit = defineEmits<{
             :type="type || 'text'"
             :value="modelValue"
             :placeholder="placeholder"
+            :inputmode="inputmode"
+            :autocomplete="autocomplete"
+            :maxlength="maxlength"
             class="h-12 rounded-card border border-sand bg-paper px-4 text-body text-espresso placeholder:text-muted-foreground focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/40"
             @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
         />

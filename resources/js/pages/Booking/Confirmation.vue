@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useBookingFlow } from '@/composables/useBookingFlow';
+import { formatPhone } from '@/data/mock';
 import { Head, router } from '@inertiajs/vue3';
 import { computed, onMounted, ref } from 'vue';
 
@@ -78,7 +79,7 @@ function newBooking() {
                     </div>
                     <div class="flex justify-between">
                         <span class="text-muted">WhatsApp</span>
-                        <span class="text-espresso">{{ customer.phone }}</span>
+                        <span class="text-espresso">{{ formatPhone(customer.phone) }}</span>
                     </div>
                     <div class="flex justify-between border-t border-sand pt-2">
                         <span class="font-semibold text-espresso">Total</span>
