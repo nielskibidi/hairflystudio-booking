@@ -1,4 +1,4 @@
-# hairflystudio Booking — Architecture
+# Architecture — hairflystudio Booking
 
 ## 1. Tujuan dokumen
 

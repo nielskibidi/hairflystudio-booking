@@ -1,4 +1,4 @@
-# hairflystudio Booking — Product Requirements Document
+# Product Requirements Document — hairflystudio Booking
 
 ## 1. Gambaran umum
 

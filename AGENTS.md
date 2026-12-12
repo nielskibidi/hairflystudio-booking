@@ -1,4 +1,4 @@
-# hairflystudio Booking
+# Agents — hairflystudio Booking
 
 ## 1. Identitas proyek
 
@@ -94,8 +94,8 @@ Model `offDays` hanya untuk prototype. Model exception berbasis rentang waktu da
 ## 8. Struktur dan gaya kode
 
 - Gunakan Vue `<script setup>` dan Composition API.
-- Satu page component untuk setiap layar di `resources/js/Pages/Booking/`.
-- Komponen yang digunakan ulang, seperti service option, barber card, time slot, dan step header, ditempatkan di `resources/js/Components/`.
+- Satu page component untuk setiap layar di `resources/js/pages/Booking/`.
+- Komponen yang digunakan ulang, seperti service option, barber card, time slot, dan step header, ditempatkan di `resources/js/components/`.
 - Simpan mock data di `resources/js/data/mock.js`.
 - Ikuti struktur, alias, dan pola import yang sudah digunakan repository.
 - Hindari duplikasi data dan logika antarhalaman.
@@ -174,6 +174,15 @@ Aturan Git:
 - Jangan commit `.env`, `vendor/`, `node_modules/`, atau `public/build/`.
 - Jangan amend atau force-push commit yang sudah dipush.
 - Pastikan aplikasi atau pemeriksaan yang relevan berhasil sebelum commit. Jika harus menyimpan pekerjaan sementara, gunakan prefix `wip:` dan selesaikan sebelum melanjutkan.
+
+### Aturan commit wajib (AI Agent)
+
+1. Setiap tugas yang mengubah file wajib diakhiri blok "Commit message" sebagai bagian terakhir jawaban. Tanpa blok ini, tugas dianggap belum selesai.
+2. Satu perubahan logis = satu pesan commit. Jika tugas berisi beberapa perubahan logis, tulis beberapa pesan commit, satu per perubahan.
+3. Tugas yang hanya membaca atau menganalisis tidak perlu pesan commit.
+4. Pesan commit ditulis setelah build, lint, dan format check lulus. Jika ada yang gagal, laporkan dan perbaiki dulu.
+5. Format: `type(scope): subject`, Bahasa Inggris, imperatif, maks. 72 karakter, tanpa titik di akhir.
+6. Agent hanya menuliskan pesan commit. Agent tidak menjalankan `git commit` kecuali diminta.
 
 ## 10. Larangan
 

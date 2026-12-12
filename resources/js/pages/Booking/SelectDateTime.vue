@@ -21,22 +21,26 @@ const {
     allBarbersUnavailable,
 } = flow;
 
-// Build 7-day date list starting today
-const today = new Date();
+function localDateISO(offset = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offset);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+}
+
+// Build 7-day date list starting today (local date)
 const dates = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(today);
-    d.setDate(today.getDate() + i);
-    const iso = d.toISOString().slice(0, 10);
+    const iso = localDateISO(i);
+    const d = new Date(iso);
     const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
     const day = dayNames[d.getDay()];
     const label = `${d.getDate()}/${d.getMonth() + 1}`;
     return { value: iso, label, day };
 });
 
-// Default to first date if none selected
-if (!selectedDate.value) {
-    setDate(dates[0].value);
-}
+const unavailableMessage = ref<string | null>(null);
 
 const slots = computed(() => {
     if (!selectedDate.value) return [];
@@ -44,22 +48,30 @@ const slots = computed(() => {
     return getAvailableSlots(selectedDate.value, barberId);
 });
 
-const unavailableMessage = ref<string | null>(null);
-
-watch(selectedDate, (newDate) => {
-    if (!newDate) return;
-    unavailableMessage.value = null;
-    if (selectedBarber.value && !selectedBarber.value.isAnyone) {
-        if (!isBarberAvailableOn(selectedBarber.value, newDate)) {
-            unavailableMessage.value = `${selectedBarber.value.name} tidak masuk di tanggal ini. Pilih barber lain atau ganti tanggal ya.`;
-            setBarber(null);
-            setTime('');
+// Watch must be registered before default date is set
+watch(
+    selectedDate,
+    (newDate) => {
+        if (!newDate) return;
+        unavailableMessage.value = null;
+        if (selectedBarber.value && !selectedBarber.value.isAnyone) {
+            if (!isBarberAvailableOn(selectedBarber.value, newDate)) {
+                unavailableMessage.value = `${selectedBarber.value.name} tidak masuk di tanggal ini. Pilih barber lain atau ganti tanggal ya.`;
+                setBarber(null);
+                setTime('');
+            }
         }
-    }
-    if (allBarbersUnavailable(newDate)) {
-        unavailableMessage.value = 'Belum ada barber yang buka di tanggal ini. Coba tanggal lain ya.';
-    }
-});
+        if (allBarbersUnavailable(newDate)) {
+            unavailableMessage.value = 'Belum ada barber yang buka di tanggal ini. Coba tanggal lain ya.';
+        }
+    },
+    { immediate: true },
+);
+
+// Default to first date if none selected
+if (!selectedDate.value) {
+    setDate(dates[0].value);
+}
 
 const priceLabel = computed(() => {
     if (!selectedService.value) return 'Rp0';

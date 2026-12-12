@@ -1,4 +1,4 @@
-# hairflystudio Booking — Design Guidelines
+# Design Guidelines — hairflystudio Booking
 
 ## 1. Arah visual
 

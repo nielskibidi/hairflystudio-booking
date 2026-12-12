@@ -10,7 +10,17 @@ import { computed } from 'vue';
 
 const { selectedBarber, selectedService, setBarber, isBarberAvailableOn, allBarbersUnavailable, selectedDate } = useBookingFlow();
 
-const date = computed(() => selectedDate.value);
+function localDateISO(offset = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offset);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+}
+
+const today = localDateISO(0);
+const date = computed(() => selectedDate.value ?? today);
 
 const priceLabel = computed(() => {
     if (!selectedService.value) return 'Rp0';

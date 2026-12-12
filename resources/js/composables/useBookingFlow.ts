@@ -32,14 +32,6 @@ export function useBookingFlow() {
 
     function setDate(date: string) {
         state.date = date;
-        // If current barber becomes unavailable, reset barber selection
-        if (state.barber && !state.barber.isAnyone) {
-            const offDays = state.barber.offDays;
-            if (offDays.includes(date)) {
-                state.barber = null;
-                state.time = null;
-            }
-        }
     }
 
     function setTime(time: string) {
