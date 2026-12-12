@@ -168,7 +168,8 @@ Layout satu kolom dan rata kiri.
 
 ### Input nomor WhatsApp
 - Keyboard angka (`inputmode="numeric"`, `autocomplete="tel"`).
-- Hanya angka, diawali `08`, panjang 10–13 digit.
+- Hanya angka, diawali `08`, panjang 10–13 digit (batas tegas).
+- Digit ke-14 tidak bisa diketik. Paste lebih dari 13 digit: tampilkan error, tidak dipotong diam-diam.
 - Ditampilkan dengan spasi setiap 4 angka (contoh `0812 3456 7890`).
 - Placeholder terlihat abu-abu/lebih terang dari teks yang diketik.
 

@@ -39,7 +39,7 @@ Keputusan berikut menjadi acuan selama implementasi, kecuali diubah melalui revi
 - **Pembayaran.** Booking tidak memerlukan pembayaran di website. Pembayaran dilakukan di tempat menggunakan tunai atau QRIS. Tidak ada pembayaran online pada ruang lingkup awal.
 - **Pilihan barber.** `Siapa saja` menjadi pilihan default pada layar Pilih barber agar customer dapat melanjutkan dengan cepat. Customer juga dapat memilih barber tertentu untuk mendapatkan jadwal paling cepat.
 - **Ketersediaan barber.** Barber tersedia secara default. Ketidakhadiran dicatat sebagai exception berdasarkan tanggal dan rentang waktu, bukan toggle status permanen.
-- **Nomor WhatsApp.** Hanya angka, diawali `08`, panjang 10–13 digit. Ditampilkan dengan spasi setiap 4 angka (contoh `0812 3456 7890`). Menggunakan keyboard angka pada perangkat mobile.
+- **Nomor WhatsApp.** Hanya angka, diawali `08`, panjang 10–13 digit (batas bawah dan atas tegas). Kurang dari 10 digit: error "Nomor terlalu pendek. Minimal 10 angka ya." Lebih dari 13 digit: digit ke-14 tidak bisa diketik; jika ditempel lebih dari 13 digit, tampilkan error "Nomor terlalu panjang. Maksimal 13 angka ya." (tidak dipotong diam-diam). Awalan bukan 08 atau karakter tidak valid: error "Nomor WhatsApp belum benar. Cek lagi ya." Ditampilkan dengan spasi setiap 4 angka (contoh `0812 3456 7890`). Menggunakan keyboard angka pada perangkat mobile.
 - **Kartu layanan dan barber.** Semua kartu memiliki ukuran sama besar. Nama layanan dan nama barber menggunakan font semibold. State terpilih tidak mengubah ukuran kartu; tampilan terpilih memakai ring inset (`ring-1 ring-inset ring-brass`) dengan border tetap 1 px.
 
 ## 5. Customer booking flow
@@ -70,7 +70,7 @@ Flow terdiri dari empat langkah input dan satu layar hasil konfirmasi. Dengan de
 ### Layar 4 — Isi data diri
 
 - Input nama.
-- Input nomor WhatsApp (keyboard angka, hanya angka, diawali 08, panjang 10–13 digit, ditampilkan dengan spasi setiap 4 angka).
+- Input nomor WhatsApp (keyboard angka, hanya angka, diawali 08, panjang 10–13 digit tegas, ditampilkan dengan spasi setiap 4 angka, error saat kurang/lebih/awalan salah).
 - Ringkasan layanan, barber, tanggal, jam, dan harga.
 - Tombol bawah: `Konfirmasi booking`.
 - Caption kecil di bawah form: `Model potongan bisa kamu sampaikan langsung ke barber ya.`

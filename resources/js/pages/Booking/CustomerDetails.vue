@@ -12,23 +12,48 @@ const { selectedService, selectedBarber, selectedDate, selectedTime, customer, s
 
 const name = ref(customer.value.name);
 const phoneDigits = ref(customer.value.phone);
+const phoneBlurred = ref(false);
 
-function normalizePhoneInput(raw: string): string {
+function normalizeDigits(raw: string): string {
     let digits = raw.replace(/\D/g, '');
     if (digits.startsWith('62') && digits.length > 2) {
         digits = '0' + digits.slice(2);
     }
-    return digits.slice(0, 13);
+    return digits;
 }
 
-const phoneDisplay = computed({
-    get: () => formatPhone(phoneDigits.value),
-    set: (val: string) => {
-        phoneDigits.value = normalizePhoneInput(val);
-    },
+function handlePhoneInput(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const inputType = (event as InputEvent).inputType || '';
+    const raw = input.value;
+
+    const digits = normalizeDigits(raw);
+
+    // Typing: ignore characters beyond 13 digits
+    if (inputType === 'insertText' || inputType === 'insertCompositionText' || inputType === 'insertFromDrop') {
+        if (phoneDigits.value.length >= 13 && digits.length > phoneDigits.value.length) {
+            input.value = formatPhone(phoneDigits.value);
+            return;
+        }
+    }
+
+    // Paste or normal input: accept all digits (no truncation)
+    phoneDigits.value = digits;
+
+    // Update display
+    input.value = formatPhone(phoneDigits.value);
+}
+
+const phoneError = computed(() => {
+    const digits = phoneDigits.value;
+    if (!digits) return '';
+    if (digits.length < 10) return 'Nomor terlalu pendek. Minimal 10 angka ya.';
+    if (digits.length > 13) return 'Nomor terlalu panjang. Maksimal 13 angka ya.';
+    if (!/^08[0-9]{8,11}$/.test(digits)) return 'Nomor WhatsApp belum benar. Cek lagi ya.';
+    return '';
 });
 
-const errors = ref<{ name?: string; phone?: string }>({});
+const errors = ref<{ name?: string }>({});
 
 const priceLabel = computed(() => {
     if (!selectedService.value) return 'Rp0';
@@ -47,13 +72,12 @@ function validate(): boolean {
     if (!name.value.trim()) {
         errors.value.name = 'Nama wajib diisi ya.';
     }
-    const digits = phoneDigits.value;
-    if (!digits) {
+    if (!phoneDigits.value) {
         errors.value.phone = 'Nomor WhatsApp wajib diisi ya.';
-    } else if (!/^08[0-9]{8,11}$/.test(digits)) {
-        errors.value.phone = 'Nomor WhatsApp belum benar. Cek lagi ya.';
+    } else if (phoneError.value) {
+        errors.value.phone = phoneError.value;
     }
-    return Object.keys(errors.value).length === 0;
+    return Object.keys(errors.value).length === 0 && !phoneError.value;
 }
 
 function goBack() {
@@ -83,16 +107,27 @@ function handleConfirm() {
 
             <div class="flex flex-col gap-4">
                 <InputField label="Nama" v-model="name" placeholder="Nama kamu" required :error="errors.name" />
-                <InputField
-                    label="Nomor WhatsApp"
-                    v-model="phoneDisplay"
-                    type="text"
-                    inputmode="numeric"
-                    autocomplete="tel"
-                    placeholder="08xx xxxx xxxx"
-                    required
-                    :error="errors.phone"
-                />
+
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-label text-espresso">
+                        Nomor WhatsApp
+                        <span class="text-error">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="tel"
+                        :value="formatPhone(phoneDigits)"
+                        placeholder="08xx xxxx xxxx"
+                        class="h-12 rounded-card border border-sand bg-paper px-4 text-body text-espresso placeholder:text-muted-foreground focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/40"
+                        @input="handlePhoneInput"
+                        @blur="phoneBlurred = true"
+                    />
+                    <p v-if="errors.phone || (phoneError && phoneBlurred)" class="text-caption text-error">
+                        {{ errors.phone || phoneError }}
+                    </p>
+                </div>
+
                 <p class="text-caption text-mutedText">Model potongan bisa kamu sampaikan langsung ke barber ya.</p>
             </div>
 
@@ -132,6 +167,11 @@ function handleConfirm() {
             </div>
         </main>
 
-        <BottomActionBar :price-label="priceLabel" primary-label="Konfirmasi booking" :primary-disabled="false" @primary="handleConfirm" />
+        <BottomActionBar
+            :price-label="priceLabel"
+            primary-label="Konfirmasi booking"
+            :primary-disabled="!name.trim() || !phoneDigits.value || !!phoneError"
+            @primary="handleConfirm"
+        />
     </div>
 </template>

@@ -54,7 +54,7 @@ Fase 1 — Customer booking prototype (Selesai)
 
 - Model potongan (chip) dan catatan tambahan dihapus dari layar 4. Customer menyampaikan model potongan langsung ke barber.
 - `Siapa saja` menjadi pilihan default di layar Pilih barber.
-- Nomor WhatsApp: hanya angka, diawali 08, panjang 10–13 digit, tampil dengan spasi tiap 4 angka, keyboard angka di HP.
+- Nomor WhatsApp: hanya angka, diawali 08, panjang 10–13 digit (batas tegas, kurang/lebih ditolak), tampil dengan spasi tiap 4 angka, keyboard angka di HP.
 - Kartu layanan dan barber: ukuran sama besar, nama semibold, tidak bergeser saat dipilih (ring inset).
 - Komponen StyleChips akan dihapus (Commit 5).
 
