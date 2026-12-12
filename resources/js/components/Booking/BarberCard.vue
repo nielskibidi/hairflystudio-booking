@@ -23,7 +23,11 @@ const initials = computed(() => {
         type="button"
         class="flex min-h-[72px] w-full items-center gap-3 rounded-card border px-4 py-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass disabled:cursor-not-allowed"
         :class="[
-            disabled ? 'border-sand bg-sand text-muted' : selected ? 'border-brass bg-paper ring-1 ring-inset ring-brass' : 'border-sand bg-paper',
+            disabled
+                ? 'border-sand bg-sand text-muted-foreground'
+                : selected
+                  ? 'border-brass bg-paper ring-1 ring-inset ring-brass'
+                  : 'border-sand bg-paper',
         ]"
         :disabled="disabled"
         :aria-disabled="disabled"
@@ -31,13 +35,13 @@ const initials = computed(() => {
     >
         <span
             class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-label font-semibold"
-            :class="disabled ? 'border border-sand bg-sand/60 text-muted' : 'bg-leather text-paper'"
+            :class="disabled ? 'border border-leather/30 bg-leather/10 text-muted-foreground' : 'bg-leather text-paper'"
         >
             {{ initials }}
         </span>
         <div class="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
-            <span class="text-label font-semibold" :class="disabled ? 'text-muted' : 'text-espresso'">{{ barber.name }}</span>
-            <span class="text-caption" :class="disabled ? 'text-muted' : 'text-muted'">
+            <span class="text-label font-semibold" :class="disabled ? 'text-muted-foreground' : 'text-espresso'">{{ barber.name }}</span>
+            <span class="text-caption" :class="disabled ? 'text-muted-foreground' : 'text-mutedText'">
                 {{ disabled ? 'Tidak masuk hari ini' : barber.isAnyone ? 'Jadwal paling cepat' : barber.specialty }}
             </span>
         </div>

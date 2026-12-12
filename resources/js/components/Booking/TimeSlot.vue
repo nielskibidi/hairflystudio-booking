@@ -19,7 +19,7 @@ const emit = defineEmits<{
                 ? 'border-walnut bg-walnut text-paper'
                 : available
                   ? 'border-sand bg-paper text-espresso hover:bg-sand/40'
-                  : 'border-sand bg-sand text-muted line-through',
+                  : 'border-sand bg-sand text-muted-foreground line-through',
         ]"
         :disabled="!available"
         @click="available && emit('select', time)"

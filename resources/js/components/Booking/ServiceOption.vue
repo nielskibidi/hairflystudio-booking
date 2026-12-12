@@ -25,11 +25,11 @@ const emit = defineEmits<{
                     {{ service.badge }}
                 </span>
             </div>
-            <span class="text-caption text-muted">{{ service.description }}</span>
+            <span class="text-caption text-mutedText">{{ service.description }}</span>
         </div>
         <div class="flex shrink-0 flex-col items-end justify-center gap-0.5">
             <span class="text-label font-semibold text-espresso">Rp{{ service.price.toLocaleString('id-ID') }}</span>
-            <span class="text-caption text-muted">{{ service.duration }} mnt</span>
+            <span class="text-caption text-mutedText">{{ service.duration }} mnt</span>
         </div>
         <span
             class="ml-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2"

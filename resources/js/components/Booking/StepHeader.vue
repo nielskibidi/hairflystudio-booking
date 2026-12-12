@@ -28,7 +28,7 @@ const totalSteps = 4;
                 </svg>
             </button>
             <span v-else class="h-11 w-11" />
-            <span class="text-caption text-muted">Langkah {{ step }} dari {{ total ?? totalSteps }}</span>
+            <span class="text-caption text-mutedText">Langkah {{ step }} dari {{ total ?? totalSteps }}</span>
             <span class="h-11 w-11" />
         </div>
         <div class="mb-4 flex gap-2">
