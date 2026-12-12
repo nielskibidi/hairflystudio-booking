@@ -25,8 +25,6 @@ export interface TimeSlot {
 export interface CustomerDetails {
     name: string;
     phone: string;
-    style: string | null;
-    note: string;
 }
 
 export interface BookingSelection {

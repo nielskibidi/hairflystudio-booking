@@ -10,8 +10,6 @@ const state = reactive<BookingSelection>({
     customer: {
         name: '',
         phone: '',
-        style: null,
-        note: '',
     },
 });
 

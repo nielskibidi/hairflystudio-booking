@@ -61,8 +61,6 @@ for (let i = 0; i < 7; i++) {
 
 export const businessHours = { open: '07.00', close: '22.00' };
 
-export const styleOptions = ['Fade', 'Undercut', 'Klasik', 'Crop', 'Lainnya'];
-
 export const barberInitials = {
     bima: 'B',
     yoga: 'Y',

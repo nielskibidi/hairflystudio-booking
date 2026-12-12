@@ -2,9 +2,7 @@
 import BottomActionBar from '@/components/Booking/BottomActionBar.vue';
 import InputField from '@/components/Booking/InputField.vue';
 import StepHeader from '@/components/Booking/StepHeader.vue';
-import StyleChips from '@/components/Booking/StyleChips.vue';
 import { useBookingFlow } from '@/composables/useBookingFlow';
-import { styleOptions } from '@/data/mock';
 import { Head, router } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 
@@ -13,8 +11,6 @@ const { selectedService, selectedBarber, selectedDate, selectedTime, customer, s
 
 const name = ref(customer.value.name);
 const phone = ref(customer.value.phone);
-const style = ref(customer.value.style);
-const note = ref(customer.value.note);
 
 const errors = ref<{ name?: string; phone?: string }>({});
 
@@ -49,7 +45,7 @@ function goBack() {
 
 function handleConfirm() {
     if (!validate()) return;
-    setCustomer({ name: name.value.trim(), phone: phone.value.trim(), style: style.value, note: note.value.trim() });
+    setCustomer({ name: name.value.trim(), phone: phone.value.trim() });
     router.visit('/booking/confirmation');
 }
 </script>
@@ -71,21 +67,7 @@ function handleConfirm() {
             <div class="flex flex-col gap-4">
                 <InputField label="Nama" v-model="name" placeholder="Nama kamu" required :error="errors.name" />
                 <InputField label="Nomor WhatsApp" v-model="phone" type="tel" placeholder="08xxxxxxxxxx" required :error="errors.phone" />
-
-                <div class="flex flex-col gap-1.5">
-                    <label class="text-label text-espresso">Model potongan (boleh dilewati)</label>
-                    <StyleChips :options="styleOptions" :selected="style" @select="(v: string | null) => (style = v)" />
-                </div>
-
-                <div class="flex flex-col gap-1.5">
-                    <label class="text-label text-espresso">Catatan tambahan (boleh dilewati)</label>
-                    <textarea
-                        v-model="note"
-                        rows="3"
-                        placeholder="Misal: fade tipis, jangan terlalu pendek"
-                        class="rounded-card border border-sand bg-paper px-4 py-3 text-body text-espresso placeholder:text-muted focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/40"
-                    />
-                </div>
+                <p class="text-caption text-mutedText">Model potongan bisa kamu sampaikan langsung ke barber ya.</p>
             </div>
 
             <!-- Summary -->
@@ -93,19 +75,19 @@ function handleConfirm() {
                 <h3 class="mb-3 text-label font-semibold text-espresso">Ringkasan booking</h3>
                 <div class="flex flex-col gap-2 text-body">
                     <div class="flex justify-between">
-                        <span class="text-muted">Layanan</span>
+                        <span class="text-mutedText">Layanan</span>
                         <span class="text-espresso">{{ selectedService?.name }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-muted">Barber</span>
+                        <span class="text-mutedText">Barber</span>
                         <span class="text-espresso">{{ selectedBarber?.name }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-muted">Tanggal</span>
+                        <span class="text-mutedText">Tanggal</span>
                         <span class="text-espresso">{{ formatDate(selectedDate) }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-muted">Jam</span>
+                        <span class="text-mutedText">Jam</span>
                         <span class="text-espresso">{{ selectedTime }}</span>
                     </div>
                     <div class="flex justify-between border-t border-sand pt-2">
