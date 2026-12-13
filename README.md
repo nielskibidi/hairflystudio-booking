@@ -41,7 +41,7 @@ Customer flow terdiri dari empat langkah input dan satu layar konfirmasi:
 | 1 | Pilih layanan | Melihat layanan, deskripsi, harga, dan durasi. Regular menjadi pilihan awal. |
 | 2 | Pilih barber | Memilih barber tertentu atau `Siapa saja` untuk jadwal paling cepat. |
 | 3 | Pilih tanggal dan jam | Memilih tanggal dan slot waktu yang tersedia. |
-| 4 | Isi data diri | Mengisi nama, nomor WhatsApp, model potongan opsional, dan catatan. |
+| 4 | Isi data diri | Mengisi nama dan nomor WhatsApp. |
 | 5 | Konfirmasi | Melihat kode booking contoh dan ringkasan pemesanan. |
 
 Pembayaran pada keputusan produk saat ini dilakukan di tempat menggunakan tunai atau QRIS. Pembayaran online belum termasuk ruang lingkup awal.

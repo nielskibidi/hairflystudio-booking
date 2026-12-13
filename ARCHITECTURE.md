@@ -77,7 +77,7 @@ resources/js/
 │       ├── StepHeader.vue
 │       ├── BottomActionBar.vue
 │       ├── ServiceOption.vue
-│       ├── BarberOption.vue
+│       ├── BarberCard.vue
 │       ├── DateSelector.vue
 │       └── TimeSlot.vue
 ├── data/
