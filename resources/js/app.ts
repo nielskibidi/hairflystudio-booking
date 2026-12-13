@@ -1,3 +1,4 @@
+import '@fontsource-variable/google-sans-flex';
 import '../css/app.css';
 
 import { createInertiaApp, router } from '@inertiajs/vue3';

@@ -12,7 +12,7 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Google Sans', 'ui-sans-serif', 'system-ui', ...defaultTheme.fontFamily.sans],
+                sans: ['Google Sans Flex Variable', 'ui-sans-serif', 'system-ui', ...defaultTheme.fontFamily.sans],
                 serif: ['Young Serif', 'Georgia', ...defaultTheme.fontFamily.serif],
             },
             colors: {
@@ -98,9 +98,9 @@ export default {
             fontSize: {
                 'page-title': ['28px', { lineHeight: '34px' }],
                 'section-title': ['20px', { lineHeight: '26px' }],
-                'body': ['16px', { lineHeight: '24px' }],
-                'label': ['15px', { lineHeight: '20px' }],
-                'caption': ['13px', { lineHeight: '18px' }],
+                body: ['16px', { lineHeight: '24px' }],
+                label: ['15px', { lineHeight: '20px' }],
+                caption: ['13px', { lineHeight: '18px' }],
                 'booking-code': ['32px', { lineHeight: '40px' }],
             },
             maxWidth: {

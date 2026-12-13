@@ -12,12 +12,6 @@ Project ini dikembangkan sebagai aplikasi web single-tenant untuk satu barbersho
 - [Tujuan](#tujuan)
 - [Fitur dan Alur Booking](#fitur-dan-alur-booking)
 - [Teknologi](#teknologi)
-- [Dokumentasi Proyek](#dokumentasi-proyek)
-- [Persiapan Lokal](#persiapan-lokal)
-- [Struktur Proyek](#struktur-proyek)
-- [Arah Pengembangan](#arah-pengembangan)
-- [Batasan Prototype](#batasan-prototype)
-- [Kontribusi dan AI Agent](#kontribusi-dan-ai-agent)
 
 ## Gambaran Proyek
 

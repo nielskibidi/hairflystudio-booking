@@ -38,7 +38,7 @@ Aturan warna:
 ## 3. Tipografi
 
 - Heading: **Young Serif**, fallback `Georgia, serif`.
-- Body dan UI: **Google Sans**, fallback `ui-sans-serif, system-ui, sans-serif`.
+- Body dan UI: **Google Sans Flex**, fallback `ui-sans-serif, system-ui, sans-serif`.
 - Muat Google Fonts dengan `display=swap`.
 - Hindari `@import` CSS jika font dapat dimuat melalui stylesheet link di Blade.
 
@@ -46,9 +46,9 @@ Aturan warna:
 |---|---|---|
 | Page title | 28 / 34 px | Young Serif 400 |
 | Section title | 20 / 26 px | Young Serif 400 |
-| Body | 16 / 24 px | Google Sans 400 |
-| Label dan harga | 15 / 20 px | Google Sans 600 |
-| Catatan kecil | 13 / 18 px | Google Sans 400 |
+| Body | 16 / 24 px | Google Sans Flex 400 |
+| Label dan harga | 15 / 20 px | Google Sans Flex 600 |
+| Catatan kecil | 13 / 18 px | Google Sans Flex 400 |
 
 Aturan:
 - Gunakan sentence case.
@@ -125,7 +125,7 @@ Layout satu kolom dan rata kiri.
 - State tidak terpilih: border sand 1 px.
 - Badge opsional hanya untuk Regular:
   - Teks `Rekomendasi`.
-  - Google Sans 13 px, weight 400.
+  - Google Sans Flex 13 px, weight 400.
   - Teks espresso di atas latar sand.
   - Radius 10 px.
   - Tidak interaktif, bukan brass, dan tidak berbentuk pill penuh.
@@ -179,7 +179,7 @@ Layout satu kolom dan rata kiri.
 
 - Bentuk pill, tinggi 52 px, lebar penuh.
 - Latar walnut, teks paper.
-- Google Sans 600, 16 px.
+- Google Sans Flex 600, 16 px.
 - Disabled: latar sand dan teks muted.
 - Pressed: warna lebih gelap menuju espresso.
 
