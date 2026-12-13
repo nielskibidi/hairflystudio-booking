@@ -56,6 +56,10 @@ const phoneError = computed(() => {
 
 const errors = ref<{ name?: string }>({});
 
+const canConfirm = computed(() => {
+    return !!name.value.trim() && !!phoneDigits.value && !phoneError.value;
+});
+
 const priceLabel = computed(() => {
     if (!selectedService.value) return 'Rp0';
     return `Rp${selectedService.value.price.toLocaleString('id-ID')}`;
@@ -172,11 +176,6 @@ function handleConfirm() {
             </div>
         </main>
 
-        <BottomActionBar
-            :price-label="priceLabel"
-            primary-label="Konfirmasi booking"
-            :primary-disabled="!name.trim() || !phoneDigits.value || !!phoneError"
-            @primary="handleConfirm"
-        />
+        <BottomActionBar :price-label="priceLabel" primary-label="Konfirmasi booking" :primary-disabled="!canConfirm" @primary="handleConfirm" />
     </div>
 </template>
