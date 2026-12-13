@@ -60,8 +60,6 @@ Completion criteria:
 
 ### Phase 1 — Customer booking prototype
 
-<badge>Active phase</badge>
-
 **Goal:** gather owner feedback on customer look and flow on mobile devices.
 
 Constraints:
@@ -94,6 +92,8 @@ Completion criteria:
 **Gate to phase 2:** core flow and requirements have been reviewed. Changes from owner feedback are updated in documents before backend design.
 
 ### Phase 2 — Backend and database foundation
+
+<badge>Active phase</badge>
 
 **Goal:** prepare production data structure after the customer flow is approved.
 
@@ -245,6 +245,6 @@ Before working on a task:
 
 ## 7. Status notes
 
-- Active phase when this document was updated: **Phase 1 — Customer booking prototype (Complete)**. Awaiting approval before starting Phase 2.
+- Active phase when this document was updated: **Phase 2 — Backend and database foundation (In progress)**. Database foundation schema and seeders completed; Phase 2 is now running.
 - Phase 0 must be verified against the actual repository state before further implementation.
 - Later phases remain planned until the previous phase gate is met.

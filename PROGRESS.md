@@ -26,6 +26,7 @@ Phase 2 — Backend and database foundation (In progress)
 - [x] docs: new mandatory commit rules in AGENTS.md §9 — commit (see history)
 - [x] fix: local date, dynamic mock data, barber reset behavior — commit (see history)
 - [x] docs: create progress.md — commit (see history)
+- [x] feat(database): add backend foundation schema and seeders — commit `b5cddb5`
 
 ## In progress
 
@@ -33,7 +34,6 @@ Phase 2 — Backend and database foundation (In progress)
 
 ## Not started
 
-- [ ] Phase 2: Backend and database foundation (awaiting approval)
 - [ ] Phase 3: Booking engine and real customer booking
 - [ ] Phase 4: Authentication and admin panel
 - [ ] Phase 5: Booking operations and barber
@@ -71,5 +71,6 @@ Phase 2 — Backend and database foundation (In progress)
 
 ## Next steps
 
-- Awaiting approval to start Phase 2: Backend and database foundation.
-- Owner review of the prototype before backend design.
+- Validate migrations and seeders (run from empty database, check consistency).
+- Define Eloquent models and relationships for the backend foundation.
+- Prepare basic API/controller scaffolding for Phase 2.
