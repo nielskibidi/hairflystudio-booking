@@ -27,10 +27,15 @@ Phase 2 — Backend and database foundation (In progress)
 - [x] fix: local date, dynamic mock data, barber reset behavior — commit (see history)
 - [x] docs: create progress.md — commit (see history)
 - [x] feat(database): add backend foundation schema and seeders — commit `b5cddb5`
+- [x] Eloquent models (9 models) dengan relationships, casts, fillable, dan soft deletes — commit (lihat history)
+- [x] DatabaseSchemaTest (8 tests) memverifikasi tabel, kolom, dan seeder — commit (lihat history)
+- [x] BarberUnavailabilitySeeder dan BusinessHourSeeder dengan data development — commit (lihat history)
 
 ## In progress
 
-(None)
+- [ ] Dokumentasi review schema formal
+- [ ] Validasi migrate:fresh --seed di MySQL aktual
+- [ ] Test relasi model (FK cascade/restrict, soft delete)
 
 ## Not started
 
@@ -71,6 +76,6 @@ Phase 2 — Backend and database foundation (In progress)
 
 ## Next steps
 
-- Validate migrations and seeders (run from empty database, check consistency).
-- Define Eloquent models and relationships for the backend foundation.
-- Prepare basic API/controller scaffolding for Phase 2.
+- [ ] Dokumentasi review schema formal
+- [ ] Validasi migrate:fresh --seed di MySQL aktual
+- [ ] Test relasi model (FK cascade/restrict, soft delete)

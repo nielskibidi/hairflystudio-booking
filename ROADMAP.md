@@ -107,11 +107,11 @@ Work:
 - Document architecture decisions and data integrity rules.
 
 Completion criteria:
-- Schema and relationships are reviewed before migrations are considered final.
-- Migrations can run from an empty database.
-- Seeders produce consistent development data.
-- Time-based exception availability rules are preserved.
-- No sensitive data or credentials enter the repository.
+- [ ] Schema and relationships are reviewed before migrations are considered final ← INI YANG BELUM
+- [x] Migrations can run from an empty database (verified by RefreshDatabase)
+- [x] Seeders produce consistent development data
+- [x] Time-based exception availability rules are preserved
+- [x] No sensitive data or credentials enter the repository
 
 **Gate to phase 3:** the data model is stable enough to support slot calculation and booking storage.
 
@@ -245,6 +245,6 @@ Before working on a task:
 
 ## 7. Status notes
 
-- Active phase when this document was updated: **Phase 2 — Backend and database foundation (In progress)**. Database foundation schema and seeders completed; Phase 2 is now running.
+- Active phase when this document was updated: **Phase 2 — Backend and database foundation (~85% complete)**. Schema, seeders, models, dan schema test sudah terimplementasi. Remaining: review schema formal, MySQL validation, relation tests.
 - Phase 0 must be verified against the actual repository state before further implementation.
 - Later phases remain planned until the previous phase gate is met.
