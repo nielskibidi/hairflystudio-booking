@@ -206,6 +206,29 @@ Catatan:
 - Entitas pembayaran tidak diperlukan selama model pembayaran tetap bayar di tempat.
 - `booking_status_histories` dan `audit_logs` memiliki tujuan berbeda: riwayat status booking menjelaskan siklus booking, sedangkan audit log mencatat perubahan administratif penting.
 
+## 7.1 Skema fondasi Phase 2 yang sudah diimplementasikan
+
+Tabel dan relasi berikut sudah dibuat pada Phase 2. Skema ini adalah fondasi data, bukan booking engine.
+
+| Tabel | Kolom utama | Relasi |
+|---|---|---|
+| `services` | `name`, `description`, `price`, `duration`, `is_active` | has many `bookings` |
+| `barbers` | `name`, `specialty`, `photo_path`, `is_active` | has many `bookings`, has many `barber_unavailabilities` |
+| `business_hours` | `day_of_week`, `open_time`, `close_time` | - |
+| `barber_unavailabilities` | `barber_id`, `start_at`, `end_at`, `type`, `reason`, `created_by`, `deleted_at` | belongs to `barber`, belongs to `users` (`created_by`) |
+| `customers` | `name`, `phone` (unique) | has many `bookings` |
+| `bookings` | `code` (unique), `customer_id`, `service_id`, `barber_id`, `start_at`, `end_at`, `price`, `duration`, `status` | belongs to `customer`, `service`, `barber`; has many `booking_status_histories` |
+| `booking_status_histories` | `booking_id`, `old_status`, `new_status`, `actor_id`, `actor_role`, `note` | belongs to `booking`, belongs to `users` (`actor`) |
+| `audit_logs` | `actor_id`, `actor_role`, `action`, `target`, `old_value`, `new_value`, `reason`, `ip`, `user_agent` | belongs to `users` (`actor`) |
+
+Aturan integritas data:
+- Harga dan durasi disnapshot pada `bookings.price` dan `bookings.duration`.
+- Ketersediaan barber memakai rentang waktu pada `barber_unavailabilities`, bukan boolean `is_available`.
+- `barbers` tidak memiliki kolom `is_available`.
+- Nomor WhatsApp dinormalisasi dan unik pada `customers.phone`.
+- Soft delete dipakai pada `barber_unavailabilities`.
+- Status booking disimpan sebagai string agar transisi final dapat disempurnakan saat Phase 5.
+
 ## 8. Aturan domain booking
 
 ### 8.1 Harga dan durasi
