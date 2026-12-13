@@ -226,6 +226,7 @@ Git rules:
 5. Commit message ditulis setelah build, lint, dan format checks pass. Jika ada yang gagal, laporkan dan perbaiki terlebih dahulu.
 6. Format: `type(scope): subject`, bahasa Inggris, imperative, maks. 72 karakter, tanpa titik di akhir.
 7. Agent hanya menulis rekomendasi commit message. Agent TIDAK menjalankan `git commit`, `git add`, `git push`, atau operasi git apa pun kecuali diminta secara eksplisit oleh user.
+8. Sebelum merekomendasikan commit message, agent WAJIB mengecek commit history terbaru (minimal 10 commit terakhir) untuk memastikan subject yang direkomendasikan belum pernah digunakan. Jika subject yang mirip sudah ada, agent harus membuat subject yang lebih spesifik yang membedakan perubahan saat ini dari commit sebelumnya. Contoh: jika `feat(booking): add slot availability service and controller` sudah ada, gunakan `feat(booking): implement slot calculation with barber exceptions and overlap prevention` atau subject lain yang unik dan deskriptif.
 
 ## 10. Prohibitions
 
@@ -477,6 +478,7 @@ Git rules:
 5. Commit message ditulis setelah build, lint, dan format checks pass. Jika ada yang gagal, laporkan dan perbaiki terlebih dahulu.
 6. Format: 	ype(scope): subject`, bahasa Inggris, imperative, maks. 72 karakter, tanpa titik di akhir.
 7. Agent hanya menulis rekomendasi commit message. Agent TIDAK menjalankan `git commit`, `git add`, `git push`, atau operasi git apa pun kecuali diminta secara eksplisit oleh user.
+8. Sebelum merekomendasikan commit message, agent WAJIB mengecek commit history terbaru (minimal 10 commit terakhir) untuk memastikan subject yang direkomendasikan belum pernah digunakan. Jika subject yang mirip sudah ada, agent harus membuat subject yang lebih spesifik yang membedakan perubahan saat ini dari commit sebelumnya. Contoh: jika `feat(booking): add slot availability service and controller` sudah ada, gunakan `feat(booking): implement slot calculation with barber exceptions and overlap prevention` atau subject lain yang unik dan deskriptif.
 
 ## 10. Prohibitions
 
