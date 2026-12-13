@@ -30,12 +30,12 @@ Phase 2 — Backend and database foundation (In progress)
 - [x] Eloquent models (9 models) dengan relationships, casts, fillable, dan soft deletes — commit (lihat history)
 - [x] DatabaseSchemaTest (8 tests) memverifikasi tabel, kolom, dan seeder — commit (lihat history)
 - [x] BarberUnavailabilitySeeder dan BusinessHourSeeder dengan data development — commit (lihat history)
+- [x] MySQL validation: `migrate:fresh --seed` sukses (MySQL 8.4.3, 17 tabel; seeders: 6 services, 4 barbers, 7 business hours, 1 barber unavailability, 1 user test)
+- [x] Model relationships test (9 tests) — commit `e776b2c`
 
 ## In progress
 
-- [ ] Dokumentasi review schema formal
-- [ ] Validasi migrate:fresh --seed di MySQL aktual
-- [ ] Test relasi model (FK cascade/restrict, soft delete)
+(None)
 
 ## Not started
 

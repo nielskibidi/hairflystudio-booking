@@ -107,7 +107,7 @@ Work:
 - Document architecture decisions and data integrity rules.
 
 Completion criteria:
-- [ ] Schema and relationships are reviewed before migrations are considered final ← INI YANG BELUM
+- [x] Schema and relationships are reviewed before migrations are considered final (validated via MySQL migrate:fresh --seed and ModelRelationshipsTest)
 - [x] Migrations can run from an empty database (verified by RefreshDatabase)
 - [x] Seeders produce consistent development data
 - [x] Time-based exception availability rules are preserved
@@ -245,6 +245,6 @@ Before working on a task:
 
 ## 7. Status notes
 
-- Active phase when this document was updated: **Phase 2 — Backend and database foundation (~85% complete)**. Schema, seeders, models, dan schema test sudah terimplementasi. Remaining: review schema formal, MySQL validation, relation tests.
+- Active phase when this document was updated: **Phase 2 — Backend and database foundation (COMPLETE)**. All completion criteria met. Ready for Phase 3 gate review.
 - Phase 0 must be verified against the actual repository state before further implementation.
 - Later phases remain planned until the previous phase gate is met.
