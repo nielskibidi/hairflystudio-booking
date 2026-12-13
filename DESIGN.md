@@ -232,3 +232,10 @@ Contoh:
 - Jangan gunakan foto stok barber. Gunakan placeholder sampai foto asli diberikan.
 - Jangan menggunakan penanda nomor selain progress step yang memang menunjukkan urutan.
 - Jangan menggunakan brass sebagai warna dekoratif atau fill yang dominan.
+
+## 11. Skill wajib untuk perubahan visual
+
+- Setiap perubahan visual atau komponen harus mengacu `DESIGN.md` dan memakai skill `ui-ux-pro-max`.
+- Hasil UI harus lolos filter `anti-slop`.
+- Preferensi modern web patterns mengikuti `modern-web-guidance` bila relevan.
+- Jangan abaikan aturan ini meskipun tugas terlihat sederhana.

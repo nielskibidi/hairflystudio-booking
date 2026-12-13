@@ -44,6 +44,45 @@ Gunakan dokumen sesuai fungsinya. Jika ada konflik:
 
 `ROADMAP.md` menentukan urutan fase, tetapi tidak menggantikan detail kebutuhan di `PRD.md` atau aturan visual di `DESIGN.md`.
 
+## Skill wajib (wajib dipakai)
+
+Skill berikut terpasang di `.agents/skills/` dan WAJIB dimuat sebelum mengerjakan tugas yang cocok. Jika skill relevan tidak dipakai, tugas dianggap belum selesai.
+
+### A. Mapping skill → jenis tugas
+
+- `ui-ux-pro-max` (`.agents/skills/ui-ux-pro-max`) WAJIB dipakai ketika:
+  - merancang atau mengubah layout, komponen UI, halaman booking, action bar, card, form, spacing, tipografi, color token, state visual, mobile layout, atau design system;
+  - membuat atau merevisi `DESIGN.md`;
+  - ada permintaan yang menyebut "desain", "UI", "UX", "tampilan", "komponen", atau "layout".
+
+- `anti-slop` (`.agents/skills/anti-slop` dan sub-skillnya) WAJIB dipakai ketika:
+  - menghasilkan atau merevisi UI, copy UI (Bahasa Indonesia), teks tombol, empty state, error message, heading, atau deskripsi yang terlihat pengguna;
+  - mereview hasil UI/copy agar tidak generik, hype, AI-slop, atau pola SaaS generik;
+  - ada permintaan yang menghasilkan teks atau UI yang akan dilihat pelanggan.
+
+- `modern-web-guidance` (`.agents/skills/modern-web-guidance`) WAJIB dipakai ketika:
+  - menulis atau merefaktor CSS / Tailwind / layout modern;
+  - memakai API browser, form native, dialog, popover, view transitions, accessibility patterns, performance, atau fitur web platform modern;
+  - ada risiko agent memakai pola legacy (polyfill berat, JavaScript berlebihan, pola lama).
+
+### B. Aturan eksekusi
+
+1. Sebelum mulai mengerjakan tugas yang cocok dengan mapping di atas, agent HARUS memuat / mengaktifkan skill yang relevan dulu.
+2. Jika lebih dari satu skill relevan, pakai semua yang relevan (contoh: UI + copy → `ui-ux-pro-max` + `anti-slop`).
+3. Jangan melewati skill hanya karena "tugas terlihat sederhana".
+4. Setelah selesai, agent wajib menyatakan skill mana yang dipakai di ringkasan pekerjaan.
+5. Jika skill relevan tidak tersedia atau gagal dimuat, agent harus berhenti dan melaporkan, bukan lanjut tanpa skill.
+
+### C. Larangan
+
+- Dilarang menghasilkan UI atau copy yang melanggar `anti-slop` (generik, hype, emoji berlebihan, pola AI slop).
+- Dilarang mengabaikan `DESIGN.md` + `ui-ux-pro-max` saat mengerjakan tampilan.
+- Dilarang memakai pola web legacy jika `modern-web-guidance` menyediakan solusi modern yang sesuai stack (Laravel + Vue + Inertia + Tailwind).
+
+### D. Integrasi
+
+Section ini selaras dengan aturan mobile-first, larangan kartu SaaS generik, aturan copy Bahasa Indonesia, dan Definition of Done. Jangan hapus aturan lama; perkuat dengan skill.
+
 ## 4. Teknologi proyek
 
 Stack yang ditetapkan:
