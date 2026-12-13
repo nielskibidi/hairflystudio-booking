@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\BookingController;
 
 Route::get('/', function () {
     return Inertia::render('Booking/SelectService');
@@ -27,6 +28,10 @@ Route::prefix('booking')->group(function () {
     Route::get('confirmation', function () {
         return Inertia::render('Booking/Confirmation');
     })->name('booking.confirmation');
+
+    Route::get('slots', [BookingController::class, 'getSlots'])->name('booking.slots');
+    Route::get('services', [BookingController::class, 'getServices'])->name('booking.services');
+    Route::get('barbers', [BookingController::class, 'getBarbers'])->name('booking.barbers');
 });
 
 Route::get('dashboard', function () {

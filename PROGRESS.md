@@ -2,7 +2,7 @@
 
 ## Active phase
 
-Phase 2 — Backend and database foundation (In progress)
+Phase 3 — Booking engine and real customer booking (In progress)
 
 ## Status by phase
 
@@ -10,8 +10,8 @@ Phase 2 — Backend and database foundation (In progress)
 |---|---|---|
 | 0 | Preparation and project inspection | Done |
 | 1 | Customer booking prototype | Done |
-| 2 | Backend and database foundation | In progress |
-| 3 | Booking engine and real customer booking | Not started |
+| 2 | Backend and database foundation | Done |
+| 3 | Booking engine and real customer booking | In progress |
 | 4 | Authentication and admin panel | Not started |
 | 5 | Booking operations and barber | Not started |
 | 6 | Customer history and notifications | Not started |
@@ -31,15 +31,15 @@ Phase 2 — Backend and database foundation (In progress)
 - [x] DatabaseSchemaTest (8 tests) memverifikasi tabel, kolom, dan seeder — commit (lihat history)
 - [x] BarberUnavailabilitySeeder dan BusinessHourSeeder dengan data development — commit (lihat history)
 - [x] MySQL validation: `migrate:fresh --seed` sukses (MySQL 8.4.3, 17 tabel; seeders: 6 services, 4 barbers, 7 business hours, 1 barber unavailability, 1 user test)
-- [x] Model relationships test (9 tests) — commit `e776b2c`
+- [x] Model relationships test (9 tests)
+- [x] Phase 3A: Slot availability service + booking controller + routes + 5 tests — commit `e776b2c`
 
 ## In progress
 
-(None)
+- [ ] Phase 3A: Slot engine (SlotAvailabilityService, BookingController, slot routes)
 
 ## Not started
 
-- [ ] Phase 3: Booking engine and real customer booking
 - [ ] Phase 4: Authentication and admin panel
 - [ ] Phase 5: Booking operations and barber
 - [ ] Phase 6: Customer history and notifications
