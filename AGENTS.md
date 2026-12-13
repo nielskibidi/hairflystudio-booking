@@ -12,7 +12,9 @@ hairflystudio Booking adalah website booking mobile-first untuk satu barbershop,
 
 ## 2. Fase pengembangan saat ini
 
-**Fase aktif: Prototype customer booking.**
+**Fase aktif: Phase 2 — Fondasi backend dan database (sedang dikerjakan).**
+
+Prototype customer booking (Fase 1) selesai. Fase 2 membangun skema data dan fondasi Laravel tanpa booking engine, admin panel, atau fitur Phase 3+.
 
 Ikuti status dan urutan pekerjaan di `ROADMAP.md`. Jangan mengerjakan fase berikutnya hanya karena pekerjaan tersebut terlihat mudah.
 

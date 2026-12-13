@@ -26,7 +26,7 @@ Jangan mengerjakan fase berikutnya sebelum kriteria fase aktif terpenuhi dan has
 |---|---|---|---|
 | 0 | Persiapan dan pemeriksaan proyek | Baseline repository dan konfigurasi terverifikasi | Selesai |
 | 1 | Customer booking prototype | Lima layar customer flow dengan mock data | Selesai |
-| 2 | Fondasi backend dan database | Skema data dan fondasi Laravel | Direncanakan |
+| 2 | Fondasi backend dan database | Skema data dan fondasi Laravel | Sedang dikerjakan |
 | 3 | Booking engine dan customer booking nyata | Ketersediaan slot, validasi, dan penyimpanan booking | Direncanakan |
 | 4 | Autentikasi dan admin panel | Login admin dan dashboard operasional | Direncanakan |
 | 5 | Operasional booking dan barber | Status booking, walk-in, exception barber, dan penanganan booking terdampak | Direncanakan |

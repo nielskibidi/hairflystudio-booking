@@ -2,7 +2,7 @@
 
 ## Fase Aktif
 
-Fase 1 — Customer booking prototype (Selesai)
+Fase 2 — Fondasi backend dan database (Sedang dikerjakan)
 
 ## Status per Fase
 
@@ -10,7 +10,7 @@ Fase 1 — Customer booking prototype (Selesai)
 |------|------|--------|
 | 0 | Persiapan dan pemeriksaan proyek | Selesai |
 | 1 | Customer booking prototype | Selesai |
-| 2 | Fondasi backend dan database | Belum dimulai |
+| 2 | Fondasi backend dan database | Sedang dikerjakan |
 | 3 | Booking engine dan customer booking nyata | Belum dimulai |
 | 4 | Autentikasi dan admin panel | Belum dimulai |
 | 5 | Operasional booking dan barber | Belum dimulai |
