@@ -1,250 +1,250 @@
 # hairflystudio Booking — Development Roadmap
 
-## 1. Tujuan roadmap
+## 1. Roadmap purpose
 
-Dokumen ini menetapkan urutan pengembangan hairflystudio Booking dari prototype customer hingga sistem booking yang siap digunakan operasional.
+This document sets the development order for hairflystudio Booking from the customer prototype to an operationally ready booking system.
 
-Roadmap membedakan:
-- **Prototype:** validasi tampilan dan alur dengan mock data.
-- **Implementasi produksi:** database, aturan booking, autentikasi, panel operasional, dan integrasi yang disetujui.
+The roadmap distinguishes:
+- **Prototype:** validating look and flow with mock data.
+- **Production implementation:** database, booking rules, authentication, operational panels, and approved integrations.
 
-Jangan mengerjakan fase berikutnya sebelum kriteria fase aktif terpenuhi dan hasil fase sebelumnya ditinjau.
+Do not start the next phase until the active phase criteria are met and the previous phase results are reviewed.
 
-## 2. Prinsip pelaksanaan
+## 2. Execution principles
 
-1. Selesaikan customer prototype terlebih dahulu karena tujuan awal proyek adalah meminta masukan owner terhadap tampilan dan alur.
-2. Jangan membangun autentikasi atau panel admin selama fase prototype.
-3. Implementasikan backend berdasarkan alur dan keputusan produk yang sudah divalidasi, bukan berdasarkan asumsi.
-4. Bangun aturan slot dan pencegahan double booking di server. UI tidak boleh menjadi satu-satunya pengaman.
-5. Pertahankan model ketersediaan barber berbasis exception waktu. Jangan memakai boolean `is_available` permanen.
-6. Pecah pekerjaan menjadi perubahan kecil yang dapat diuji dan ditinjau.
-7. Setiap perubahan kebutuhan harus tercermin pada `PRD.md`, `DESIGN.md`, atau `AGENTS.md` sesuai jenisnya.
+1. Complete the customer prototype first, because the project's initial goal is to gather owner feedback on look and flow.
+2. Do not build authentication or an admin panel during the prototype phase.
+3. Implement the backend based on validated flow and product decisions, not assumptions.
+4. Build slot rules and double-booking prevention on the server. The UI must not be the only safeguard.
+5. Preserve the barber availability model based on time exceptions. Do not use a permanent boolean `is_available`.
+6. Split work into small, testable, reviewable changes.
+7. Every requirement change must be reflected in `PRD.md`, `DESIGN.md`, or `AGENTS.md` according to its type.
 
-## 3. Ringkasan fase
+## 3. Phase summary
 
-| Fase | Nama | Hasil utama | Status |
+| Phase | Name | Main outcome | Status |
 |---|---|---|---|
-| 0 | Persiapan dan pemeriksaan proyek | Baseline repository dan konfigurasi terverifikasi | Selesai |
-| 1 | Customer booking prototype | Lima layar customer flow dengan mock data | Selesai |
-| 2 | Fondasi backend dan database | Skema data dan fondasi Laravel | Sedang dikerjakan |
-| 3 | Booking engine dan customer booking nyata | Ketersediaan slot, validasi, dan penyimpanan booking | Direncanakan |
-| 4 | Autentikasi dan admin panel | Login admin dan dashboard operasional | Direncanakan |
-| 5 | Operasional booking dan barber | Status booking, walk-in, exception barber, dan penanganan booking terdampak | Direncanakan |
-| 6 | Riwayat customer dan notifikasi | Pencarian riwayat dan komunikasi booking | Direncanakan |
-| 7 | Evaluasi pembayaran, QA, dan deployment | Keputusan integrasi opsional dan rilis | Direncanakan |
+| 0 | Preparation and project inspection | Verified repository baseline and configuration | Done |
+| 1 | Customer booking prototype | Five customer flow screens with mock data | Done |
+| 2 | Backend and database foundation | Data schema and Laravel foundation | In progress |
+| 3 | Booking engine and real customer booking | Slot availability, validation, and booking storage | Planned |
+| 4 | Authentication and admin panel | Admin login and operational dashboard | Planned |
+| 5 | Booking operations and barber | Booking status, walk-in, barber exceptions, and affected booking handling | Planned |
+| 6 | Customer history and notifications | History search and booking communication | Planned |
+| 7 | Payment evaluation, QA, and deployment | Optional integration decisions and release | Planned |
 
-Status fase harus diperbarui ketika pekerjaan benar-benar dimulai atau selesai. Jangan menandai fase selesai hanya karena file atau halaman sudah dibuat.
+Phase status must be updated when work actually starts or finishes. Do not mark a phase complete just because files or pages have been created.
 
-## 4. Rincian fase
+## 4. Phase details
 
-### Fase 0 — Persiapan dan pemeriksaan proyek
+### Phase 0 — Preparation and project inspection
 
-**Tujuan:** memastikan baseline teknis diketahui sebelum perubahan kode.
+**Goal:** ensure the technical baseline is known before code changes.
 
-Pekerjaan:
-- Periksa struktur repository, branch aktif, dan kondisi Git.
-- Periksa versi Laravel, PHP, Vue, Inertia, Tailwind CSS, Vite, dan TypeScript dari dependency serta konfigurasi aktual.
-- Jalankan instalasi dependency sesuai lockfile yang tersedia.
-- Jalankan build dan pemeriksaan bawaan proyek.
-- Catat konflik dokumentasi atau konfigurasi yang perlu diputuskan.
-- Pastikan cara menjalankan aplikasi lokal terdokumentasi.
+Work:
+- Inspect repository structure, active branch, and Git status.
+- Check Laravel, PHP, Vue, Inertia, Tailwind CSS, Vite, and TypeScript versions from dependencies and actual configuration.
+- Run dependency installation according to the available lockfile.
+- Run the project's built-in build and checks.
+- Record documentation or configuration conflicts that need a decision.
+- Ensure local run instructions are documented.
 
-Catatan penting:
-- Dokumen awal menyebut `@theme` Tailwind v4, tetapi konfigurasi repository yang pernah diperiksa mengindikasikan Tailwind v3. Verifikasi sebelum mengubah token atau konfigurasi. Jangan melakukan upgrade major sebagai efek samping pekerjaan desain.
+Important note:
+- The initial document mentions Tailwind v4 `@theme`, but the repository configuration previously inspected indicates Tailwind v3. Verify before changing tokens or configuration. Do not perform a major upgrade as a side effect of design work.
 
-Kriteria selesai:
-- Aplikasi dapat dijalankan secara lokal.
-- Versi dependency dan cara build diketahui.
-- Tidak ada perubahan major dependency tanpa keputusan eksplisit.
-- Konflik konfigurasi yang relevan telah diselesaikan atau dicatat.
+Completion criteria:
+- The application can run locally.
+- Dependency versions and build method are known.
+- No major dependency changes without an explicit decision.
+- Relevant configuration conflicts are resolved or recorded.
 
-### Fase 1 — Customer booking prototype
+### Phase 1 — Customer booking prototype
 
-<badge>Fase aktif</badge>
+<badge>Active phase</badge>
 
-**Tujuan:** mendapatkan masukan owner terhadap tampilan dan alur customer pada perangkat mobile.
+**Goal:** gather owner feedback on customer look and flow on mobile devices.
 
-Batasan:
-- Mock data saja.
-- Tidak ada database, migration, backend booking, autentikasi, admin panel, atau barber panel.
-- Tidak ada pembayaran online, OTP, maupun otomatisasi WhatsApp.
-- Tombol yang belum berfungsi nyata harus diperlakukan sebagai elemen demonstrasi.
+Constraints:
+- Mock data only.
+- No database, migrations, backend booking, authentication, admin panel, or barber panel.
+- No online payment, OTP, or WhatsApp automation.
+- Buttons that are not yet functional must be treated as demonstration elements.
 
-Urutan pekerjaan:
-1. Siapkan design tokens, font, layout dasar, header, progress indicator, dan bottom action bar.
-2. Buat data mock layanan, barber, dan slot.
-3. Buat layar pilih layanan.
-4. Buat layar pilih barber, termasuk state barber tidak tersedia.
-5. Buat layar pilih tanggal dan jam.
-6. Buat layar data diri dan ringkasan.
-7. Buat layar konfirmasi dengan kode booking contoh.
-8. Hubungkan navigasi dan state antarlayar.
-9. Periksa tampilan dan interaksi pada viewport 360 px, 390 px, dan 768 px.
-10. Demonstrasikan kepada owner dan catat masukan.
+Work order:
+1. Prepare design tokens, fonts, base layout, header, progress indicator, and bottom action bar.
+2. Create mock data for services, barbers, and slots.
+3. Build the select service screen.
+4. Build the select barber screen, including the unavailable barber state.
+5. Build the select date and time screen.
+6. Build the personal details screen and summary.
+7. Build the confirmation screen with an example booking code.
+8. Connect navigation and state between screens.
+9. Check display and interaction at 360 px, 390 px, and 768 px viewports.
+10. Demonstrate to the owner and record feedback.
 
-Kriteria selesai:
-- Lima layar dapat dijangkau dalam urutan yang benar.
-- Data pilihan tetap konsisten di seluruh alur.
-- State available, selected, dan unavailable ditampilkan dengan benar.
-- Perilaku `offDays` dan `Siapa saja` sesuai `PRD.md`.
-- Tampilan mengikuti `DESIGN.md`.
-- Build berhasil dan tidak ada error penting pada alur utama.
-- Owner telah meninjau prototype atau status persetujuan/masukannya dicatat.
+Completion criteria:
+- Five screens are reachable in the correct order.
+- Selection data stays consistent throughout the flow.
+- Available, selected, and unavailable states are displayed correctly.
+- `offDays` and `Siapa saja` behavior follows `PRD.md`.
+- Display follows `DESIGN.md`.
+- Build succeeds and there are no major errors in the main flow.
+- The owner has reviewed the prototype or the approval/feedback status is recorded.
 
-**Gate ke fase 2:** alur dan kebutuhan inti prototype telah ditinjau. Perubahan hasil masukan owner diperbarui di dokumen sebelum backend dirancang.
+**Gate to phase 2:** core flow and requirements have been reviewed. Changes from owner feedback are updated in documents before backend design.
 
-### Fase 2 — Fondasi backend dan database
+### Phase 2 — Backend and database foundation
 
-**Tujuan:** menyiapkan struktur data produksi setelah alur customer disetujui.
+**Goal:** prepare production data structure after the customer flow is approved.
 
-Pekerjaan:
-- Tetapkan skema database berdasarkan keputusan produk yang sudah dikonfirmasi.
-- Rancang entitas minimal untuk layanan, barber, jam operasional, exception ketersediaan, booking, dan detail customer.
-- Tentukan relasi, indeks, constraint, status, timestamp, serta aturan penghapusan data.
-- Buat migration dan model Laravel.
-- Siapkan seeder untuk data layanan, barber, dan data pengembangan.
-- Tentukan strategi penyimpanan nomor WhatsApp dan pencarian riwayat customer.
-- Dokumentasikan keputusan arsitektur dan aturan integritas data.
+Work:
+- Define the database schema based on confirmed product decisions.
+- Design minimal entities for services, barbers, operating hours, availability exceptions, bookings, and customer details.
+- Determine relationships, indexes, constraints, statuses, timestamps, and data deletion rules.
+- Create Laravel migrations and models.
+- Prepare seeders for service, barber, and development data.
+- Define the strategy for storing WhatsApp numbers and searching customer history.
+- Document architecture decisions and data integrity rules.
 
-Kriteria selesai:
-- Skema dan relasi ditinjau sebelum migration dianggap final.
-- Migration dapat dijalankan dari database kosong.
-- Seeder menghasilkan data pengembangan yang konsisten.
-- Aturan ketersediaan berbasis exception waktu tetap dipertahankan.
-- Tidak ada data sensitif atau kredensial yang masuk repository.
+Completion criteria:
+- Schema and relationships are reviewed before migrations are considered final.
+- Migrations can run from an empty database.
+- Seeders produce consistent development data.
+- Time-based exception availability rules are preserved.
+- No sensitive data or credentials enter the repository.
 
-**Gate ke fase 3:** model data cukup stabil untuk mendukung perhitungan slot dan penyimpanan booking.
+**Gate to phase 3:** the data model is stable enough to support slot calculation and booking storage.
 
-### Fase 3 — Booking engine dan customer booking nyata
+### Phase 3 — Booking engine and real customer booking
 
-**Tujuan:** mengubah prototype menjadi alur booking yang benar-benar tersimpan dan divalidasi server.
+**Goal:** turn the prototype into a booking flow that is actually stored and validated by the server.
 
-Pekerjaan:
-- Ambil layanan, barber, jam operasional, dan slot dari backend.
-- Implementasikan perhitungan durasi layanan terhadap jam operasional.
-- Terapkan exception barber berdasarkan `start_at` dan `end_at`.
-- Terapkan aturan `Siapa saja` untuk mencari slot paling awal dari barber yang tersedia.
-- Validasi ulang pilihan tanggal, barber, layanan, dan slot di server saat booking dikirim.
-- Cegah double booking melalui transaksi dan constraint/locking yang sesuai.
-- Simpan data booking dan hasil ringkasan.
-- Buat kode booking yang unik.
-- Tampilkan hasil berhasil dan gagal secara jelas.
-- Tangani slot yang sudah diambil sebelum customer menyelesaikan booking.
+Work:
+- Fetch services, barbers, operating hours, and slots from the backend.
+- Implement service duration against operating hours.
+- Apply barber exceptions based on `start_at` and `end_at`.
+- Apply the `Siapa saja` rule to find the earliest slot from available barbers.
+- Re-validate selected date, barber, service, and slot on the server when the booking is submitted.
+- Prevent double booking through transactions and appropriate constraints/locking.
+- Store booking data and summary result.
+- Create a unique booking code.
+- Clearly show success and failure results.
+- Handle slots taken before the customer finishes booking.
 
-Kriteria selesai:
-- Booking valid tersimpan di database.
-- Booking pada slot yang sama tidak dapat saling menimpa.
-- Slot yang tidak tersedia tidak dapat dipesan melalui manipulasi request.
-- Harga dan durasi dihitung dari data server, bukan dipercaya dari input browser.
-- Kegagalan validasi memberikan pesan yang dapat ditindaklanjuti.
+Completion criteria:
+- Valid bookings are stored in the database.
+- Bookings on the same slot cannot overwrite each other.
+- Unavailable slots cannot be booked through request manipulation.
+- Price and duration are calculated from server data, not trusted from browser input.
+- Validation failures provide actionable messages.
 
-**Gate ke fase 4:** alur booking customer stabil dan dapat diuji dari awal sampai akhir.
+**Gate to phase 4:** the customer booking flow is stable and testable end to end.
 
-### Fase 4 — Autentikasi dan admin panel
+### Phase 4 — Authentication and admin panel
 
-**Tujuan:** menyediakan akses aman bagi owner/admin untuk mengelola operasional.
+**Goal:** provide secure access for owner/admin to manage operations.
 
-Pekerjaan:
-- Gunakan mekanisme autentikasi Laravel yang sesuai dengan starter kit dan versi proyek.
-- Sediakan akun admin melalui proses yang dikendalikan owner.
-- Jangan menyediakan registrasi admin publik.
-- Terapkan middleware dan otorisasi di server; menyembunyikan menu di frontend bukan pengamanan.
-- Buat layout admin yang terpisah dari customer booking.
-- Buat dashboard dan tampilan jadwal harian.
-- Tampilkan booking dengan informasi layanan, customer, barber, tanggal, jam, dan status.
-- Batasi akses sesuai peran yang benar-benar diperlukan.
+Work:
+- Use an authentication mechanism suited to the starter kit and project version.
+- Provide admin accounts through an owner-controlled process.
+- Do not provide public admin registration.
+- Apply middleware and authorization on the server; hiding menus in the frontend is not security.
+- Create an admin layout separate from customer booking.
+- Build dashboard and daily schedule views.
+- Show bookings with service, customer, barber, date, time, and status information.
+- Restrict access according to roles actually needed.
 
-Kriteria selesai:
-- Halaman admin hanya dapat diakses pengguna yang terautentikasi dan berwenang.
-- Endpoint admin juga dilindungi di server.
-- Tidak ada jalur registrasi publik yang dapat membuat akun admin.
-- Owner dapat melihat booking dan jadwal harian.
-- Tampilan admin dapat digunakan pada ukuran layar yang menjadi target operasional.
+Completion criteria:
+- Admin pages are accessible only to authenticated and authorized users.
+- Admin endpoints are also protected on the server.
+- No public registration path can create an admin account.
+- The owner can view bookings and daily schedules.
+- The admin display is usable at the target operational screen sizes.
 
-**Catatan:** detail role, kebutuhan akun barber, dan hak akses perlu dikonfirmasi sebelum dibuat. Jangan menganggap barber wajib memiliki akun pada rilis awal.
+**Note:** role details, barber account requirements, and permissions must be confirmed before creation. Do not assume barbers must have accounts in the initial release.
 
-### Fase 5 — Operasional booking dan barber
+### Phase 5 — Booking operations and barber
 
-**Tujuan:** mendukung aktivitas harian toko dan perubahan jadwal tanpa merusak booking yang sudah ada.
+**Goal:** support daily shop activity and schedule changes without damaging existing bookings.
 
-Pekerjaan:
-- Tambahkan input walk-in.
-- Terapkan status booking: booked, done, canceled, dan no-show sesuai alur yang disetujui.
-- Tambahkan tindakan `Selesai` untuk mencatat waktu selesai aktual.
-- Implementasikan pengelolaan exception ketersediaan barber.
-- Hanya owner yang dapat menetapkan exception; barber hanya dapat mengajukan permintaan jika fitur tersebut disetujui.
-- Wajibkan alasan perubahan ketersediaan.
-- Tampilkan preview booking terdampak sebelum exception disimpan.
-- Wajibkan penyelesaian tindakan untuk booking terdampak sebelum penyimpanan.
-- Tambahkan undo window, soft delete, riwayat ketersediaan, dan audit log.
-- Tangani booking yang sudah ada dengan opsi alihkan barber, minta customer booking ulang, atau batalkan.
-- Gunakan status `needs_reschedule`, `reassigned`, dan `canceled_by_shop` bila disetujui pada desain status final.
+Work:
+- Add walk-in input.
+- Apply booking statuses: booked, done, canceled, and no-show per the approved flow.
+- Add a `Selesai` action to record actual end time.
+- Implement barber availability exception management.
+- Only the owner may set exceptions; barbers may only submit requests if that feature is approved.
+- Require a reason for availability changes.
+- Show a preview of affected bookings before saving an exception.
+- Require resolving an action for affected bookings before saving.
+- Add undo window, soft delete, availability history, and audit log.
+- Handle existing bookings with options: reassign barber, ask customer to rebook, or cancel.
+- Use statuses `needs_reschedule`, `reassigned`, and `canceled_by_shop` if approved in the final status design.
 
-Kriteria selesai:
-- Admin dapat mengelola status booking sesuai izin.
-- Perubahan ketersediaan tidak diam-diam menghapus atau mengabaikan booking yang sudah ada.
-- Semua perubahan penting tercatat dengan aktor, waktu, alasan, dan nilai perubahan.
-- Owner dapat meninjau riwayat perubahan.
-- Pengujian mencakup konflik booking dan perubahan exception.
+Completion criteria:
+- Admins can manage booking status according to permissions.
+- Availability changes do not silently delete or ignore existing bookings.
+- All important changes are recorded with actor, time, reason, and changed values.
+- The owner can review change history.
+- Tests cover booking conflicts and exception changes.
 
-### Fase 6 — Riwayat customer dan notifikasi
+### Phase 6 — Customer history and notifications
 
-**Tujuan:** membantu customer dan owner menelusuri serta mengomunikasikan booking.
+**Goal:** help customers and owner trace and communicate bookings.
 
-Pekerjaan:
-- Buat pencarian riwayat booking berdasarkan nomor WhatsApp.
-- Tentukan verifikasi yang diperlukan sebelum menampilkan atau mengubah data booking.
-- Sediakan alur komunikasi manual melalui tautan WhatsApp dan template pesan.
-- Siapkan notifikasi untuk perubahan booking dan ketersediaan jika kebutuhan telah dikonfirmasi.
-- Evaluasi otomatisasi WhatsApp secara terpisah, termasuk provider, biaya, persetujuan, dan batasan teknis.
+Work:
+- Build booking history search by WhatsApp number.
+- Define the verification required before showing or changing booking data.
+- Provide manual communication flow through WhatsApp links and message templates.
+- Prepare notifications for booking and availability changes if requirements are confirmed.
+- Evaluate WhatsApp automation separately, including provider, cost, approval, and technical limits.
 
-Kriteria selesai:
-- Riwayat hanya dapat diakses melalui mekanisme verifikasi yang disetujui.
-- Pesan perubahan booking memuat informasi yang benar.
-- Kegagalan pengiriman notifikasi tidak merusak data booking.
-- Otomatisasi hanya dibangun setelah provider dan kebutuhan operasional diputuskan.
+Completion criteria:
+- History is accessible only through the approved verification mechanism.
+- Booking change messages contain correct information.
+- Notification delivery failures do not damage booking data.
+- Automation is built only after provider and operational requirements are decided.
 
-### Fase 7 — Evaluasi pembayaran, QA, dan deployment
+### Phase 7 — Payment evaluation, QA, and deployment
 
-**Tujuan:** menyiapkan sistem untuk penggunaan nyata dengan risiko operasional yang terkendali.
+**Goal:** prepare the system for real use with controlled operational risk.
 
-Pekerjaan:
-- Evaluasi apakah pembayaran online diperlukan. Keputusan awal adalah bayar di tempat menggunakan tunai atau QRIS.
-- Jika pembayaran online disetujui, tentukan provider, alur status pembayaran, callback/webhook, refund, dan rekonsiliasi sebelum implementasi.
-- Uji alur customer dan admin pada perangkat serta browser target.
-- Uji validasi, otorisasi, konflik slot, dan skenario error.
-- Periksa keamanan konfigurasi, environment, logging, backup, dan pemulihan database.
-- Siapkan deployment, domain, HTTPS, dan proses update aplikasi.
-- Siapkan panduan operasional singkat untuk owner.
+Work:
+- Evaluate whether online payment is needed. The initial decision is pay on site using cash or QRIS.
+- If online payment is approved, define provider, payment status flow, callback/webhook, refund, and reconciliation before implementation.
+- Test customer and admin flows on target devices and browsers.
+- Test validation, authorization, slot conflicts, and error scenarios.
+- Check security configuration, environment, logging, backup, and database recovery.
+- Prepare deployment, domain, HTTPS, and application update process.
+- Prepare a short operational guide for the owner.
 
-Kriteria selesai:
-- Pengujian utama lulus.
-- Tidak ada bug kritis yang diketahui pada alur booking.
-- Akses dan data terlindungi sesuai kebutuhan rilis.
-- Backup dan prosedur pemulihan telah diuji.
-- Owner menyetujui kesiapan operasional.
+Completion criteria:
+- Main tests pass.
+- No known critical bugs in the booking flow.
+- Access and data are protected per release requirements.
+- Backup and recovery procedures have been tested.
+- The owner approves operational readiness.
 
-## 5. Aturan prioritas dan perubahan scope
+## 5. Priority and scope change rules
 
-- Pekerjaan dalam fase aktif memiliki prioritas lebih tinggi daripada ide fase berikutnya.
-- Bug yang menghalangi kriteria selesai fase aktif boleh didahulukan.
-- Permintaan fitur baru harus diklasifikasikan ke fase yang sesuai.
-- Jangan menyelipkan fitur fase berikutnya ke fase aktif tanpa persetujuan dan pembaruan dokumen.
-- Jika masukan owner mengubah keputusan produk, perbarui `PRD.md` terlebih dahulu, lalu sesuaikan `DESIGN.md`, `AGENTS.md`, dan roadmap bila terdampak.
-- Fitur opsional seperti pembayaran online dan otomatisasi WhatsApp tidak otomatis menjadi kewajiban rilis.
+- Work in the active phase has higher priority than ideas for later phases.
+- Bugs blocking active phase completion criteria may be prioritized.
+- New feature requests must be classified into the appropriate phase.
+- Do not slip later-phase features into the active phase without approval and document updates.
+- If owner feedback changes product decisions, update `PRD.md` first, then adjust `DESIGN.md`, `AGENTS.md`, and the roadmap as affected.
+- Optional features such as online payment and WhatsApp automation are not automatically release requirements.
 
-## 6. Cara AI Agent menggunakan roadmap
+## 6. How the AI Agent uses the roadmap
 
-Sebelum mengerjakan tugas:
-1. Baca `AGENTS.md`, `PRD.md`, `DESIGN.md`, dan `ROADMAP.md`.
-2. Identifikasi fase aktif.
-3. Cocokkan tugas dengan pekerjaan dan kriteria fase tersebut.
-4. Jika tugas berada di luar fase aktif, jelaskan alasannya dan jangan mulai implementasi tanpa persetujuan.
-5. Pecah pekerjaan menjadi unit kecil.
-6. Setelah selesai, jalankan pemeriksaan yang relevan dan laporkan file yang berubah, hasil tes/build, serta pekerjaan yang belum selesai.
+Before working on a task:
+1. Read `AGENTS.md`, `PRD.md`, `DESIGN.md`, and `ROADMAP.md`.
+2. Identify the active phase.
+3. Match the task to that phase's work and criteria.
+4. If the task is outside the active phase, explain why and do not start implementation without approval.
+5. Split work into small units.
+6. After finishing, run relevant checks and report changed files, test/build results, and remaining work.
 
-## 7. Catatan status
+## 7. Status notes
 
-- Fase aktif saat dokumen ini diperbarui: **Fase 1 — Customer booking prototype (Selesai)**. Menunggu persetujuan sebelum memulai Fase 2.
-- Fase 0 harus diverifikasi terhadap kondisi repository aktual sebelum implementasi lanjutan.
-- Fase berikutnya tetap berstatus direncanakan sampai gate fase sebelumnya terpenuhi.
+- Active phase when this document was updated: **Phase 1 — Customer booking prototype (Complete)**. Awaiting approval before starting Phase 2.
+- Phase 0 must be verified against the actual repository state before further implementation.
+- Later phases remain planned until the previous phase gate is met.

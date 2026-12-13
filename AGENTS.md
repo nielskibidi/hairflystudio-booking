@@ -1,153 +1,153 @@
 # Agents — hairflystudio Booking
 
-## 1. Identitas proyek
+## 1. Project identity
 
-hairflystudio Booking adalah website booking mobile-first untuk satu barbershop, yaitu hairflystudio. Pelanggan memilih layanan, barber, tanggal, dan jam, lalu mengisi data diri tanpa membuat akun pelanggan.
+hairflystudio Booking is a mobile-first booking website for a single barbershop, hairflystudio. Customers choose a service, barber, date, and time, then fill in their personal details without creating a customer account.
 
-- Produk bersifat single-tenant, bukan SaaS.
-- Bahasa antarmuka: Bahasa Indonesia.
-- Kode, komentar, nama file, dan nama variabel: Bahasa Inggris.
-- Harga ditampilkan dalam format `Rp60.000`.
-- Waktu menggunakan format 24 jam, misalnya `14.30`.
+- The product is single-tenant, not SaaS.
+- Interface language: Indonesian.
+- Code, comments, file names, and variable names: English.
+- Prices are displayed in the format `Rp60.000`.
+- Times use the 24-hour format, for example `14.30`.
 
-## 2. Fase pengembangan saat ini
+## 2. Current development phase
 
-**Fase aktif: Phase 2 — Fondasi backend dan database (sedang dikerjakan).**
+**Active phase: Phase 2 — Backend and database foundation (in progress).**
 
-Prototype customer booking (Fase 1) selesai. Fase 2 membangun skema data dan fondasi Laravel tanpa booking engine, admin panel, atau fitur Phase 3+.
+The customer booking prototype (Phase 1) is complete. Phase 2 builds the data schema and Laravel foundation without a booking engine, admin panel, or Phase 3+ features.
 
-Ikuti status dan urutan pekerjaan di `ROADMAP.md`. Jangan mengerjakan fase berikutnya hanya karena pekerjaan tersebut terlihat mudah.
+Follow the status and task order in `ROADMAP.md`. Do not start the next phase just because the work looks easy.
 
-Pada fase prototype:
-- Bangun lima layar customer flow sesuai `PRD.md`.
-- Gunakan hardcoded mock data dari `resources/js/data/mock.js`.
-- Fokus pada tampilan, alur, dan validasi interaksi lokal yang diperlukan untuk demonstrasi.
-- Jangan menambahkan database, migration, autentikasi, backend booking sungguhan, panel admin, atau panel barber.
-- Jangan menambahkan pembayaran online, OTP, maupun otomatisasi WhatsApp.
-- Tombol yang belum memiliki fungsi backend harus ditandai dan tidak boleh memberikan kesan bahwa transaksi sungguhan telah terjadi.
-- Buat kode sederhana dan mudah diganti ketika implementasi produksi dimulai.
+During the prototype phase:
+- Build the five customer flow screens per `PRD.md`.
+- Use hardcoded mock data from `resources/js/data/mock.js`.
+- Focus on presentation, flow, and the local interaction validation needed for demonstration.
+- Do not add a database, migrations, authentication, a real booking backend, an admin panel, or a barber panel.
+- Do not add online payments, OTP, or WhatsApp automation.
+- Buttons without backend functionality must be marked and must not give the impression that a real transaction has occurred.
+- Keep the code simple and easy to replace when production implementation begins.
 
-## 3. Dokumen acuan
+## 3. Reference documents
 
-Sebelum mengerjakan tugas, baca dokumen berikut:
+Before working on a task, read the following documents:
 
-1. `AGENTS.md`: aturan kerja dan batasan untuk AI Agent.
-2. `PRD.md`: kebutuhan produk, keputusan produk, layar, data contoh, dan ruang lingkup.
-3. `DESIGN.md`: sistem visual, komponen, aksesibilitas, dan gaya copy.
-4. `ROADMAP.md`: fase pengembangan, urutan implementasi, dependensi, dan kriteria selesai.
+1. `AGENTS.md`: working rules and constraints for the AI Agent.
+2. `PRD.md`: product requirements, product decisions, screens, sample data, and scope.
+3. `DESIGN.md`: visual system, components, accessibility, and copy style.
+4. `ROADMAP.md`: development phases, implementation order, dependencies, and completion criteria.
 
-Gunakan dokumen sesuai fungsinya. Jika ada konflik:
-- Jangan memilih salah satu secara diam-diam.
-- Jelaskan bagian yang bertentangan dan dampaknya.
-- Usulkan perubahan dokumen sebelum mengubah implementasi.
-- Setelah keputusan disetujui, perbarui seluruh dokumen terkait agar konsisten.
+Use each document for its purpose. If there is a conflict:
+- Do not silently pick one.
+- Explain the conflicting parts and their impact.
+- Propose document changes before changing implementation.
+- After a decision is approved, update all related documents so they stay consistent.
 
-`ROADMAP.md` menentukan urutan fase, tetapi tidak menggantikan detail kebutuhan di `PRD.md` atau aturan visual di `DESIGN.md`.
+`ROADMAP.md` determines phase order, but does not replace the requirement details in `PRD.md` or the visual rules in `DESIGN.md`.
 
-## Skill wajib (wajib dipakai)
+## Required skills (must be used)
 
-Skill berikut terpasang di `.agents/skills/` dan WAJIB dimuat sebelum mengerjakan tugas yang cocok. Jika skill relevan tidak dipakai, tugas dianggap belum selesai.
+The following skills are installed in `.agents/skills/` and MUST be loaded before working on a matching task. If a relevant skill is not used, the task is considered incomplete.
 
-### A. Mapping skill → jenis tugas
+### A. Skill → task type mapping
 
-- `ui-ux-pro-max` (`.agents/skills/ui-ux-pro-max`) WAJIB dipakai ketika:
-  - merancang atau mengubah layout, komponen UI, halaman booking, action bar, card, form, spacing, tipografi, color token, state visual, mobile layout, atau design system;
-  - membuat atau merevisi `DESIGN.md`;
-  - ada permintaan yang menyebut "desain", "UI", "UX", "tampilan", "komponen", atau "layout".
+- `ui-ux-pro-max` (`.agents/skills/ui-ux-pro-max`) MUST be used when:
+  - designing or changing layout, UI components, booking pages, action bars, cards, forms, spacing, typography, color tokens, visual states, mobile layout, or design systems;
+  - creating or revising `DESIGN.md`;
+  - a request mentions "design", "UI", "UX", "appearance", "components", or "layout".
 
-- `anti-slop` (`.agents/skills/anti-slop` dan sub-skillnya) WAJIB dipakai ketika:
-  - menghasilkan atau merevisi UI, copy UI (Bahasa Indonesia), teks tombol, empty state, error message, heading, atau deskripsi yang terlihat pengguna;
-  - mereview hasil UI/copy agar tidak generik, hype, AI-slop, atau pola SaaS generik;
-  - ada permintaan yang menghasilkan teks atau UI yang akan dilihat pelanggan.
+- `anti-slop` (`.agents/skills/anti-slop` and its sub-skills) MUST be used when:
+  - producing or revising UI, UI copy (Indonesian), button text, empty states, error messages, headings, or descriptions visible to users;
+  - reviewing UI/copy so it is not generic, hype, AI-slop, or generic SaaS patterns;
+  - a request produces text or UI that customers will see.
 
-- `modern-web-guidance` (`.agents/skills/modern-web-guidance`) WAJIB dipakai ketika:
-  - menulis atau merefaktor CSS / Tailwind / layout modern;
-  - memakai API browser, form native, dialog, popover, view transitions, accessibility patterns, performance, atau fitur web platform modern;
-  - ada risiko agent memakai pola legacy (polyfill berat, JavaScript berlebihan, pola lama).
+- `modern-web-guidance` (`.agents/skills/modern-web-guidance`) MUST be used when:
+  - writing or refactoring modern CSS / Tailwind / layout;
+  - using browser APIs, native forms, dialog, popover, view transitions, accessibility patterns, performance, or modern web platform features;
+  - there is a risk the agent uses legacy patterns (heavy polyfills, excessive JavaScript, old patterns).
 
-### B. Aturan eksekusi
+### B. Execution rules
 
-1. Sebelum mulai mengerjakan tugas yang cocok dengan mapping di atas, agent HARUS memuat / mengaktifkan skill yang relevan dulu.
-2. Jika lebih dari satu skill relevan, pakai semua yang relevan (contoh: UI + copy → `ui-ux-pro-max` + `anti-slop`).
-3. Jangan melewati skill hanya karena "tugas terlihat sederhana".
-4. Setelah selesai, agent wajib menyatakan skill mana yang dipakai di ringkasan pekerjaan.
-5. Jika skill relevan tidak tersedia atau gagal dimuat, agent harus berhenti dan melaporkan, bukan lanjut tanpa skill.
+1. Before starting a task that matches the mapping above, the agent MUST load / activate the relevant skill first.
+2. If more than one skill is relevant, use all relevant ones (example: UI + copy → `ui-ux-pro-max` + `anti-slop`).
+3. Do not skip a skill just because "the task looks simple".
+4. After finishing, the agent must state which skills were used in the work summary.
+5. If a relevant skill is unavailable or fails to load, the agent must stop and report, not continue without the skill.
 
-### C. Larangan
+### C. Prohibitions
 
-- Dilarang menghasilkan UI atau copy yang melanggar `anti-slop` (generik, hype, emoji berlebihan, pola AI slop).
-- Dilarang mengabaikan `DESIGN.md` + `ui-ux-pro-max` saat mengerjakan tampilan.
-- Dilarang memakai pola web legacy jika `modern-web-guidance` menyediakan solusi modern yang sesuai stack (Laravel + Vue + Inertia + Tailwind).
+- Do not produce UI or copy that violates `anti-slop` (generic, hype, excessive emoji, AI slop patterns).
+- Do not ignore `DESIGN.md` + `ui-ux-pro-max` when working on visuals.
+- Do not use legacy web patterns if `modern-web-guidance` provides a suitable modern solution for the stack (Laravel + Vue + Inertia + Tailwind).
 
-### D. Integrasi
+### D. Integration
 
-Section ini selaras dengan aturan mobile-first, larangan kartu SaaS generik, aturan copy Bahasa Indonesia, dan Definition of Done. Jangan hapus aturan lama; perkuat dengan skill.
+This section aligns with the mobile-first rules, the generic SaaS card prohibition, the Indonesian UI copy rules, and the Definition of Done. Do not remove the old rules; strengthen them with skills.
 
-## 4. Teknologi proyek
+## 4. Project technology
 
-Stack yang ditetapkan:
+Set stack:
 - Laravel 12
-- Vue 3 dengan Composition API
+- Vue 3 with Composition API
 - Inertia.js
 - Tailwind CSS
 - Vite
-- TypeScript sesuai konfigurasi proyek yang sudah ada
+- TypeScript per the project configuration already in place
 
-Jangan mengubah major version framework atau menambahkan library tanpa alasan teknis yang jelas. Sebelum mengubah konfigurasi, periksa `package.json`, lockfile, dan konfigurasi aktual proyek.
+Do not change the major version of a framework or add libraries without a clear technical reason. Before changing configuration, check `package.json`, lockfile, and the actual project configuration.
 
-**Catatan kompatibilitas Tailwind:** dokumen awal menyebut directive `@theme` yang merupakan pola Tailwind CSS v4, sedangkan konfigurasi repository yang pernah diperiksa menunjukkan Tailwind CSS v3. Jangan mengasumsikan versinya. Verifikasi dependency dan konfigurasi aktual terlebih dahulu. Gunakan cara konfigurasi token yang sesuai dengan versi yang benar-benar terpasang; jangan melakukan upgrade major hanya untuk mengikuti contoh dokumentasi.
+**Tailwind compatibility note:** the initial document mentions the `@theme` directive, which is a Tailwind CSS v4 pattern, while the repository configuration that was previously inspected indicates Tailwind CSS v3. Do not assume the version. Verify the dependency and actual configuration first. Use a token configuration method appropriate to the version actually installed; do not perform a major upgrade just to follow documentation examples.
 
-Data prototype berada di `resources/js/data/mock.js`. Database MySQL baru masuk pada fase backend sesuai `ROADMAP.md`.
+Prototype data lives in `resources/js/data/mock.js`. The MySQL database is introduced in the backend phase per `ROADMAP.md`.
 
-## 5. Aturan mobile-first
+## 5. Mobile-first rules
 
-- Rancang terlebih dahulu untuk lebar layar 360 px.
-- Setelah layout mobile selesai, pastikan tampilan tetap nyaman pada 390 px dan 768 px.
-- Pada desktop, pertahankan alur dalam satu kolom dengan lebar maksimum 480 px dan posisi terpusat.
-- Target sentuh minimal 44 × 44 px.
-- Satu layar berfokus pada satu keputusan utama.
-- Tombol aksi utama berada di area bawah layar dan tidak menutupi konten.
-- Perhatikan safe area perangkat mobile.
-- Jangan membuat layout desktop lebar sebelum ada kebutuhan yang disetujui.
+- Design first for a 360 px screen width.
+- Once the mobile layout is complete, make sure the display stays comfortable at 390 px and 768 px.
+- On desktop, keep the flow in a single column with a maximum width of 480 px and centered position.
+- Touch targets minimum 44 × 44 px.
+- One screen focuses on one main decision.
+- The main action button sits at the bottom of the screen and must not cover content.
+- Pay attention to mobile safe areas.
+- Do not build a wide desktop layout before an approved need exists.
 
-## 6. Aturan ketersediaan barber pada prototype
+## 6. Barber availability rules for the prototype
 
-- Barber dianggap tersedia secara default.
-- Jangan menambahkan properti boolean `isAvailable` pada data barber.
-- Gunakan `offDays` berupa array tanggal ISO `YYYY-MM-DD` untuk demonstrasi tanggal barber tidak masuk.
-- `Siapa saja` menjadi pilihan default pada layar Pilih barber.
-- Barber yang tidak masuk tetap ditampilkan, tetapi disabled, dengan label `Tidak masuk hari ini`.
-- Opsi `Siapa saja` tidak boleh memilih barber yang tidak tersedia.
-- Jika semua barber tidak tersedia pada tanggal tersebut, tampilkan empty state dengan arahan untuk memilih tanggal lain.
-- Jika tanggal berubah dan barber pilihan menjadi tidak tersedia, jangan mengganti barber secara diam-diam. Minta pelanggan memilih barber lain atau tanggal lain dan tampilkan penjelasan.
-- Jangan membangun panel pengaturan ketersediaan, audit log, undo, atau notifikasi pada fase prototype.
+- Barbers are considered available by default.
+- Do not add a boolean `isAvailable` property to barber data.
+- Use `offDays` as an array of ISO dates `YYYY-MM-DD` to demonstrate dates a barber is off.
+- `Siapa saja` is the default choice on the Select barber screen.
+- Barbers who are off are still displayed, but disabled, with the label `Tidak masuk hari ini`.
+- The `Siapa saja` option must not select an unavailable barber.
+- If all barbers are unavailable on that date, show an empty state with guidance to choose another date.
+- If the date changes and the selected barber becomes unavailable, do not silently switch the barber. Ask the customer to choose another barber or date and show an explanation.
+- Do not build an availability settings panel, audit log, undo, or notifications in the prototype phase.
 
-Model `offDays` hanya untuk prototype. Model exception berbasis rentang waktu dan aturan operasional produksi dijelaskan di `PRD.md`.
+The `offDays` model is for the prototype only. The production exception model based on time ranges and operational rules is described in `PRD.md`.
 
-## 7. Bahasa dan UI copy
+## 7. Language and UI copy
 
-- Semua teks yang terlihat oleh pelanggan menggunakan Bahasa Indonesia yang sederhana, ramah, dan singkat.
-- Gunakan sentence case, bukan label huruf kapital semua.
-- Tombol menjelaskan tindakan, misalnya `Pilih barber` dan `Konfirmasi booking`.
-- Gunakan istilah yang sama untuk tindakan yang sama di semua layar.
-- Pesan error dan empty state harus menjelaskan masalah serta langkah berikutnya.
-- Jangan menggunakan `Submit` atau `Next` pada UI pelanggan.
+- All text visible to customers uses simple, friendly, concise Indonesian.
+- Use sentence case, not all-caps labels.
+- Buttons describe the action, for example `Pilih barber` and `Konfirmasi booking`.
+- Use the same term for the same action across all screens.
+- Error messages and empty states must explain the problem and the next step.
+- Do not use `Submit` or `Next` in the customer UI.
 
-## 8. Struktur dan gaya kode
+## 8. Code structure and style
 
-- Gunakan Vue `<script setup>` dan Composition API.
-- Satu page component untuk setiap layar di `resources/js/pages/Booking/`.
-- Komponen yang digunakan ulang, seperti service option, barber card, time slot, dan step header, ditempatkan di `resources/js/components/`.
-- Simpan mock data di `resources/js/data/mock.js`.
-- Ikuti struktur, alias, dan pola import yang sudah digunakan repository.
-- Hindari duplikasi data dan logika antarhalaman.
-- Jangan membuat API palsu atau backend berbasis `localStorage`.
-- Jangan menambahkan dependency tanpa kebutuhan yang dapat dijelaskan.
-- Jangan menyebarkan nilai warna mentah; gunakan design token dari `DESIGN.md` melalui konfigurasi yang sesuai dengan versi Tailwind terpasang.
+- Use Vue `<script setup>` and the Composition API.
+- One page component per screen in `resources/js/pages/Booking/`.
+- Reusable components such as service option, barber card, time slot, and step header are placed in `resources/js/components/`.
+- Store mock data in `resources/js/data/mock.js`.
+- Follow the structure, aliases, and import patterns already used by the repository.
+- Avoid duplicating data and logic across screens.
+- Do not create fake APIs or backends based on `localStorage`.
+- Do not add dependencies without a justifiable need.
+- Do not spread raw color values; use design tokens from `DESIGN.md` through the configuration appropriate to the installed Tailwind version.
 
-### Bentuk data mock
+### Mock data shape
 
-`resources/js/data/mock.js` menyediakan tiga array dengan bentuk stabil:
+`resources/js/data/mock.js` provides three stable arrays:
 
 ```js
 export const services = [
@@ -172,16 +172,16 @@ export const timeSlots = [
 ]
 ```
 
-Ketentuan data:
-- `price` berupa angka, bukan string berformat.
-- `duration` dalam menit.
-- `description` singkat dan berbahasa Indonesia.
-- `badge` bersifat opsional. Hanya layanan Regular yang memiliki badge `Rekomendasi`.
-- Jangan mengubah bentuk data tanpa memeriksa semua komponen yang menggunakannya.
+Data rules:
+- `price` is a number, not a formatted string.
+- `duration` in minutes.
+- `description` is short and in Indonesian.
+- `badge` is optional. Only the Regular service has the badge `Rekomendasi`.
+- Do not change the data shape without checking all components that use it.
 
-## 9. Aturan perubahan dan Git
+## 9. Changes and Git
 
-Gunakan Conventional Commits. Pesan commit ditulis dalam Bahasa Inggris, singkat (maksimal 72 karakter), menggunakan bentuk imperatif, dan tanpa titik di akhir.
+Use Conventional Commits. Commit messages are written in English, short (max 72 characters), in imperative form, and without a trailing period.
 
 Format:
 ```text
@@ -192,16 +192,16 @@ optional body
 optional footer
 ```
 
-Jenis commit:
-- `feat`: fitur baru yang terlihat pengguna.
-- `fix`: perbaikan bug.
-- `docs`: perubahan dokumentasi.
-- `style`: perubahan format tanpa perubahan logika.
-- `refactor`: perubahan struktur kode tanpa fitur atau perbaikan perilaku.
-- `chore`: tooling, dependency, atau konfigurasi.
-- `test`: penambahan atau perubahan pengujian.
+Commit types:
+- `feat`: new user-visible feature.
+- `fix`: bug fix.
+- `docs`: documentation change.
+- `style`: formatting change without logic change.
+- `refactor`: code structure change without feature or behavior change.
+- `chore`: tooling, dependency, or configuration.
+- `test`: test addition or change.
 
-Contoh:
+Examples:
 ```text
 feat(service): add service selection state
 feat(barber): disable unavailable barber cards
@@ -209,43 +209,43 @@ fix(time): reset invalid barber selection after date change
 docs: align booking prototype documentation
 ```
 
-Aturan Git:
-- Satu commit untuk satu perubahan logis.
-- Gunakan branch singkat seperti `feat/...`, `fix/...`, atau `docs/...`.
-- Jangan mengerjakan feature langsung di `main`.
-- Jangan commit `.env`, `vendor/`, `node_modules/`, atau `public/build/`.
-- Jangan amend atau force-push commit yang sudah dipush.
-- Pastikan aplikasi atau pemeriksaan yang relevan berhasil sebelum commit. Jika harus menyimpan pekerjaan sementara, gunakan prefix `wip:` dan selesaikan sebelum melanjutkan.
+Git rules:
+- One commit for one logical change.
+- Use short branches such as `feat/...`, `fix/...`, or `docs/...`.
+- Do not work on features directly in `main`.
+- Do not commit `.env`, `vendor/`, `node_modules/`, or `public/build/`.
+- Do not amend or force-push already pushed commits.
+- Make sure the application or relevant checks pass before committing. If work must be saved temporarily, use the `wip:` prefix and finish before continuing.
 
-### Aturan commit wajib (AI Agent)
+### Mandatory commit rules (AI Agent)
 
-1. Setiap tugas yang mengubah file wajib diakhiri blok "Commit message" sebagai bagian terakhir jawaban. Tanpa blok ini, tugas dianggap belum selesai.
-2. Satu perubahan logis = satu pesan commit. Jika tugas berisi beberapa perubahan logis, tulis beberapa pesan commit, satu per perubahan.
-3. Tugas yang hanya membaca atau menganalisis tidak perlu pesan commit.
-4. Pesan commit ditulis setelah build, lint, dan format check lulus. Jika ada yang gagal, laporkan dan perbaiki dulu.
-5. Format: `type(scope): subject`, Bahasa Inggris, imperatif, maks. 72 karakter, tanpa titik di akhir.
-6. Agent hanya menuliskan pesan commit. Agent tidak menjalankan `git commit` kecuali diminta.
+1. Every task that changes files must end with a "Commit message" block as the last part of the answer. Without this block, the task is considered incomplete.
+2. One logical change = one commit message. If a task contains multiple logical changes, write multiple commit messages, one per change.
+3. Tasks that only read or analyze do not need a commit message.
+4. Commit messages are written after build, lint, and format checks pass. If any fail, report and fix first.
+5. Format: `type(scope): subject`, English, imperative, max. 72 characters, no trailing period.
+6. The agent only writes the commit message. The agent does not run `git commit` unless asked.
 
-## 10. Larangan
+## 10. Prohibitions
 
-- Jangan membangun fitur di luar fase aktif tanpa persetujuan.
-- Jangan membuat database, migration, autentikasi, panel admin, atau panel barber selama fase prototype.
-- Jangan membuat backend palsu dengan `localStorage`.
-- Jangan mengarang endpoint atau API yang belum tersedia.
-- Jangan menambahkan animasi di luar `DESIGN.md`.
-- Jangan menggunakan pola visual kartu SaaS generik berupa kumpulan kartu seragam dengan bayangan abu-abu.
-- Jangan menggunakan foto stok barber. Gunakan placeholder sampai foto asli tersedia.
-- Jangan menggunakan toggle boolean untuk status ketersediaan barber.
-- Jangan mengganti pilihan barber pelanggan secara diam-diam.
+- Do not build features outside the active phase without approval.
+- Do not create a database, migration, authentication, admin panel, or barber panel during the prototype phase.
+- Do not create a fake backend with `localStorage`.
+- Do not invent endpoints or APIs that do not exist.
+- Do not add animations outside `DESIGN.md`.
+- Do not use generic SaaS visual card patterns made of uniform card collections with gray shadows.
+- Do not use stock barber photos. Use placeholders until real photos are available.
+- Do not use a boolean toggle for barber availability status.
+- Do not silently replace the customer's barber selection.
 
-## 11. Definition of Done fase prototype
+## 11. Definition of Done for the prototype phase
 
-Prototype dinyatakan selesai jika:
-- Lima layar customer flow pada `PRD.md` dapat dijangkau dalam urutan yang benar.
-- Alur dapat didemonstrasikan menggunakan mock data.
-- Pilihan layanan, barber, tanggal, dan jam tercermin dengan benar pada ringkasan.
-- State tersedia, terpilih, dan tidak tersedia ditampilkan dengan jelas.
-- Tidak ada fitur backend atau panel di luar ruang lingkup prototype.
-- Tampilan diperiksa pada lebar 360 px, 390 px, dan 768 px.
-- Warna, tipografi, spacing, aksesibilitas, dan copy mengikuti `DESIGN.md`.
-- Build dan pemeriksaan yang tersedia pada repository berhasil.
+The prototype is considered complete when:
+- The five customer flow screens in `PRD.md` can be reached in the correct order.
+- The flow can be demonstrated using mock data.
+- Service, barber, date, and time selections are reflected correctly in the summary.
+- Available, selected, and unavailable states are displayed clearly.
+- No backend features or panels exist outside prototype scope.
+- The display has been checked at 360 px, 390 px, and 768 px widths.
+- Colors, typography, spacing, accessibility, and copy follow `DESIGN.md`.
+- Build and checks available in the repository succeed.

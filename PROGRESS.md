@@ -1,75 +1,75 @@
 # Progress — hairflystudio Booking
 
-## Fase Aktif
+## Active phase
 
-Fase 2 — Fondasi backend dan database (Sedang dikerjakan)
+Phase 2 — Backend and database foundation (In progress)
 
-## Status per Fase
+## Status by phase
 
-| Fase | Nama | Status |
-|------|------|--------|
-| 0 | Persiapan dan pemeriksaan proyek | Selesai |
-| 1 | Customer booking prototype | Selesai |
-| 2 | Fondasi backend dan database | Sedang dikerjakan |
-| 3 | Booking engine dan customer booking nyata | Belum dimulai |
-| 4 | Autentikasi dan admin panel | Belum dimulai |
-| 5 | Operasional booking dan barber | Belum dimulai |
-| 6 | Riwayat customer dan notifikasi | Belum dimulai |
-| 7 | Evaluasi pembayaran, QA, dan deployment | Belum dimulai |
+| Phase | Name | Status |
+|---|---|---|
+| 0 | Preparation and project inspection | Done |
+| 1 | Customer booking prototype | Done |
+| 2 | Backend and database foundation | In progress |
+| 3 | Booking engine and real customer booking | Not started |
+| 4 | Authentication and admin panel | Not started |
+| 5 | Booking operations and barber | Not started |
+| 6 | Customer history and notifications | Not started |
+| 7 | Payment evaluation, QA, and deployment | Not started |
 
-## Selesai
+## Done
 
-- [x] Phase 1: Customer booking prototype (5 layar, 8 komponen reusable, mock data, composable) — commit `b3a0660`
-- [x] Final UI refinement Fase 1: font Google Sans Flex konsisten, jam operasional diperbarui, alignment halaman datetime, ikon sosial di header — commit (pending)
-- [x] fix: tombol konfirmasi booking pada CustomerDetails (canConfirm) — commit (pending)
-- [x] docs: path huruf kecil di AGENTS.md (pages/, components/) — commit (lihat riwayat)
-- [x] docs: aturan commit wajib baru di AGENTS.md §9 — commit (lihat riwayat)
-- [x] fix: tanggal lokal, mock data dinamis, perilaku reset barber — commit (lihat riwayat)
-- [x] docs: buat progress.md — commit (lihat riwayat)
+- [x] Phase 1: Customer booking prototype (5 screens, 8 reusable components, mock data, composable) — commit `b3a0660`
+- [x] Final UI refinement Phase 1: consistent Google Sans Flex font, updated operating hours, datetime page alignment, social icons in header — commit (pending)
+- [x] fix: booking confirmation button on CustomerDetails (canConfirm) — commit (pending)
+- [x] docs: lowercase paths in AGENTS.md (pages/, components/) — commit (see history)
+- [x] docs: new mandatory commit rules in AGENTS.md §9 — commit (see history)
+- [x] fix: local date, dynamic mock data, barber reset behavior — commit (see history)
+- [x] docs: create progress.md — commit (see history)
 
-## Sedang Dikerjakan
+## In progress
 
-(Tidak ada)
+(None)
 
-## Belum Dikerjakan
+## Not started
 
-- [ ] Phase 2: Fondasi backend dan database (menunggu persetujuan)
-- [ ] Phase 3: Booking engine dan customer booking nyata
-- [ ] Phase 4: Autentikasi dan admin panel
-- [ ] Phase 5: Operasional booking dan barber
-- [ ] Phase 6: Riwayat customer dan notifikasi
-- [ ] Phase 7: Evaluasi pembayaran, QA, dan deployment
+- [ ] Phase 2: Backend and database foundation (awaiting approval)
+- [ ] Phase 3: Booking engine and real customer booking
+- [ ] Phase 4: Authentication and admin panel
+- [ ] Phase 5: Booking operations and barber
+- [ ] Phase 6: Customer history and notifications
+- [ ] Phase 7: Payment evaluation, QA, and deployment
 
-## Temuan Terbuka
+## Open findings
 
-| # | Masalah | File Terkait | Tingkat | Status |
-|---|---------|-------------|---------|--------|
-| 1 | Ketidaksesuaian path huruf kapital di AGENTS.md | `AGENTS.md` §8 | Tinggi | Selesai (diperbaiki) |
-| 2 | Mock data slot hanya 2 hari | `resources/js/data/mock.js` | Sedang | Selesai (dibuat dinamis, 7 hari) |
-| 3 | `toISOString()` UTC untuk tanggal hari ini | `SelectDateTime.vue` | Sedang | Selesai (diganti tanggal lokal) |
-| 4 | Barber di-reset diam-diam saat tanggal berubah | `useBookingFlow.ts`, `SelectDateTime.vue` | Tinggi | Selesai (pesan ditampilkan sebelum reset) |
-| 5 | Barber tidak tersedia tidak ditandai di SelectBarber pada kunjungan pertama | `SelectBarber.vue` | Rendah | Selesai (pakai tanggal default hari ini) |
-| 6 | Tombol demo Confirmation menggunakan `alert()` | `Confirmation.vue` | Rendah | Dipertahankan (sesuai keputusan) |
-| 7 | Pesan "tidak masuk" tidak tampil pada initial load | `SelectDateTime.vue` | Rendah | Selesai (watch dengan immediate: true) |
+| # | Issue | Related file | Severity | Status |
+|---|---|---|---|---|
+| 1 | Capitalization path mismatch in AGENTS.md | `AGENTS.md` §8 | High | Done (fixed) |
+| 2 | Mock slot data only 2 days | `resources/js/data/mock.js` | Medium | Done (made dynamic, 7 days) |
+| 3 | `toISOString()` UTC for today's date | `SelectDateTime.vue` | Medium | Done (replaced with local date) |
+| 4 | Barber silently reset when date changed | `useBookingFlow.ts`, `SelectDateTime.vue` | High | Done (message shown before reset) |
+| 5 | Unavailable barber not marked on first SelectBarber visit | `SelectBarber.vue` | Low | Done (uses today's date by default) |
+| 6 | Confirmation demo buttons use `alert()` | `Confirmation.vue` | Low | Retained (per decision) |
+| 7 | "Not in" message not shown on initial load | `SelectDateTime.vue` | Low | Done (watch with immediate: true) |
 
-## Keputusan Terbaru (Revisi Prototype)
+## Recent decisions (prototype revision)
 
-- Model potongan (chip) dan catatan tambahan dihapus dari layar 4. Customer menyampaikan model potongan langsung ke barber.
-- `Siapa saja` menjadi pilihan default di layar Pilih barber.
-- Nomor WhatsApp: hanya angka, diawali 08, panjang 10–13 digit (batas tegas, kurang/lebih ditolak), tampil dengan spasi tiap 4 angka, keyboard angka di HP.
-- Kartu layanan dan barber: ukuran sama besar, nama semibold, tidak bergeser saat dipilih (ring inset).
-- Komponen StyleChips dihapus (Commit 5).
-- Warna muted diperbarui dari #8C7A68 ke #706050 (WCAG AA compliant).
-- Kursor nomor WhatsApp dapat melompat ke akhir saat edit di tengah angka: diterima untuk prototype.
-- Customer booking hanya tema terang (tidak mengikuti dark mode sistem). Teks sekunder memakai token mutedText (#706050).
+- Cut style (chip) and additional notes removed from screen 4. Customers communicate the cut style directly to the barber.
+- `Siapa saja` becomes the default choice on the Select barber screen.
+- WhatsApp number: digits only, starts with `08`, length 10–13 digits (strict, shorter/longer rejected), displayed with a space every 4 digits, numeric keyboard on mobile.
+- Service and barber cards: same size, semibold names, no shift when selected (inset ring).
+- StyleChips component removed (Commit 5).
+- Muted color updated from #8C7A68 to #706050 (WCAG AA compliant).
+- WhatsApp number cursor may jump to the end when editing in the middle of the digits: accepted for the prototype.
+- Customer booking uses only the light theme (does not follow system dark mode). Secondary text uses the mutedText token (#706050).
 
-## Temuan Penyebab Revisi
+## Causes of revisions
 
-- Card bergeser saat dipilih: border 1 px → border-2 mengubah ukuran isi.
-- Judul menyatu dengan keterangan: nama dan deskripsi tanpa perbedaan weight yang cukup.
-- Placeholder hitam pekat: warna placeholder sama dengan teks input.
+- Card shifted when selected: border 1 px → border-2 changed inner size.
+- Title blended with caption: name and description without enough weight difference.
+- Dark placeholder: placeholder color same as input text.
 
-## Langkah Berikutnya
+## Next steps
 
-- Menunggu persetujuan untuk memulai Phase 2: Fondasi backend dan database.
-- Review prototype oleh owner sebelum backend dirancang.
+- Awaiting approval to start Phase 2: Backend and database foundation.
+- Owner review of the prototype before backend design.

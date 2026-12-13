@@ -1,147 +1,147 @@
 # Product Requirements Document — hairflystudio Booking
 
-## 1. Gambaran umum
+## 1. Overview
 
-hairflystudio saat ini menggunakan Instagram dan Linktree untuk menampilkan informasi kontak, tetapi belum memiliki sistem booking. Ketika barbershop ramai, pelanggan dapat menunggu sekitar 30 menit hingga 1 jam atau lebih. Pelanggan baru juga belum tentu mengenal barber berdasarkan nama, sementara barber pilihan mereka mungkin sedang sibuk ketika barber lain tersedia.
+hairflystudio currently uses Instagram and Linktree to display contact information, but has no booking system. When the barbershop is busy, customers may wait around 30 minutes to 1 hour or more. New customers may not recognize barbers by name, while their preferred barber may be busy when another barber is available.
 
-hairflystudio Booking adalah website mobile yang memungkinkan pelanggan memilih layanan, barber, tanggal, dan jam, kemudian memperoleh kode booking. Website dibuka melalui tautan di bio Instagram sehingga pelanggan tidak perlu memasang aplikasi.
+hairflystudio Booking is a mobile website that lets customers choose a service, barber, date, and time, then receive a booking code. The website is opened through a link in the Instagram bio, so customers do not need to install an app.
 
-Produk ini ditujukan untuk satu barbershop dan bukan platform SaaS.
+The product is intended for a single barbershop and is not a SaaS platform.
 
-## 2. Tujuan prototype
+## 2. Prototype purpose
 
-Prototype bertujuan untuk:
-- Memperlihatkan tampilan dan alur booking kepada owner melalui perangkat mobile.
-- Menguji arah visual bernuansa cokelat.
-- Menguji alur customer booking dari pemilihan layanan sampai konfirmasi.
+The prototype aims to:
+- Show the booking look and flow to the owner on a mobile device.
+- Test the brown-toned visual direction.
+- Test the customer booking flow from service selection to confirmation.
 
-Prototype **bukan** sistem booking produksi dan belum memproses transaksi atau menyimpan booking sungguhan.
+The prototype is **not** a production booking system and does not process transactions or store real bookings.
 
-## 3. Pengguna dan ruang lingkup
+## 3. Users and scope
 
-| Pengguna | Akun | Prototype |
+| User | Account | Prototype |
 |---|---|---|
-| Customer | Tidak perlu akun; mengisi nama dan nomor WhatsApp | Termasuk |
-| Admin / owner | Login | Tidak termasuk |
-| Barber | Login | Tidak termasuk |
+| Customer | No account needed; fills in name and WhatsApp number | Included |
+| Admin / owner | Login | Not included |
+| Barber | Login | Not included |
 
-Tidak ada registrasi atau login customer.
+No customer registration or login.
 
-## 4. Keputusan produk
+## 4. Product decisions
 
-Keputusan berikut menjadi acuan selama implementasi, kecuali diubah melalui revisi dokumen:
+The following decisions are the reference during implementation unless changed through document revision:
 
-- **Mobile web first.** Desktop tetap dapat digunakan, tetapi bukan fokus desain awal.
-- **Tanpa login customer.** Identitas customer menggunakan nama dan nomor WhatsApp.
-- **Tanpa landing page terpisah.** Halaman booking menjadi halaman utama, dengan header kecil berisi nama, jam operasional, dan tautan Maps serta Instagram.
-- **Layanan wajib dipilih.** Regular menjadi pilihan awal agar customer dapat melanjutkan dengan cepat.
-- **Harga dan durasi layanan.** Harga ditampilkan kepada customer. Durasi digunakan pada sistem produksi untuk menghitung slot.
-- **Pembayaran.** Booking tidak memerlukan pembayaran di website. Pembayaran dilakukan di tempat menggunakan tunai atau QRIS. Tidak ada pembayaran online pada ruang lingkup awal.
-- **Pilihan barber.** `Siapa saja` menjadi pilihan default pada layar Pilih barber agar customer dapat melanjutkan dengan cepat. Customer juga dapat memilih barber tertentu untuk mendapatkan jadwal paling cepat.
-- **Ketersediaan barber.** Barber tersedia secara default. Ketidakhadiran dicatat sebagai exception berdasarkan tanggal dan rentang waktu, bukan toggle status permanen.
-- **Nomor WhatsApp.** Hanya angka, diawali `08`, panjang 10–13 digit (batas bawah dan atas tegas). Kurang dari 10 digit: error "Nomor terlalu pendek. Minimal 10 angka ya." Lebih dari 13 digit: digit ke-14 tidak bisa diketik; jika ditempel lebih dari 13 digit, tampilkan error "Nomor terlalu panjang. Maksimal 13 angka ya." (tidak dipotong diam-diam). Awalan bukan 08 atau karakter tidak valid: error "Nomor WhatsApp belum benar. Cek lagi ya." Ditampilkan dengan spasi setiap 4 angka (contoh `0812 3456 7890`). Menggunakan keyboard angka pada perangkat mobile.
-- **Kartu layanan dan barber.** Semua kartu memiliki ukuran sama besar. Nama layanan dan nama barber menggunakan font semibold. State terpilih tidak mengubah ukuran kartu; tampilan terpilih memakai ring inset (`ring-1 ring-inset ring-brass`) dengan border tetap 1 px.
+- **Mobile web first.** Desktop remains usable, but is not the initial design focus.
+- **No customer login.** Customer identity uses name and WhatsApp number.
+- **No separate landing page.** The booking page is the main page, with a small header containing the name, operating hours, and Maps and Instagram links.
+- **Service selection is required.** Regular is the initial selection so customers can proceed quickly.
+- **Service price and duration.** Price is shown to customers. Duration is used by the production system to calculate slots.
+- **Payment.** Booking requires no payment on the website. Payment is made on site using cash or QRIS. No online payment is in the initial scope.
+- **Barber selection.** `Siapa saja` is the default choice on the Select barber screen so customers can proceed quickly. Customers may also choose a specific barber to get the earliest schedule.
+- **Barber availability.** Barbers are available by default. Absences are recorded as exceptions by date and time range, not as a permanent status toggle.
+- **WhatsApp number.** Digits only, starts with `08`, length 10–13 digits (strict lower and upper limits). Fewer than 10 digits: error "Nomor terlalu pendek. Minimal 10 angka ya." More than 13 digits: the 14th digit cannot be typed; if pasted with more than 13 digits, show error "Nomor terlalu panjang. Maksimal 13 angka ya." (not silently truncated). Wrong prefix or invalid characters: error "Nomor WhatsApp belum benar. Cek lagi ya." Displayed with a space every 4 digits (for example `0812 3456 7890`). Uses a numeric keyboard on mobile devices.
+- **Service and barber cards.** All cards share the same size. Service name and barber name use semibold font. The selected state does not change card size; the selected appearance uses an inset ring (`ring-1 ring-inset ring-brass`) with the border staying 1 px.
 
 ## 5. Customer booking flow
 
-Flow terdiri dari empat langkah input dan satu layar hasil konfirmasi. Dengan demikian, terdapat lima layar, tetapi indikator progres hanya menghitung empat langkah sebelum konfirmasi.
+The flow consists of four input steps and one confirmation result screen. Thus there are five screens, but the progress indicator counts only the four steps before confirmation.
 
-### Layar 1 — Pilih layanan
+### Screen 1 — Select service
 
-- Header kecil: nama/logo `hairflystudio`, jam operasional, tombol Maps, dan Instagram.
-- Daftar layanan dengan nama, deskripsi singkat, harga, dan perkiraan durasi.
-- `Regular` dipilih secara default.
-- Tombol bawah: `Pilih barber`.
+- Small header: `hairflystudio` name/logo, operating hours, Maps button, and Instagram.
+- Service list with name, short description, price, and estimated duration.
+- `Regular` selected by default.
+- Bottom button: `Pilih barber`.
 
-### Layar 2 — Pilih barber
+### Screen 2 — Select barber
 
-- `Siapa saja` menjadi pilihan default dengan keterangan `Jadwal paling cepat`.
-- Tampilkan setiap barber menggunakan placeholder foto, nama, dan spesialisasi.
-- Barber yang tidak tersedia tetap ditampilkan dalam keadaan disabled.
-- Tombol bawah: `Pilih jam`.
+- `Siapa saja` is the default choice with the note `Jadwal paling cepat`.
+- Show each barber using a placeholder photo, name, and specialty.
+- Unavailable barbers are still shown in a disabled state.
+- Bottom button: `Pilih jam`.
 
-### Layar 3 — Pilih tanggal dan jam
+### Screen 3 — Select date and time
 
-- Pemilih tanggal horizontal untuk tujuh hari berikutnya.
-- Tampilkan slot waktu dengan state tersedia, dipilih, dan tidak tersedia.
-- Jika customer memilih `Siapa saja`, tampilkan gabungan slot barber yang tersedia.
-- Tombol bawah: `Isi data diri`.
+- Horizontal date picker for the next seven days.
+- Show time slots with available, selected, and unavailable states.
+- If the customer selects `Siapa saja`, show the combined slots of available barbers.
+- Bottom button: `Isi data diri`.
 
-### Layar 4 — Isi data diri
+### Screen 4 — Personal details
 
-- Input nama.
-- Input nomor WhatsApp (keyboard angka, hanya angka, diawali 08, panjang 10–13 digit tegas, ditampilkan dengan spasi setiap 4 angka, error saat kurang/lebih/awalan salah).
-- Ringkasan layanan, barber, tanggal, jam, dan harga.
-- Tombol bawah: `Konfirmasi booking`.
-- Caption kecil di bawah form: `Model potongan bisa kamu sampaikan langsung ke barber ya.`
+- Name input.
+- WhatsApp number input (numeric keyboard, digits only, starts with `08`, strict 10–13 digit length, displayed with a space every 4 digits, errors when too short/long/wrong prefix).
+- Summary of service, barber, date, time, and price.
+- Bottom button: `Konfirmasi booking`.
+- Small caption below the form: `Model potongan bisa kamu sampaikan langsung ke barber ya.`
 
-### Layar 5 — Booking dikonfirmasi
+### Screen 5 — Booking confirmed
 
-- Tampilkan kode booking contoh, misalnya `HF-4821`.
-- Tampilkan ringkasan layanan, barber, tanggal, jam, dan total harga.
-- Tampilkan keterangan `Bayar di tempat (tunai atau QRIS).`
-- Tombol `Kirim ke WhatsApp` dan `Lihat atau ubah booking` hanya berupa elemen demonstrasi pada prototype dan belum menjalankan integrasi atau pengelolaan booking sungguhan.
+- Show an example booking code, such as `HF-4821`.
+- Show a summary of service, barber, date, time, and total price.
+- Show the note `Bayar di tempat (tunai atau QRIS).`
+- The `Kirim ke WhatsApp` and `Lihat atau ubah booking` buttons are demonstration elements only in the prototype and do not run real integrations or booking management.
 
-## 6. Data contoh prototype
+## 6. Prototype sample data
 
-Harga dan durasi di bawah merupakan data contoh dan perlu dikonfirmasi owner sebelum digunakan pada sistem produksi.
+The prices and durations below are sample data and must be confirmed by the owner before use in the production system.
 
-| Layanan | Deskripsi | Harga | Durasi |
+| Service | Description | Price | Duration |
 |---|---|---:|---:|
-| Regular | Potong, cuci, hair tonic, styling | Rp60.000 | 30 menit |
-| Executive | Potong, cuci, hair tonic, styling, shaving, scrub, handuk H/C | Rp110.000 | 60 menit |
-| Executive Masker | Potong, cuci, hair tonic, styling, shaving, scrub, handuk H/C, masker | Rp150.000 | 75 menit |
-| Shaving Head | Foam, shaving, handuk H/C | Rp100.000 | 30 menit |
-| Shaving | Foam, shaving, handuk H/C, scrub | Rp60.000 | 20 menit |
-| Full service | Potong, cuci, hair tonic, styling, shaving, scrub, handuk H/C, masker, masker rambut | Rp170.000 | 90 menit |
+| Regular | Potong, cuci, hair tonic, styling | Rp60.000 | 30 minutes |
+| Executive | Potong, cuci, hair tonic, styling, shaving, scrub, handuk H/C | Rp110.000 | 60 minutes |
+| Executive Masker | Potong, cuci, hair tonic, styling, shaving, scrub, handuk H/C, masker | Rp150.000 | 75 minutes |
+| Shaving Head | Foam, shaving, handuk H/C | Rp100.000 | 30 minutes |
+| Shaving | Foam, shaving, handuk H/C, scrub | Rp60.000 | 20 minutes |
+| Full service | Potong, cuci, hair tonic, styling, shaving, scrub, handuk H/C, masker, masker rambut | Rp170.000 | 90 minutes |
 
-Data barber:
-- Gunakan empat barber placeholder dengan nama depan dan satu spesialisasi.
-- Gunakan placeholder foto sampai foto asli tersedia.
-- Data prototype menggunakan `offDays`, yaitu array tanggal berformat ISO `YYYY-MM-DD`.
-- Jam operasional contoh: Sen–Kam dan Min 07.00–22.00, Jum 13.00–22.00, Sab 07.00–18.00.
-- Sebagian slot dapat ditandai tidak tersedia untuk memperlihatkan state UI.
+Barber data:
+- Use four placeholder barbers with a first name and one specialty.
+- Use placeholder photos until real photos are available.
+- Prototype data uses `offDays`, an array of ISO dates in `YYYY-MM-DD` format.
+- Example operating hours: Sen–Kam and Min 07.00–22.00, Jum 13.00–22.00, Sab 07.00–18.00.
+- Some slots may be marked unavailable to demonstrate the UI state.
 
-Bentuk data mock dan contoh implementasinya ditetapkan di `AGENTS.md`.
+Mock data shape and implementation examples are defined in `AGENTS.md`.
 
-## 7. Di luar ruang lingkup prototype
+## 7. Out of prototype scope
 
-Hal-hal berikut tidak boleh dibangun pada fase prototype:
-- Database dan migration.
-- Logika ketersediaan slot yang terhubung ke database.
-- Pencegahan double booking di backend.
-- Panel admin dan panel barber.
-- Login dan autentikasi.
-- Pembayaran online atau pemrosesan pembayaran QRIS.
-- Refund.
-- Otomatisasi WhatsApp dan OTP.
-- Halaman pengelolaan atau pembatalan booking yang benar-benar berfungsi.
-- Review, loyalty, dan laporan.
-- Layout khusus desktop.
+The following must not be built during the prototype phase:
+- Database and migrations.
+- Slot availability logic connected to a database.
+- Backend double-booking prevention.
+- Admin panel and barber panel.
+- Login and authentication.
+- Online payment or QRIS payment processing.
+- Refunds.
+- WhatsApp automation and OTP.
+- Truly functional booking management or cancellation pages.
+- Reviews, loyalty, and reports.
+- Desktop-specific layout.
 
-## 8. Roadmap implementasi
+## 8. Implementation roadmap
 
-Urutan fase, dependensi, dan kriteria penyelesaian dijelaskan di `ROADMAP.md`. Ringkasan arah pengembangan setelah prototype:
+Phase order, dependencies, and completion criteria are described in `ROADMAP.md`. Summary of development direction after the prototype:
 
-1. Menyelesaikan dan mendapatkan persetujuan prototype customer.
-2. Membangun database dan logika booking serta slot.
-3. Membangun autentikasi dan panel admin untuk operasional.
-4. Menambahkan pengelolaan status booking dan pencatatan waktu selesai.
-5. Menambahkan riwayat customer berdasarkan nomor WhatsApp.
-6. Mengevaluasi integrasi pembayaran online sebagai fitur opsional.
+1. Complete and get approval for the customer prototype.
+2. Build the database and booking/slot logic.
+3. Build authentication and the admin panel for operations.
+4. Add booking status management and actual end-time recording.
+5. Add customer history based on WhatsApp number.
+6. Evaluate online payment integration as an optional feature.
 
-Jangan menganggap seluruh fitur fase berikutnya otomatis disetujui untuk implementasi. Periksa keputusan dan kriteria di `ROADMAP.md` sebelum memulai setiap fase.
+Do not assume all following-phase features are automatically approved for implementation. Check decisions and criteria in `ROADMAP.md` before starting each phase.
 
-## 9. Aturan ketersediaan barber
+## 9. Barber availability rules
 
-Bagian ini menetapkan model yang harus dipertahankan oleh prototype agar implementasi berikutnya tidak terkunci pada model data yang keliru.
+This section defines the model that the prototype must preserve so later implementation is not locked into an incorrect data model.
 
-### 9.1 Model data produksi (belum dibangun pada prototype)
+### 9.1 Production data model (not built in the prototype)
 
-- Barber tersedia secara default.
-- Jangan menyimpan `is_available` sebagai status boolean permanen.
-- Ketidakhadiran dicatat sebagai exception berdasarkan waktu.
-- Bentuk tabel konseptual:
+- Barbers are available by default.
+- Do not store `is_available` as a permanent boolean status.
+- Absences are recorded as time-based exceptions.
+- Conceptual table shape:
 
 ```text
 barber_unavailability (
@@ -158,29 +158,29 @@ barber_unavailability (
 ```
 
 - `type`: `off | sick | alpha | break | other`.
-- Ketersediaan dijawab melalui query: apakah ada exception yang mencakup barber pada tanggal dan waktu yang diminta?
-- Tidak diperlukan scheduler atau cron untuk membalik status ketersediaan setelah rentang waktu berakhir.
-- Batas maksimum durasi exception, misalnya 14 hari, perlu ditetapkan agar kesalahan input dapat terdeteksi. Pengecualian memerlukan persetujuan owner.
+- Availability is answered through a query: is there an exception covering this barber at the requested date and time?
+- No scheduler or cron is needed to flip availability status after the time range ends.
+- A maximum exception duration, for example 14 days, is needed so input errors can be detected. Exceptions require owner approval.
 
-### 9.2 Perilaku customer
+### 9.2 Customer behavior
 
-- Barber dengan exception aktif pada tanggal yang dipilih tetap ditampilkan, tetapi disabled.
-- Label prototype: `Tidak masuk hari ini`.
-- Barber yang disabled tidak memiliki border brass, check mark, atau interaksi keyboard.
-- `Siapa saja` mengecualikan barber yang tidak tersedia.
-- Jika semua barber tidak tersedia, tampilkan: `Belum ada barber yang buka di tanggal ini. Coba tanggal lain ya.`
-- Jika customer memilih barber tertentu lalu mengganti tanggal ke tanggal ketika barber tersebut tidak tersedia, jangan mengganti barber secara diam-diam. Tampilkan pesan yang menjelaskan masalah dan minta customer memilih barber atau tanggal lain. Pilihan barber yang tidak valid harus di-reset setelah pesan ditampilkan.
+- A barber with an active exception on the selected date is still shown, but disabled.
+- Prototype label: `Tidak masuk hari ini`.
+- Disabled barbers have no brass border, check mark, or keyboard interaction.
+- `Siapa saja` excludes unavailable barbers.
+- If all barbers are unavailable, show: `Belum ada barber yang buka di tanggal ini. Coba tanggal lain ya.`
+- If a customer selects a specific barber then changes the date to one when that barber is unavailable, do not silently switch the barber. Show a message explaining the problem and ask the customer to choose another barber or date. The invalid barber selection must be reset after the message is shown.
 
-### 9.3 Pengamanan panel admin (fase berikutnya)
+### 9.3 Admin panel safeguards (later phase)
 
-- Hanya owner yang dapat menetapkan ketidakhadiran barber.
-- Barber hanya dapat mengajukan permintaan.
-- Alasan wajib diisi.
-- Sebelum menyimpan, tampilkan booking yang terdampak, misalnya `Ada 3 booking terdampak`.
-- Jika ada booking terdampak, admin harus memilih tindakan untuk setiap booking sebelum exception disimpan: alihkan barber, minta customer booking ulang, atau batalkan.
-- Sediakan jendela undo sekitar 10 detik setelah penyimpanan.
-- Gunakan soft delete dan halaman riwayat ketersediaan per barber.
-- Catat perubahan dalam audit log:
+- Only the owner may set barber absences.
+- Barbers may only submit requests.
+- A reason is required.
+- Before saving, show affected bookings, for example `Ada 3 booking terdampak`.
+- If there are affected bookings, the admin must choose an action for each booking before the exception is saved: reassign barber, ask the customer to rebook, or cancel.
+- Provide an undo window of about 10 seconds after saving.
+- Use soft delete and a per-barber availability history page.
+- Record changes in the audit log:
 
 ```text
 audit_log (
@@ -198,28 +198,28 @@ audit_log (
 )
 ```
 
-- Owner menerima pemberitahuan setiap kali ada perubahan ketersediaan.
+- The owner receives a notification for every availability change.
 
-### 9.4 Penanganan booking yang sudah ada
+### 9.4 Handling existing bookings
 
-- Booking baru harus dicegah untuk barber yang sedang tidak tersedia.
-- Booking yang sudah dibuat harus ditangani dengan salah satu tindakan: alihkan ke barber lain pada jam yang sama, minta customer booking ulang, atau batalkan dengan pesan yang jelas.
-- Status yang diusulkan untuk membedakan perubahan dari pihak toko:
+- New bookings must be prevented for barbers who are unavailable.
+- Existing bookings must be handled with one of these actions: reassign to another barber at the same time, ask the customer to rebook, or cancel with a clear message.
+- Proposed statuses to distinguish shop-side changes:
   - `needs_reschedule`
   - `reassigned`
   - `canceled_by_shop`
-- Pada tahap awal, pemberitahuan dapat dilakukan secara manual dengan membuka `wa.me` beserta template pesan. Otomatisasi dapat dievaluasi kemudian.
+- In the early stage, notification may be done manually by opening `wa.me` with a message template. Automation can be evaluated later.
 
-### 9.5 Batas prototype
+### 9.5 Prototype limits
 
-Tidak satu pun fitur pada bagian 9.1–9.4 dibangun pada prototype. Prototype hanya menggunakan `offDays` di `mock.js` untuk mendemonstrasikan barber disabled dan pengecualian barber tidak tersedia dari pilihan `Siapa saja`.
+None of the features in sections 9.1–9.4 are built in the prototype. The prototype only uses `offDays` in `mock.js` to demonstrate disabled barbers and the exclusion of unavailable barbers from the `Siapa saja` choice.
 
-## 10. Pertanyaan yang masih perlu dikonfirmasi
+## 10. Questions still to be confirmed
 
-Hal-hal berikut belum ditetapkan secara final dan tidak boleh diisi dengan asumsi tanpa konfirmasi:
-- Harga dan durasi final setiap layanan.
-- Daftar barber, spesialisasi, dan foto asli.
-- Jam operasional dan hari libur toko yang sebenarnya.
-- Aturan buffer antarbooking, jika diperlukan.
-- Batas pemesanan ke depan dan aturan pembatalan/perubahan booking.
-- Apakah pembayaran online benar-benar diperlukan setelah sistem dasar berjalan.
+The following are not yet finalized and must not be filled in with assumptions without confirmation:
+- Final price and duration of each service.
+- Barber list, specialties, and real photos.
+- Actual store operating hours and holidays.
+- Buffer rules between bookings, if needed.
+- Advance booking limits and booking cancellation/change rules.
+- Whether online payment is truly needed after the base system is running.

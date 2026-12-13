@@ -1,50 +1,50 @@
 # Architecture — hairflystudio Booking
 
-## 1. Tujuan dokumen
+## 1. Purpose of this document
 
-Dokumen ini menjelaskan batas arsitektur aplikasi hairflystudio Booking, pemisahan frontend dan backend, alur data, serta rancangan konseptual untuk fase produksi.
+This document describes the application architecture of hairflystudio Booking, the separation between frontend and backend, data flow, and the conceptual design for the production phase.
 
-Arsitektur dibagi menjadi dua kondisi:
-- **Prototype saat ini:** customer booking flow berbasis Vue dan mock data.
-- **Target produksi:** Laravel sebagai backend aplikasi, database relasional, customer booking, dan panel admin.
+The architecture is split into two conditions:
+- **Current prototype:** customer booking flow based on Vue and mock data.
+- **Production target:** Laravel as the application backend, a relational database, customer booking, and an admin panel.
 
-Jangan membangun komponen target produksi selama fase prototype. Ikuti fase aktif pada `ROADMAP.md`.
+Do not build production-target components during the prototype phase. Follow the active phase in `ROADMAP.md`.
 
-## 2. Konteks sistem
+## 2. System context
 
-hairflystudio Booking adalah aplikasi web single-tenant untuk satu barbershop.
+hairflystudio Booking is a single-tenant web application for one barbershop.
 
-Aktor sistem:
-- **Customer:** melihat layanan, memilih barber dan slot, lalu mengirim data booking tanpa akun.
-- **Admin/owner:** pada fase produksi, mengelola layanan, barber, jadwal, booking, dan operasional.
-- **Barber:** belum ditetapkan sebagai pengguna aplikasi pada rilis awal. Kebutuhan akun dan hak akses barber harus dikonfirmasi sebelum implementasi.
+System actors:
+- **Customer:** views services, chooses a barber and slot, then submits booking data without an account.
+- **Admin/owner:** in the production phase, manages services, barbers, schedules, bookings, and operations.
+- **Barber:** not yet defined as an application user in the initial release. Barber account and permission requirements must be confirmed before implementation.
 
-Sistem eksternal yang mungkin digunakan pada fase berikutnya:
-- WhatsApp melalui tautan `wa.me` untuk komunikasi manual.
-- Payment provider hanya jika pembayaran online disetujui kemudian.
-- Maps dan Instagram sebagai tautan informasi pada header customer.
+External systems that may be used in later phases:
+- WhatsApp through `wa.me` links for manual communication.
+- A payment provider only if online payment is approved later.
+- Maps and Instagram as information links in the customer header.
 
-Integrasi eksternal tersebut bukan dependency wajib prototype.
+These external integrations are not mandatory prototype dependencies.
 
-## 3. Teknologi dan tanggung jawab
+## 3. Technology and responsibilities
 
-| Lapisan | Teknologi | Tanggung jawab |
+| Layer | Technology | Responsibility |
 |---|---|---|
-| Web server dan backend | Laravel 12 | Routing, validasi server, aturan bisnis, autentikasi admin, akses data |
-| Frontend | Vue 3 | Komponen UI, state tampilan, interaksi customer dan admin |
-| Bridge halaman | Inertia.js | Mengirim props dari Laravel ke halaman Vue dan menangani navigasi |
-| Styling | Tailwind CSS | Layout, responsive styling, dan design tokens |
-| Build tooling | Vite | Development server dan bundling aset |
-| Database produksi | MySQL (direncanakan) | Penyimpanan layanan, barber, booking, jadwal, dan data operasional |
+| Web server and backend | Laravel 12 | Routing, server validation, business rules, admin authentication, data access |
+| Frontend | Vue 3 | UI components, view state, customer and admin interactions |
+| Page bridge | Inertia.js | Sends props from Laravel to Vue pages and handles navigation |
+| Styling | Tailwind CSS | Layout, responsive styling, and design tokens |
+| Build tooling | Vite | Development server and asset bundling |
+| Production database | MySQL (planned) | Storage for services, barbers, bookings, schedules, and operational data |
 
-Versi dependency dan konfigurasi aktual harus diperiksa dari `composer.json`, `package.json`, lockfile, serta konfigurasi repository. Jangan mengasumsikan versi Tailwind berdasarkan sintaks di dokumen.
+Dependency versions and actual configuration must be checked from `composer.json`, `package.json`, the lockfile, and the repository configuration. Do not assume the Tailwind version based on syntax found in documents.
 
-## 4. Arsitektur prototype
+## 4. Prototype architecture
 
-Pada fase prototype, alur customer berjalan di frontend dengan data hardcoded.
+During the prototype phase, the customer flow runs on the frontend with hardcoded data.
 
 ```text
-Browser Customer
+Customer Browser
        |
        v
 Laravel Route / Inertia
@@ -59,16 +59,16 @@ Vue Booking Pages
 Customer booking UI
 ```
 
-Batas prototype:
-- Tidak ada database atau migration.
-- Tidak ada penyimpanan booking sungguhan.
-- Tidak ada autentikasi atau otorisasi.
-- Tidak ada panel admin atau barber.
-- Tidak ada API booking produksi.
-- Kode booking dan hasil konfirmasi hanya data demonstrasi.
-- Interaksi lokal hanya digunakan untuk memperlihatkan alur dan state UI.
+Prototype boundaries:
+- No database or migrations.
+- No real booking storage.
+- No authentication or authorization.
+- No admin or barber panels.
+- No production booking API.
+- Booking codes and confirmation results are demonstration data only.
+- Local interactions are used only to demonstrate flow and UI state.
 
-Struktur frontend yang disarankan:
+Recommended frontend structure:
 
 ```text
 resources/js/
@@ -91,17 +91,17 @@ resources/js/
         └── Confirmation.vue
 ```
 
-Nama dan pembagian file merupakan struktur yang disarankan, bukan klaim bahwa seluruh file tersebut sudah ada. Periksa struktur repository sebelum membuat atau memindahkan file.
+The names and file split above are a recommended structure, not a claim that all of these files already exist. Check the repository structure before creating or moving files.
 
-State prototype:
-- Simpan pilihan layanan, barber, tanggal, jam, dan data customer pada state alur booking di sisi frontend.
-- Pertahankan pilihan ketika berpindah antarlayar.
-- Jangan menggunakan `localStorage` sebagai pengganti backend.
-- Ketika tanggal berubah dan barber pilihan menjadi tidak tersedia, tampilkan penjelasan dan minta customer memilih ulang. Jangan mengganti pilihan secara diam-diam.
+Prototype state:
+- Store service, barber, date, time, and customer data in the booking flow state on the frontend.
+- Preserve selections when moving between screens.
+- Do not use `localStorage` as a backend substitute.
+- When the date changes and the selected barber becomes unavailable, show an explanation and ask the customer to choose again. Do not silently replace the selection.
 
-## 5. Target arsitektur produksi
+## 5. Production target architecture
 
-Setelah prototype disetujui, aplikasi berkembang menjadi arsitektur Laravel monolith dengan Vue/Inertia sebagai UI.
+After the prototype is approved, the application evolves into a Laravel monolith with Vue/Inertia as the UI.
 
 ```text
 Customer Browser                 Admin Browser
@@ -111,106 +111,106 @@ Customer Browser                 Admin Browser
                        v
                  Laravel App
                        |
-        +--------------+---------------+
-        |              |               |
-        v              v               v
-   Web/Inertia     Validation &     Authentication
-     Routes        Authorization     (Admin)
-        |              |               |
-        +--------------+---------------+
+         +--------------+---------------+
+         |              |               |
+         v              v               v
+    Web/Inertia     Validation &     Authentication
+      Routes        Authorization     (Admin)
+         |              |               |
+         +--------------+---------------+
                        |
                        v
                  Application Logic
                        |
-        +--------------+---------------+
-        |              |               |
-        v              v               v
-   Booking Rules   Availability      Admin Operations
-                   Rules
-        |              |               |
-        +--------------+---------------+
+         +--------------+---------------+
+         |              |               |
+         v              v               v
+    Booking Rules   Availability      Admin Operations
+                    Rules
+         |              |               |
+         +--------------+---------------+
                        |
                        v
-                 Eloquent Models
+                  Eloquent Models
                        |
                        v
-                    MySQL
+                     MySQL
 ```
 
-Prinsip:
-- Laravel menjadi sumber kebenaran untuk harga, durasi, ketersediaan, status booking, dan otorisasi.
-- Vue bertanggung jawab atas presentasi dan interaksi, bukan keputusan keamanan atau validasi final.
-- Inertia menjadi penghubung request halaman antara Laravel dan Vue.
-- MySQL menyimpan data produksi.
-- Aturan bisnis penting tidak boleh hanya berada di browser.
+Principles:
+- Laravel is the source of truth for price, duration, availability, booking status, and authorization.
+- Vue is responsible for presentation and interaction, not security decisions or final validation.
+- Inertia connects page requests between Laravel and Vue.
+- MySQL stores production data.
+- Important business rules must not live only in the browser.
 
-## 6. Pembagian tanggung jawab aplikasi
+## 6. Application responsibility split
 
 ### 6.1 Customer UI
 
-Tanggung jawab:
-- Menampilkan layanan dan harga dari server.
-- Memilih layanan, barber, tanggal, dan jam.
-- Mengirim nama dan nomor WhatsApp.
-- Menampilkan ringkasan dan hasil booking.
-- Menampilkan error validasi dan slot yang sudah tidak tersedia.
+Responsibilities:
+- Display services and prices from the server.
+- Select service, barber, date, and time.
+- Submit name and WhatsApp number.
+- Display summary and booking result.
+- Display validation errors and slots that are no longer available.
 
-Customer tidak memerlukan akun pada keputusan produk saat ini.
+Customers do not need an account under the current product decision.
 
 ### 6.2 Admin UI
 
-Ruang lingkup target:
-- Login admin/owner.
-- Melihat jadwal dan daftar booking.
-- Mengelola layanan dan barber sesuai izin.
-- Mengubah status booking.
-- Mengelola exception ketersediaan barber.
-- Meninjau riwayat perubahan.
+Target scope:
+- Admin/owner login.
+- View schedule and booking list.
+- Manage services and barbers according to permissions.
+- Change booking status.
+- Manage barber availability exceptions.
+- Review change history.
 
-Panel admin baru dibangun pada fase 4 dan 5 di `ROADMAP.md`.
+The admin panel is built in phases 4 and 5 of `ROADMAP.md`.
 
 ### 6.3 Laravel backend
 
-Tanggung jawab:
-- Validasi seluruh input.
-- Memeriksa harga dan durasi berdasarkan data server.
-- Menghitung slot yang tersedia.
-- Memeriksa exception barber.
-- Mencegah double booking.
-- Menyimpan booking dan menghasilkan kode unik.
-- Memeriksa autentikasi dan otorisasi admin.
-- Mencatat perubahan operasional penting.
+Responsibilities:
+- Validate all input.
+- Check price and duration against server data.
+- Calculate available slots.
+- Check barber exceptions.
+- Prevent double booking.
+- Store bookings and generate a unique code.
+- Check admin authentication and authorization.
+- Record important operational changes.
 
 ### 6.4 Database
 
-MySQL direncanakan sebagai database produksi. Skema final harus ditetapkan pada fase 2 setelah keputusan produk dikonfirmasi.
+MySQL is planned as the production database. The final schema must be defined in phase 2 after product decisions are confirmed.
 
-## 7. Domain model konseptual
+## 7. Conceptual domain model
 
-Daftar berikut adalah rancangan awal untuk membantu diskusi dan perencanaan fase backend. Ini **bukan** skema migration final. Nama kolom, tipe data, relasi, constraint, dan kebijakan retensi harus ditinjau sebelum implementasi.
+The following list is an initial design to help discussion and backend planning. It is **not** a final migration schema. Column names, data types, relationships, constraints, and retention policies must be reviewed before implementation.
 
-| Entitas | Tanggung jawab | Atribut konseptual |
+| Entity | Responsibility | Conceptual attributes |
 |---|---|---|
-| `services` | Daftar layanan yang dapat dipesan | nama, deskripsi, harga, durasi, status aktif |
-| `barbers` | Data barber | nama, spesialisasi, foto, status operasional |
-| `business_hours` | Jam operasional toko | hari, jam buka, jam tutup |
-| `barber_unavailability` | Exception ketidakhadiran barber | barber, mulai, selesai, tipe, alasan, pembuat |
-| `bookings` | Data utama booking | kode, customer, layanan, barber, waktu mulai/selesai, harga snapshot, status |
-| `booking_status_histories` | Riwayat perubahan status booking | booking, status lama, status baru, aktor, waktu, catatan |
-| `audit_logs` | Jejak perubahan operasional penting | aktor, aksi, target, nilai lama/baru, alasan, waktu |
+| `services` | List of bookable services | name, description, price, duration, active status |
+| `barbers` | Barber data | name, specialty, photo, operational status |
+| `business_hours` | Store operating hours | day, open time, close time |
+| `barber_unavailability` | Barber absence exceptions | barber, start, end, type, reason, creator |
+| `bookings` | Core booking data | code, customer, service, barber, start/end time, price snapshot, status |
+| `booking_status_histories` | Booking status change history | booking, old status, new status, actor, time, note |
+| `audit_logs` | Trace of important operational changes | actor, action, target, old/new values, reason, time |
 
-Catatan:
-- Detail customer dapat disimpan pada booking atau dipisahkan ke entitas customer setelah kebutuhan riwayat berdasarkan nomor WhatsApp dipastikan.
-- Snapshot harga dan durasi pada booking diperlukan agar perubahan harga layanan di masa depan tidak mengubah catatan booking lama.
-- Jangan menambahkan tabel akun barber sebelum kebutuhan login barber disetujui.
-- Entitas pembayaran tidak diperlukan selama model pembayaran tetap bayar di tempat.
-- `booking_status_histories` dan `audit_logs` memiliki tujuan berbeda: riwayat status booking menjelaskan siklus booking, sedangkan audit log mencatat perubahan administratif penting.
+Notes:
+- Customer details may be stored on the booking or split into a customer entity once history-by-WhatsApp-number requirements are confirmed.
+- Price and duration snapshots on the booking are needed so future service price changes do not alter old booking records.
+- Do not add barber account tables before barber login requirements are approved.
+- Payment entities are not needed while the payment model remains pay on site.
+- `booking_status_histories` and `audit_logs` have different purposes: booking status history explains the booking lifecycle, while audit logs record important administrative changes.
 
-## 7.1 Skema fondasi Phase 2 yang sudah diimplementasikan
+## 7.1 Phase 2 foundation schema already implemented
 
-Tabel dan relasi berikut sudah dibuat pada Phase 2. Skema ini adalah fondasi data, bukan booking engine.
+The following tables and relationships have been created in Phase 2. This schema is a data foundation, not a booking engine.
 
-| Tabel | Kolom utama | Relasi |
+| Table | Main columns | Relationships |
 |---|---|---|
 | `services` | `name`, `description`, `price`, `duration`, `is_active` | has many `bookings` |
 | `barbers` | `name`, `specialty`, `photo_path`, `is_active` | has many `bookings`, has many `barber_unavailabilities` |
@@ -221,156 +221,156 @@ Tabel dan relasi berikut sudah dibuat pada Phase 2. Skema ini adalah fondasi dat
 | `booking_status_histories` | `booking_id`, `old_status`, `new_status`, `actor_id`, `actor_role`, `note` | belongs to `booking`, belongs to `users` (`actor`) |
 | `audit_logs` | `actor_id`, `actor_role`, `action`, `target`, `old_value`, `new_value`, `reason`, `ip`, `user_agent` | belongs to `users` (`actor`) |
 
-Aturan integritas data:
-- Harga dan durasi disnapshot pada `bookings.price` dan `bookings.duration`.
-- Ketersediaan barber memakai rentang waktu pada `barber_unavailabilities`, bukan boolean `is_available`.
-- `barbers` tidak memiliki kolom `is_available`.
-- Nomor WhatsApp dinormalisasi dan unik pada `customers.phone`.
-- Soft delete dipakai pada `barber_unavailabilities`.
-- Status booking disimpan sebagai string agar transisi final dapat disempurnakan saat Phase 5.
+Data integrity rules:
+- Price and duration are snapshotted on `bookings.price` and `bookings.duration`.
+- Barber availability uses time ranges on `barber_unavailabilities`, not a boolean `is_available`.
+- `barbers` has no `is_available` column.
+- WhatsApp numbers are normalized and unique on `customers.phone`.
+- Soft delete is used on `barber_unavailabilities`.
+- Booking status is stored as a string so final transitions can be refined in Phase 5.
 
-## 8. Aturan domain booking
+## 8. Booking domain rules
 
-### 8.1 Harga dan durasi
+### 8.1 Price and duration
 
-- Customer memilih `service_id`, bukan mengirim harga yang dipercaya backend.
-- Backend mengambil harga dan durasi dari data layanan.
-- Booking menyimpan snapshot harga dan durasi saat booking dibuat.
-- Durasi layanan menjadi input perhitungan waktu selesai dan konflik slot.
+- The customer selects `service_id`, not a price trusted by the backend.
+- The backend retrieves price and duration from service data.
+- The booking stores a snapshot of price and duration at creation time.
+- Service duration is an input for calculating end time and slot conflicts.
 
-### 8.2 Ketersediaan barber
+### 8.2 Barber availability
 
-- Barber tersedia secara default selama jam operasional, kecuali ada exception.
-- Gunakan exception dengan `start_at` dan `end_at`, bukan boolean `is_available` permanen.
-- Prototype hanya menggunakan `offDays` untuk demonstrasi UI.
-- Sistem produksi harus memeriksa exception dan booking yang sudah ada pada rentang waktu yang diminta.
-- Aturan buffer antarbooking belum ditetapkan dan harus dikonfirmasi sebelum implementasi.
+- Barbers are available by default during operating hours, unless an exception exists.
+- Use exceptions with `start_at` and `end_at`, not a permanent boolean `is_available`.
+- The prototype only uses `offDays` for UI demonstration.
+- The production system must check exceptions and existing bookings within the requested time range.
+- Buffer rules between bookings are not yet defined and must be confirmed before implementation.
 
-### 8.3 Pemilihan `Siapa saja`
+### 8.3 Selecting `Siapa saja`
 
-- Backend mencari slot paling awal dari barber yang tersedia.
-- Barber yang memiliki exception atau konflik booking tidak boleh ditawarkan untuk slot tersebut.
-- Respons harus mengembalikan barber dan waktu yang benar-benar dapat dipesan.
-- Aturan tie-break jika beberapa barber memiliki slot paling awal yang sama perlu ditetapkan saat implementasi.
+- The backend finds the earliest slot from available barbers.
+- Barbers with an exception or booking conflict must not be offered for that slot.
+- The response must return a barber and time that can actually be booked.
+- The tie-break rule when several barbers share the earliest slot must be defined during implementation.
 
-### 8.4 Pencegahan double booking
+### 8.4 Double-booking prevention
 
-- Validasi ketersediaan di server saat customer meminta slot.
-- Validasi ulang saat customer mengirim booking.
-- Gunakan transaksi database dan mekanisme locking/constraint yang sesuai untuk mencegah dua request mengambil slot yang sama.
-- Jangan mengandalkan status slot dari halaman yang mungkin sudah kedaluwarsa.
-- Jika slot sudah diambil, kembalikan error yang meminta customer memilih slot lain.
+- Validate availability on the server when the customer requests a slot.
+- Re-validate when the customer submits the booking.
+- Use a database transaction and an appropriate locking/constraint mechanism to prevent two requests from taking the same slot.
+- Do not rely on slot status from a page that may already be stale.
+- If the slot has been taken, return an error asking the customer to choose another slot.
 
-### 8.5 Status booking
+### 8.5 Booking status
 
-Status awal yang tercantum dalam kebutuhan operasional:
+Initial statuses listed in operational requirements:
 - `booked`
 - `done`
 - `canceled`
 - `no_show`
 
-Status tambahan yang diusulkan untuk perubahan dari pihak toko:
+Additional statuses proposed for shop-side changes:
 - `needs_reschedule`
 - `reassigned`
 - `canceled_by_shop`
 
-Status final dan transisi yang diizinkan harus diputuskan sebelum membangun panel operasional. Jangan membiarkan frontend mengubah status secara bebas.
+Final statuses and allowed transitions must be decided before building the operational panel. Do not let the frontend change status freely.
 
-## 9. Alur request produksi
+## 9. Production request flow
 
-### 9.1 Membuat booking
+### 9.1 Creating a booking
 
 ```text
 Customer
    |
    v
-Meminta layanan, barber, tanggal
+Requests service, barber, date
    |
    v
-Laravel mengambil data layanan dan jadwal
+Laravel fetches service and schedule data
    |
    v
-Availability rules menghitung slot
+Availability rules calculate slots
    |
    v
-Customer memilih slot dan mengisi data
+Customer selects slot and fills in data
    |
    v
 POST booking request
    |
    v
-Validasi server + cek konflik ulang
+Server validation + re-check conflict
    |
    v
 Database transaction
    |
-   +---- slot konflik ----> Kembalikan error, minta pilih slot lain
+   +---- slot conflict ----> Return error, ask to pick another slot
    |
    v
-Simpan booking + kode unik
+Store booking + unique code
    |
    v
-Kirim hasil booking ke halaman konfirmasi
+Send booking result to confirmation page
 ```
 
-### 9.2 Mengubah ketersediaan barber
+### 9.2 Changing barber availability
 
 ```text
 Admin/Owner
-    |
-    v
-Memilih barber dan rentang waktu
-    |
-    v
-Laravel memeriksa otorisasi dan alasan
-    |
-    v
-Tampilkan booking yang terdampak
-    |
-    v
-Admin menyelesaikan tindakan untuk setiap booking
-    |
-    v
-Simpan exception dan perubahan booking
-    |
-    v
-Catat audit log
-    |
-    v
-Tampilkan hasil dan sediakan undo sesuai aturan
+     |
+     v
+Selects barber and time range
+     |
+     v
+Laravel checks authorization and reason
+     |
+     v
+Shows affected bookings
+     |
+     v
+Admin completes action for each booking
+     |
+     v
+Store exception and booking changes
+     |
+     v
+Record audit log
+     |
+     v
+Show result and provide undo per rules
 ```
 
-Alur kedua merupakan target fase operasional, bukan fitur prototype.
+The second flow is a production-phase operational target, not a prototype feature.
 
-## 10. Keamanan dan privasi
+## 10. Security and privacy
 
-Persyaratan target produksi:
-- Semua validasi penting dilakukan di server.
-- Semua route dan aksi admin dilindungi autentikasi serta otorisasi server-side.
-- Tidak ada registrasi admin publik.
-- Password dikelola melalui mekanisme hashing Laravel.
-- CSRF protection dan validasi request mengikuti mekanisme Laravel.
-- Jangan mengekspos data customer yang tidak diperlukan ke halaman publik.
-- Batasi akses riwayat booking berdasarkan mekanisme verifikasi yang disetujui.
-- Jangan menaruh secret, kredensial, atau data pribadi nyata di repository.
-- Catat aksi admin penting tanpa memasukkan data sensitif yang tidak diperlukan ke log.
-- Terapkan HTTPS pada deployment.
+Production target requirements:
+- All important validation happens on the server.
+- All admin routes and actions are protected by server-side authentication and authorization.
+- No public admin registration.
+- Passwords are managed through Laravel's hashing mechanism.
+- CSRF protection and request validation follow Laravel mechanisms.
+- Do not expose unnecessary customer data on public pages.
+- Restrict booking history access based on an approved verification mechanism.
+- Do not place secrets, credentials, or real personal data in the repository.
+- Record important admin actions without including unnecessary sensitive data in logs.
+- Apply HTTPS in deployment.
 
-Detail masa simpan data customer, penghapusan data, dan mekanisme verifikasi riwayat belum ditetapkan. Konfirmasikan sebelum rilis produksi.
+Customer data retention, deletion, and history verification mechanisms are not yet defined. Confirm before production release.
 
-## 11. Integrasi eksternal
+## 11. External integrations
 
-| Integrasi | Keputusan saat ini | Catatan |
+| Integration | Current decision | Notes |
 |---|---|---|
-| Google Maps | Tautan keluar | Tidak memerlukan backend pada prototype |
-| Instagram | Tautan keluar | Tidak memerlukan backend pada prototype |
-| WhatsApp | Manual melalui `wa.me` pada fase berikutnya | Otomatisasi belum disetujui |
-| Pembayaran online | Tidak termasuk keputusan awal | Bayar di tempat menggunakan tunai atau QRIS |
-| Email / OTP | Tidak termasuk | Jangan menambahkan tanpa kebutuhan yang disetujui |
+| Google Maps | Outbound link | No backend required in prototype |
+| Instagram | Outbound link | No backend required in prototype |
+| WhatsApp | Manual via `wa.me` in later phase | Automation not approved |
+| Online payment | Not part of initial decision | Pay on site using cash or QRIS |
+| Email / OTP | Not included | Do not add without an approved need |
 
-## 12. Struktur kode target
+## 12. Target code structure
 
-Struktur berikut adalah arah pengorganisasian, bukan kewajiban untuk membuat semua folder sekarang. Ikuti konvensi Laravel dan repository yang ada.
+The following structure is a direction for organization, not a requirement to create every folder now. Follow Laravel and repository conventions.
 
 ```text
 app/
@@ -393,7 +393,7 @@ resources/js/
 │   ├── Booking/
 │   └── Admin/
 └── data/
-    └── mock.js   # hanya selama prototype; hapus saat tidak diperlukan
+    └── mock.js   # prototype only; remove when no longer needed
 
 database/
 ├── migrations/
@@ -404,28 +404,28 @@ routes/
 └── ...
 ```
 
-Jangan membuat lapisan service atau abstraksi hanya demi memenuhi diagram. Tambahkan kelas ketika tanggung jawab dan kompleksitas domain memang membutuhkannya.
+Do not create service layers or abstractions just to satisfy the diagram. Add classes when domain responsibility and complexity actually require them.
 
-## 13. Keputusan arsitektur yang belum final
+## 13. Unfinalized architecture decisions
 
-Hal berikut perlu diputuskan sebelum fase terkait:
-- Versi dan konfigurasi dependency aktual, terutama Tailwind CSS.
-- Skema final customer dan booking.
-- Aturan buffer antarbooking.
-- Batas pemesanan ke depan dan aturan pembatalan/perubahan.
-- Apakah barber memerlukan akun.
-- Detail role dan hak akses admin.
-- Verifikasi untuk melihat riwayat booking berdasarkan nomor WhatsApp.
-- Masa simpan dan penghapusan data customer.
-- Apakah otomatisasi WhatsApp diperlukan.
-- Apakah pembayaran online diperlukan.
+The following must be decided before the related phase:
+- Actual dependency versions and configuration, especially Tailwind CSS.
+- Final customer and booking schema.
+- Buffer rules between bookings.
+- Advance booking limits and cancellation/change rules.
+- Whether barbers need accounts.
+- Admin role and permission details.
+- Verification for viewing booking history by WhatsApp number.
+- Customer data retention and deletion.
+- Whether WhatsApp automation is needed.
+- Whether online payment is needed.
 
-## 14. Hubungan dengan dokumen lain
+## 14. Relationship with other documents
 
-- `AGENTS.md`: aturan yang harus diikuti AI Agent.
-- `PRD.md`: kebutuhan, keputusan produk, customer flow, dan ruang lingkup.
-- `DESIGN.md`: sistem visual dan perilaku komponen UI.
-- `ROADMAP.md`: urutan fase dan kriteria untuk berpindah fase.
-- `ARCHITECTURE.md` ini: batas teknis dan rancangan struktur sistem.
+- `AGENTS.md`: rules the AI Agent must follow.
+- `PRD.md`: requirements, product decisions, customer flow, and scope.
+- `DESIGN.md`: visual system and UI component behavior.
+- `ROADMAP.md`: phase order and criteria for moving between phases.
+- This `ARCHITECTURE.md`: technical boundaries and system structure design.
 
-Jika keputusan produk berubah, perbarui `PRD.md` terlebih dahulu. Setelah itu perbarui dokumen arsitektur dan dokumen lain yang terdampak.
+If product decisions change, update `PRD.md` first. Then update this architecture document and any other affected documents.
