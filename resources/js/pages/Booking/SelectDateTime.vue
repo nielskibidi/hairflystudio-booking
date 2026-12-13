@@ -90,11 +90,12 @@ function goBack() {
     <div class="min-h-screen bg-linen">
         <header class="bg-espresso px-5 py-4 text-paper">
             <div class="mx-auto flex max-w-content items-start justify-between gap-3">
-                <div>
-                    <h2 class="text-section-title">hairflystudio</h2>
-                    <p class="text-caption text-paper/80">Buka 07.00–22.00 (Jum 13.00–22.00, Sab 07.00–18.00)</p>
-                </div>
+                <h2 class="text-section-title">hairflystudio</h2>
                 <SocialLinks />
+            </div>
+            <div class="mx-auto mt-1 max-w-content text-caption text-paper/80">
+                <p>Senâ€“Kam &amp; Min: 07.00â€“22.00</p>
+                <p>Jumat: 13.00â€“22.00 â€“ Sabtu: 07.00â€“18.00</p>
             </div>
         </header>
 
