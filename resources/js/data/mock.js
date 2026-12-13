@@ -59,7 +59,14 @@ for (let i = 0; i < 7; i++) {
     }
 }
 
-export const businessHours = { open: '07.00', close: '22.00' };
+export const businessHours = {
+    open: '07.00',
+    close: '22.00',
+    exceptions: [
+        { day: 'Jumat', open: '13.00', close: '22.00' },
+        { day: 'Sabtu', open: '07.00', close: '18.00' },
+    ],
+};
 
 export function formatPhone(digits) {
     const groups = [];

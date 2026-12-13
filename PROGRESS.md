@@ -20,6 +20,7 @@ Fase 1 — Customer booking prototype (Selesai)
 ## Selesai
 
 - [x] Phase 1: Customer booking prototype (5 layar, 8 komponen reusable, mock data, composable) — commit `b3a0660`
+- [x] Final UI refinement Fase 1: font Google Sans Flex konsisten, jam operasional diperbarui, alignment halaman datetime, ikon sosial di header — commit (pending)
 - [x] docs: path huruf kecil di AGENTS.md (pages/, components/) — commit (lihat riwayat)
 - [x] docs: aturan commit wajib baru di AGENTS.md §9 — commit (lihat riwayat)
 - [x] fix: tanggal lokal, mock data dinamis, perilaku reset barber — commit (lihat riwayat)

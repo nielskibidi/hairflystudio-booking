@@ -39,6 +39,6 @@ const totalSteps = 4;
                 :class="i <= step ? 'bg-brass' : 'bg-sand'"
             />
         </div>
-        <h1 class="font-serif text-page-title text-espresso">{{ title }}</h1>
+        <h1 class="text-page-title text-espresso">{{ title }}</h1>
     </header>
 </template>

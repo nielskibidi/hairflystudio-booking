@@ -99,7 +99,7 @@ Data barber:
 - Gunakan empat barber placeholder dengan nama depan dan satu spesialisasi.
 - Gunakan placeholder foto sampai foto asli tersedia.
 - Data prototype menggunakan `offDays`, yaitu array tanggal berformat ISO `YYYY-MM-DD`.
-- Jam operasional contoh: 07.00–22.00.
+- Jam operasional contoh: Sen–Kam dan Min 07.00–22.00, Jum 13.00–22.00, Sab 07.00–18.00.
 - Sebagian slot dapat ditandai tidak tersedia untuk memperlihatkan state UI.
 
 Bentuk data mock dan contoh implementasinya ditetapkan di `AGENTS.md`.

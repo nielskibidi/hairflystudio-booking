@@ -12,8 +12,8 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Google Sans Flex Variable', 'ui-sans-serif', 'system-ui', ...defaultTheme.fontFamily.sans],
-                serif: ['Young Serif', 'Georgia', ...defaultTheme.fontFamily.serif],
+                sans: ['Google Sans Flex Variable', 'Google Sans', ...defaultTheme.fontFamily.sans],
+                serif: ['Google Sans Flex Variable', 'Google Sans', ...defaultTheme.fontFamily.sans],
             },
             colors: {
                 // shadcn base (existing components)

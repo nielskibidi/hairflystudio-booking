@@ -76,7 +76,7 @@ Layout satu kolom dan rata kiri.
 ```text
 ┌──────────────────────┐
 │ hairflystudio        │  header (espresso)
-│ Buka 07.00–22.00     │
+│ Buka 07.00–22.00 (Jum 13.00–22.00, Sab 07.00–18.00)     │
 │ [Maps] [Instagram]   │
 ├──────────────────────┤
 │ Langkah 1 dari 4     │  progress (brass)

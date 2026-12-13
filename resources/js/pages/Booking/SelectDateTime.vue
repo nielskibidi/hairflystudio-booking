@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import BottomActionBar from '@/components/Booking/BottomActionBar.vue';
 import DateSelector from '@/components/Booking/DateSelector.vue';
+import SocialLinks from '@/components/Booking/SocialLinks.vue';
 import StepHeader from '@/components/Booking/StepHeader.vue';
 import TimeSlot from '@/components/Booking/TimeSlot.vue';
 import { useBookingFlow } from '@/composables/useBookingFlow';
@@ -88,9 +89,12 @@ function goBack() {
 
     <div class="min-h-screen bg-linen">
         <header class="bg-espresso px-5 py-4 text-paper">
-            <div class="mx-auto max-w-content">
-                <h2 class="font-serif text-section-title">hairflystudio</h2>
-                <p class="text-caption text-paper/80">Buka 07.00â€“22.00</p>
+            <div class="mx-auto flex max-w-content items-start justify-between gap-3">
+                <div>
+                    <h2 class="text-section-title">hairflystudio</h2>
+                    <p class="text-caption text-paper/80">Buka 07.00–22.00 (Jum 13.00–22.00, Sab 07.00–18.00)</p>
+                </div>
+                <SocialLinks />
             </div>
         </header>
 

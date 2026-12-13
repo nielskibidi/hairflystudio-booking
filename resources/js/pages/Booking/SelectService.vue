@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import BottomActionBar from '@/components/Booking/BottomActionBar.vue';
 import ServiceOption from '@/components/Booking/ServiceOption.vue';
+import SocialLinks from '@/components/Booking/SocialLinks.vue';
 import StepHeader from '@/components/Booking/StepHeader.vue';
 import { useBookingFlow } from '@/composables/useBookingFlow';
 import { services } from '@/data/mock';
@@ -26,13 +27,12 @@ function handleSelect(service: Service) {
     <div class="min-h-screen bg-linen">
         <!-- Header -->
         <header class="bg-espresso px-5 py-4 text-paper">
-            <div class="mx-auto max-w-content">
-                <h2 class="font-serif text-section-title">hairflystudio</h2>
-                <p class="text-caption text-paper/80">Buka 07.00–22.00</p>
-                <div class="mt-2 flex gap-3">
-                    <a href="https://maps.google.com" target="_blank" rel="noopener" class="text-caption text-paper/90 underline">Maps</a>
-                    <a href="https://instagram.com" target="_blank" rel="noopener" class="text-caption text-paper/90 underline">Instagram</a>
+            <div class="mx-auto flex max-w-content items-start justify-between gap-3">
+                <div>
+                    <h2 class="text-section-title">hairflystudio</h2>
+                    <p class="text-caption text-paper/80">Buka 07.00�22.00 (Jum 13.00�22.00, Sab 07.00�18.00)</p>
                 </div>
+                <SocialLinks />
             </div>
         </header>
 
