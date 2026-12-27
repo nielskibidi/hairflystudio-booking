@@ -1,8 +1,8 @@
 <?php
 
+use App\Http\Controllers\BookingController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
-use App\Http\Controllers\BookingController;
 
 Route::get('/', function () {
     return Inertia::render('Booking/SelectService');

@@ -15,9 +15,7 @@ use Illuminate\Validation\ValidationException;
 
 class BookingController extends Controller
 {
-    public function __construct(private SlotAvailabilityService $slotService)
-    {
-    }
+    public function __construct(private SlotAvailabilityService $slotService) {}
 
     public function getSlots(Request $request)
     {
@@ -188,7 +186,7 @@ class BookingController extends Controller
     private function generateCode(): string
     {
         do {
-            $code = 'HF-' . random_int(1000, 9999);
+            $code = 'HF-'.random_int(1000, 9999);
         } while (Booking::where('code', $code)->exists());
 
         return $code;

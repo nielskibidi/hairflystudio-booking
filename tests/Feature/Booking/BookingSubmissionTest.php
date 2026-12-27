@@ -3,6 +3,8 @@
 namespace Tests\Feature\Booking;
 
 use App\Models\Barber;
+use App\Models\BarberUnavailability;
+use App\Models\Booking;
 use App\Models\BusinessHour;
 use App\Models\Service;
 use App\Services\SlotAvailabilityService;
@@ -44,6 +46,7 @@ class BookingSubmissionTest extends TestCase
         $monday = Carbon::parse('2026-12-14');
         // shift to the requested dow (0=Sun..6=Sat) within the same week
         $days = (int) $dow - (int) $monday->dayOfWeek;
+
         return $monday->copy()->addDays($days)->format('Y-m-d');
     }
 
@@ -82,7 +85,7 @@ class BookingSubmissionTest extends TestCase
         $this->assertSame($service->name, $flash['service']['name']);
         $this->assertSame($barber->name, $flash['barber']['name']);
 
-        $booking = \App\Models\Booking::query()->first();
+        $booking = Booking::query()->first();
         $this->assertNotNull($booking);
         $this->assertMatchesRegularExpression('/^HF-\d{4}$/', $booking->code);
         $this->assertSame($service->id, $booking->service_id);
@@ -115,7 +118,7 @@ class BookingSubmissionTest extends TestCase
 
         $response->assertRedirect(route('booking.confirmation', absolute: false));
 
-        $booking = \App\Models\Booking::query()->first();
+        $booking = Booking::query()->first();
         $this->assertNotNull($booking);
         $this->assertSame(60000, $booking->price);
         $this->assertSame(30, $booking->duration);
@@ -149,7 +152,7 @@ class BookingSubmissionTest extends TestCase
         ]);
 
         $response->assertSessionHasErrors(['time']);
-        $this->assertSame(1, \App\Models\Booking::count());
+        $this->assertSame(1, Booking::count());
     }
 
     public function test_store_rejects_time_outside_available_slots(): void
@@ -186,7 +189,7 @@ class BookingSubmissionTest extends TestCase
         $first = $allSlots[0];
 
         // block the first slot for this barber
-        \App\Models\BarberUnavailability::create([
+        BarberUnavailability::create([
             'barber_id' => $barber->id,
             'start_at' => $first['start_at'],
             'end_at' => $first['end_at'],
@@ -228,7 +231,7 @@ class BookingSubmissionTest extends TestCase
 
         $response->assertRedirect(route('booking.confirmation', absolute: false));
 
-        $booking = \App\Models\Booking::query()->first();
+        $booking = Booking::query()->first();
         $this->assertNotNull($booking);
         $this->assertNotNull($booking->barber_id);
         $this->assertEquals($barber->id, $booking->barber_id);
@@ -260,10 +263,10 @@ class BookingSubmissionTest extends TestCase
         $barber = $this->makeBarber('Bima');
         $date = $this->dateForDow(3);
 
-        \App\Models\BarberUnavailability::create([
+        BarberUnavailability::create([
             'barber_id' => $barber->id,
-            'start_at' => $date . ' 00:00:00',
-            'end_at' => $date . ' 23:59:59',
+            'start_at' => $date.' 00:00:00',
+            'end_at' => $date.' 23:59:59',
             'type' => 'off',
         ]);
 

@@ -73,8 +73,8 @@ class SlotAvailabilityTest extends TestCase
 
         BarberUnavailability::create([
             'barber_id' => $barber->id,
-            'start_at' => $date . ' 10:00:00',
-            'end_at' => $date . ' 11:00:00',
+            'start_at' => $date.' 10:00:00',
+            'end_at' => $date.' 11:00:00',
             'type' => 'off',
         ]);
 
@@ -103,8 +103,8 @@ class SlotAvailabilityTest extends TestCase
             'customer_id' => $customer->id,
             'service_id' => $service->id,
             'barber_id' => $barber->id,
-            'start_at' => $date . ' 10:00:00',
-            'end_at' => $date . ' 10:30:00',
+            'start_at' => $date.' 10:00:00',
+            'end_at' => $date.' 10:30:00',
             'price' => 60000,
             'duration' => 30,
             'status' => 'booked',
@@ -130,8 +130,8 @@ class SlotAvailabilityTest extends TestCase
         // Bima unavailable until 09:00
         BarberUnavailability::create([
             'barber_id' => $bima->id,
-            'start_at' => $date . ' 07:00:00',
-            'end_at' => $date . ' 09:00:00',
+            'start_at' => $date.' 07:00:00',
+            'end_at' => $date.' 09:00:00',
             'type' => 'off',
         ]);
 

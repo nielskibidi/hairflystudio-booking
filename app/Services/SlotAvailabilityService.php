@@ -41,8 +41,8 @@ class SlotAvailabilityService
             return [];
         }
 
-        $open = Carbon::parse($dateStr . ' ' . $businessHour->open_time);
-        $close = Carbon::parse($dateStr . ' ' . $businessHour->close_time);
+        $open = Carbon::parse($dateStr.' '.$businessHour->open_time);
+        $close = Carbon::parse($dateStr.' '.$businessHour->close_time);
 
         $duration = (int) $service->duration;
         if ($duration <= 0 || $open->gte($close)) {
@@ -82,8 +82,8 @@ class SlotAvailabilityService
             return [];
         }
 
-        $dayStart = Carbon::parse($dateStr . ' 00:00:00');
-        $dayEnd = Carbon::parse($dateStr . ' 23:59:59');
+        $dayStart = Carbon::parse($dateStr.' 00:00:00');
+        $dayEnd = Carbon::parse($dateStr.' 23:59:59');
 
         $unavailByBarber = [];
         $bookingsByBarber = [];
@@ -161,6 +161,7 @@ class SlotAvailabilityService
                 return false;
             }
         }
+
         return true;
     }
 
