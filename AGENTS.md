@@ -76,20 +76,25 @@ The following skills are installed in `.agents/skills/` and MUST be loaded befor
 Superpowers is the main development workflow for software work. Use the skill that matches the need and stage of the task:
 
 - `using-superpowers`: check and select the relevant skill before any response.
-- `brainstorming`: explore and design before non-trivial work; a design doc must be approved before implementation.
-- `writing-plans`: write a plan for a multi-step implementation.
-- `executing-plans` or `subagent-driven-development`: choose the execution approach that fits the plan.
-- `test-driven-development`: apply TDD when developing code behavior.
-- `systematic-debugging`: find the root cause before fixing a bug.
-- `requesting-code-review` and `receiving-code-review`: run and handle code review.
-- `verification-before-completion`: prove the result before claiming the task is done.
-- `finishing-a-development-branch`: finish branch work per the project Git rules.
+- `brainstorming`: use before non-trivial work that creates or changes behavior; a design doc must be approved before implementation.
+- `writing-plans`: use when a multi-step implementation needs a written plan.
+- `executing-plans` or `subagent-driven-development`: use to execute a written plan; choose the execution approach that fits the plan.
+- `test-driven-development`: use when developing code behavior.
+- `systematic-debugging`: use when finding the root cause of a bug or unexpected behavior.
+- `requesting-code-review` and `receiving-code-review`: use for the review stage of a task; `requesting-code-review` starts a review, `receiving-code-review` handles received feedback.
+- `verification-before-completion`: use before claiming a task is complete.
+- `finishing-a-development-branch`: use when branch work will be finished.
+- `using-git-worktrees`: use when workspace or branch isolation is needed; follow the project Git rules and approval requirements.
+- `dispatching-parallel-agents`: use for independent work that can be run in parallel.
+- `writing-skills`: use when creating or changing a skill.
 
-Do not run the whole skill set indiscriminately. Do not skip required approval, testing, debugging, or verification steps. Other Superpowers skills are used only when the task trigger matches (for example `using-git-worktrees` for workspace isolation, `dispatching-parallel-agents` for independent parallel problems).
+Do not run the whole skill set indiscriminately. Every Superpowers skill has its own trigger; do not force a skill for a task that does not match its trigger. Do not skip required approval, testing, debugging, or verification steps.
 
 #### Ponytail — Implementation Philosophy
 
-Ponytail is the code implementation philosophy. Apply these principles to coding work:
+Ponytail is the code implementation philosophy for coding work. It is a philosophy, not a workflow, and it does not replace Superpowers.
+
+Apply these principles to coding work:
 
 1. Check the existing implementation, components, utilities, dependencies, and patterns before creating something new.
 2. Prefer framework-native features and standard library.
@@ -105,6 +110,13 @@ Ponytail must not:
 - Sacrifice security, validation, error handling, accessibility, maintainability, or testing.
 
 Ponytail governs how code is implemented, not which features may be removed.
+
+Ponytail usage rules:
+- The agent must read and follow `.agents/skills/ponytail/SKILL.md` when working on a coding task.
+- Apply the main principles consistently.
+- Use additional Ponytail skills only when the task trigger and need match.
+- Do not run the whole Ponytail skill set simultaneously without a reason.
+- Ponytail must not bypass the Superpowers workflow or reduce project requirements.
 
 Ponytail default behavior: do not set the level `lite`, `full`, or `ultra` before verifying the definitions in `.agents/skills/ponytail/SKILL.md`. For now, maintain the installed default behavior with these guardrails:
 - Project requirements remain the reference.
@@ -179,17 +191,30 @@ Booking data lives in the database via Laravel models and seeders. The Phase 1 p
 
 ## 6. Barber availability rules
 
-- Barbers are considered available by default.
-- Do not add a boolean `isAvailable` property to barber data.
-- Use `offDays` as an array of ISO dates `YYYY-MM-DD` to demonstrate dates a barber is off.
-- `Siapa saja` is the default choice on the Select barber screen.
-- Barbers who are off are still displayed, but disabled, with the label `Tidak masuk hari ini`.
-- The `Siapa saja` option must not select an unavailable barber.
-- If all barbers are unavailable on that date, show an empty state with guidance to choose another date.
-- If the date changes and the selected barber becomes unavailable, do not silently switch the barber. Ask the customer to choose another barber or date and show an explanation.
-- Do not build an availability settings panel, audit log, undo, or notifications.
+Barbers are available by default.
+Do not add a boolean `isAvailable` property to barber data.
 
-The `offDays` model is used in the prototype phase. The production exception model based on time ranges and operational rules is described in `PRD.md`.
+Availability is computed on the backend from exceptions and existing bookings:
+- Absences are recorded as time-based exceptions with `start_at` and `end_at`, per `PRD.md` and `ARCHITECTURE.md`. Availability is answered by a query: is there an exception covering this barber at the requested date and time?
+- Barbers are available during operating hours unless an exception exists.
+- The backend must check exceptions and existing bookings within the requested time range.
+- Do not use a permanent boolean `is_available` or `offDays` as the availability calculation mechanism.
+
+UI rules for the customer screens:
+- `Siapa saja` is the default choice on the Select barber screen.
+- A barber with an active exception on the selected date is still displayed, but disabled, with the label `Tidak masuk hari ini`. Disabled barbers have no selection affordance (no brass border, check mark, or keyboard interaction).
+- The `Siapa saja` option must not select an unavailable barber.
+- If all barbers are unavailable on that date, show the empty state: `Belum ada barber yang buka di tanggal ini. Coba tanggal lain ya.`
+- If the date changes and the selected barber becomes unavailable, do not silently switch the barber. Show an explanation and ask the customer to choose another barber or date. The invalid barber selection must be reset after the message is shown.
+
+`offDays` is a prototype-only display model. The prototype only uses it to demonstrate disabled barbers and the exclusion of unavailable barbers from the `Siapa saja` choice; it must not be used as the main availability calculation mechanism in Phase 3 or later.
+
+Do not build an availability settings panel, audit log, undo, or notifications.
+
+Open questions (do not fill in assumptions without user confirmation):
+- Buffer rules between bookings are not yet defined (see `ARCHITECTURE.md`, section 8.2).
+- The tie-break rule when several barbers share the earliest slot for `Siapa saja` must be defined during implementation (see `ARCHITECTURE.md`, section 8.3).
+- The maximum exception duration (for example 14 days) and owner approval for exceptions are described in `PRD.md`, section 9.1, but their exact enforcement is not fixed in this document.
 
 ## 7. Language and UI copy
 
@@ -218,7 +243,7 @@ Mock data files have been removed. Services, barbers, and slots are loaded from 
 
 ## 9. Changes and Git
 
-Use Conventional Commits. Commit messages are written in English, short (max 72 characters), in imperative form, and without a trailing period.
+Use Conventional Commits. Commit messages use the format below.
 
 Format:
 ```text
@@ -252,15 +277,11 @@ Git rules:
 - Do not work on features directly in `main`.
 - Do not commit `.env`, `vendor/`, `node_modules/`, or `public/build/`.
 - Do not amend or force-push already pushed commits.
-- Make sure the application or relevant checks pass before committing. If work must be saved temporarily, use the `wip:` prefix and finish before continuing.
+- Make sure the application or relevant checks pass before a commit is recommended. If work must be saved temporarily, use the `wip:` prefix and finish before continuing.
+- Plan location for this project: `.kilo/plans/`. Do not create `docs/superpowers/plans/`. Do not change the `writing-plans` skill.
+- The agent does not run `git add`, `git commit`, or `git push` without explicit user instruction.
 
-Plan location for this project: `.kilo/plans/`. Do not create `docs/superpowers/plans/`. Do not change the `writing-plans` skill.
-
-Git workflow integration:
-- Superpowers workflow steps may include commit steps, but the project Git rules below still apply: the agent only recommends commit messages and does not run `git commit`, `git add`, or `git push` unless the user explicitly asks.
-- If a Superpowers step asks for a commit, follow the relevant development phases but do not commit before receiving explicit user instruction.
-
-### Mandatory commit rules (AI Agent)
+Agent commit recommendations:
 
 1. Setiap tugas yang mengubah file harus diakhiri dengan blok "Commit message" sebagai bagian terakhir dari jawaban. Tanpa blok ini, tugas dianggap tidak selesai.
 2. Satu tugas = SATU commit message saja. Meskipun tugas menghasilkan perubahan di banyak file atau mencakup beberapa aspek (misalnya kode + test + docs), agent harus memilih HANYA SATU commit message yang mewakili perubahan paling berpengaruh atau paling menonjol dari keseluruhan tugas tersebut.
@@ -268,8 +289,9 @@ Git workflow integration:
 4. Tugas yang hanya membaca atau menganalisis tidak memerlukan commit message.
 5. Commit message ditulis setelah build, lint, dan format checks pass. Jika ada yang gagal, laporkan dan perbaiki terlebih dahulu.
 6. Format: `type(scope): subject`, bahasa Inggris, imperative, maks. 72 karakter, tanpa titik di akhir.
-7. Agent hanya menulis rekomendasi commit message. Agent TIDAK menjalankan `git commit`, `git add`, `git push`, atau operasi git apa pun kecuali diminta secara eksplisit oleh user.
-8. Sebelum merekomendasikan commit message, agent WAJIB mengecek commit history terbaru (minimal 10 commit terakhir) untuk memastikan subject yang direkomendasikan belum pernah digunakan. Jika subject yang mirip sudah ada, agent harus membuat subject yang lebih spesifik yang membedakan perubahan saat ini dari commit sebelumnya. Contoh: jika `feat(booking): add slot availability service and controller` sudah ada, gunakan `feat(booking): implement slot calculation with barber exceptions and overlap prevention` atau subject lain yang unik dan deskriptif.
+7. Sebelum merekomendasikan commit message, agent WAJIB mengecek commit history terbaru (minimal 10 commit terakhir) untuk memastikan subject yang direkomendasikan belum pernah digunakan. Jika subject yang mirip sudah ada, agent harus membuat subject yang lebih spesifik yang membedakan perubahan saat ini dari commit sebelumnya. Contoh: jika `feat(booking): add slot availability service and controller` sudah ada, gunakan `feat(booking): implement slot calculation with barber exceptions and overlap prevention` atau subject lain yang unik dan deskriptif.
+
+If a Superpowers step asks for a commit, follow the relevant development phases but do not commit before receiving explicit user instruction.
 
 ## 10. Prohibitions
 
