@@ -26,8 +26,8 @@ Do not start the next phase until the active phase criteria are met and the prev
 |---|---|---|---|
 | 0 | Preparation and project inspection | Verified repository baseline and configuration | Done |
 | 1 | Customer booking prototype | Five customer flow screens with mock data | Done |
-| 2 | Backend and database foundation | Data schema and Laravel foundation | In progress |
-| 3 | Booking engine and real customer booking | Slot availability, validation, and booking storage | Planned |
+| 2 | Backend and database foundation | Data schema and Laravel foundation | Done |
+| 3 | Booking engine and real customer booking | Slot availability, validation, and booking storage | In progress |
 | 4 | Authentication and admin panel | Admin login and operational dashboard | Planned |
 | 5 | Booking operations and barber | Booking status, walk-in, barber exceptions, and affected booking handling | Planned |
 | 6 | Customer history and notifications | History search and booking communication | Planned |
@@ -93,8 +93,6 @@ Completion criteria:
 
 ### Phase 2 — Backend and database foundation
 
-<badge>Active phase</badge>
-
 **Goal:** prepare production data structure after the customer flow is approved.
 
 Work:
@@ -116,6 +114,8 @@ Completion criteria:
 **Gate to phase 3:** the data model is stable enough to support slot calculation and booking storage.
 
 ### Phase 3 — Booking engine and real customer booking
+
+<badge>Active phase</badge>
 
 **Goal:** turn the prototype into a booking flow that is actually stored and validated by the server.
 
@@ -245,6 +245,6 @@ Before working on a task:
 
 ## 7. Status notes
 
-- Active phase when this document was updated: **Phase 2 — Backend and database foundation (COMPLETE)**. All completion criteria met. Ready for Phase 3 gate review.
+- Active phase when this document was updated: **Phase 3 — Booking engine and real customer booking (in progress)**. Phase 2 is complete; Phase 3 work is in progress.
 - Phase 0 must be verified against the actual repository state before further implementation.
 - Later phases remain planned until the previous phase gate is met.

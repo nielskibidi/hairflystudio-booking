@@ -1,15 +1,30 @@
 <script setup lang="ts">
+import { fetchServices } from '@/api/booking';
 import BottomActionBar from '@/components/Booking/BottomActionBar.vue';
 import ServiceOption from '@/components/Booking/ServiceOption.vue';
 import SocialLinks from '@/components/Booking/SocialLinks.vue';
 import StepHeader from '@/components/Booking/StepHeader.vue';
 import { useBookingFlow } from '@/composables/useBookingFlow';
-import { services } from '@/data/mock';
 import type { Service } from '@/types/booking';
 import { Head, router } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 const { setService, selectedService } = useBookingFlow();
+
+const services = ref<Service[]>([]);
+const loading = ref(false);
+const error = ref<string | null>(null);
+
+onMounted(async () => {
+    loading.value = true;
+    try {
+        services.value = await fetchServices();
+    } catch (e: any) {
+        error.value = e?.message ?? 'Gagal memuat layanan.';
+    } finally {
+        loading.value = false;
+    }
+});
 
 const priceLabel = computed(() => {
     if (!selectedService.value) return 'Rp0';
@@ -40,7 +55,10 @@ function handleSelect(service: Service) {
         <main class="mx-auto max-w-content px-5 pb-32 pt-6">
             <StepHeader :step="1" title="Pilih layanan" :show-back="false" />
 
-            <div class="flex flex-col gap-3">
+            <p v-if="loading" class="text-body text-mutedText">Memuat layanan...</p>
+            <p v-else-if="error" class="text-body text-error">{{ error }}</p>
+            <p v-else-if="services.length === 0" class="text-body text-mutedText">Belum ada layanan yang tersedia.</p>
+            <div v-else class="flex flex-col gap-3">
                 <ServiceOption
                     v-for="service in services"
                     :key="service.id"

@@ -32,11 +32,14 @@ Phase 3 — Booking engine and real customer booking (In progress)
 - [x] BarberUnavailabilitySeeder dan BusinessHourSeeder dengan data development — commit (lihat history)
 - [x] MySQL validation: `migrate:fresh --seed` sukses (MySQL 8.4.3, 17 tabel; seeders: 6 services, 4 barbers, 7 business hours, 1 barber unavailability, 1 user test)
 - [x] Model relationships test (9 tests)
-- [x] Phase 3A: Slot availability service + booking controller + routes + 5 tests — commit `e776b2c`
+- [x] Phase 3A: Slot availability service + booking controller + routes + 5 tests — commit `98ba547`
+- [x] Phase 3B: Booking submission via POST /booking (BookingController@store, server-side revalidation, transaction/locking double-booking prevention, unique code `HF-####`) with 8 tests (BookingSubmissionTest)
+- [x] `GET /booking/barbers` returns offDays derived from BarberUnavailability
+- [x] Frontend wiring: SelectService, SelectBarber, SelectDateTime load services, barbers, and slots from backend endpoints; CustomerDetails submits via Inertia form; Confirmation reads the booking from the server flash; mock data files removed
 
 ## In progress
 
-- [ ] Phase 3A: Slot engine (SlotAvailabilityService, BookingController, slot routes)
+- [ ] Phase 3 completion: end-to-end booking flow verification (select service, barber, date, slot, submit, confirmation with server booking code)
 
 ## Not started
 
@@ -50,7 +53,7 @@ Phase 3 — Booking engine and real customer booking (In progress)
 | # | Issue | Related file | Severity | Status |
 |---|---|---|---|---|
 | 1 | Capitalization path mismatch in AGENTS.md | `AGENTS.md` §8 | High | Done (fixed) |
-| 2 | Mock slot data only 2 days | `resources/js/data/mock.js` | Medium | Done (made dynamic, 7 days) |
+| 2 | Mock slot data only 2 days | `resources/js/pages/Booking/SelectDateTime.vue` | Medium | Done (replaced by backend slot endpoint) |
 | 3 | `toISOString()` UTC for today's date | `SelectDateTime.vue` | Medium | Done (replaced with local date) |
 | 4 | Barber silently reset when date changed | `useBookingFlow.ts`, `SelectDateTime.vue` | High | Done (message shown before reset) |
 | 5 | Unavailable barber not marked on first SelectBarber visit | `SelectBarber.vue` | Low | Done (uses today's date by default) |
@@ -76,6 +79,5 @@ Phase 3 — Booking engine and real customer booking (In progress)
 
 ## Next steps
 
-- [ ] Dokumentasi review schema formal
-- [ ] Validasi migrate:fresh --seed di MySQL aktual
-- [ ] Test relasi model (FK cascade/restrict, soft delete)
+- [ ] Verify the full booking flow in a running app (services, barbers, slots, submission, confirmation)
+- [ ] Record owner feedback on the backend-backed flow

@@ -26,13 +26,17 @@ Route::prefix('booking')->group(function () {
     })->name('booking.details');
 
     Route::get('confirmation', function () {
-        return Inertia::render('Booking/Confirmation');
+        return Inertia::render('Booking/Confirmation', [
+            'booking' => session('booking'),
+        ]);
     })->name('booking.confirmation');
 
     Route::get('slots', [BookingController::class, 'getSlots'])->name('booking.slots');
     Route::get('services', [BookingController::class, 'getServices'])->name('booking.services');
     Route::get('barbers', [BookingController::class, 'getBarbers'])->name('booking.barbers');
 });
+
+Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
 
 Route::get('dashboard', function () {
     return Inertia::render('Dashboard');

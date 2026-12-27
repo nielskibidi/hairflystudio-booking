@@ -1,10 +1,9 @@
-import { barbers, services, timeSlots } from '@/data/mock';
 import type { Barber, BookingSelection, CustomerDetails, Service } from '@/types/booking';
 import { computed, reactive } from 'vue';
 
 const state = reactive<BookingSelection>({
-    service: services[0] ?? null,
-    barber: barbers.find((b) => b.isAnyone) ?? null,
+    service: null,
+    barber: null,
     date: null,
     time: null,
     customer: {
@@ -41,50 +40,14 @@ export function useBookingFlow() {
     }
 
     function reset() {
-        state.service = services[0] ?? null;
-        state.barber = barbers.find((b) => b.isAnyone) ?? null;
+        state.service = null;
+        state.barber = null;
         state.date = null;
         state.time = null;
         state.customer = {
             name: '',
             phone: '',
-            style: null,
-            note: '',
         };
-    }
-
-    function isBarberAvailableOn(barber: Barber, date: string): boolean {
-        if (barber.isAnyone) return true;
-        return !barber.offDays.includes(date);
-    }
-
-    function getAvailableSlots(date: string, barberId: string | null): typeof timeSlots {
-        if (!date) return [];
-        if (barberId && barberId !== 'any') {
-            return timeSlots.filter((s) => s.barberId === barberId && s.date === date);
-        }
-        // Siapa saja: combine all available barbers
-        const availableBarberIds = barbers.filter((b) => !b.isAnyone && isBarberAvailableOn(b, date)).map((b) => b.id);
-        const slots = timeSlots.filter((s) => s.date === date && availableBarberIds.includes(s.barberId));
-        // Deduplicate by time, keeping available ones
-        const byTime = new Map<string, { time: string; available: boolean }>();
-        for (const s of slots) {
-            const existing = byTime.get(s.time);
-            if (!existing || (s.available && !existing.available)) {
-                byTime.set(s.time, { time: s.time, available: s.available });
-            }
-        }
-        return Array.from(byTime.values()).map((v) => ({
-            barberId: 'any',
-            date,
-            time: v.time,
-            available: v.available,
-        }));
-    }
-
-    function allBarbersUnavailable(date: string): boolean {
-        const realBarbers = barbers.filter((b) => !b.isAnyone);
-        return realBarbers.length > 0 && realBarbers.every((b) => !isBarberAvailableOn(b, date));
     }
 
     return {
@@ -100,8 +63,5 @@ export function useBookingFlow() {
         setTime,
         setCustomer,
         reset,
-        isBarberAvailableOn,
-        getAvailableSlots,
-        allBarbersUnavailable,
     };
 }

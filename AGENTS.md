@@ -12,15 +12,15 @@ hairflystudio Booking is a mobile-first booking website for a single barbershop,
 
 ## 2. Current development phase
 
-**Active phase: Phase 2 — Backend and database foundation (in progress).**
+**Active phase: Phase 3 — Booking engine and real customer booking (in progress).**
 
-The customer booking prototype (Phase 1) is complete. Phase 2 builds the data schema and Laravel foundation without a booking engine, admin panel, or Phase 3+ features.
+The customer booking prototype (Phase 1) is complete. Phase 2 built the data schema and Laravel foundation. Phase 3 adds the booking engine, real booking storage, and backend-backed customer data.
 
 Follow the status and task order in `ROADMAP.md`. Do not start the next phase just because the work looks easy.
 
 During the prototype phase:
 - Build the five customer flow screens per `PRD.md`.
-- Use hardcoded mock data from `resources/js/data/mock.js`.
+- The Phase 1 prototype used hardcoded mock data; the mock data files have been removed and the booking screens now load data from the backend endpoints.
 - Focus on presentation, flow, and the local interaction validation needed for demonstration.
 - Do not add a database, migrations, authentication, a real booking backend, an admin panel, or a barber panel.
 - Do not add online payments, OTP, or WhatsApp automation.
@@ -97,7 +97,7 @@ Do not change the major version of a framework or add libraries without a clear 
 
 **Tailwind compatibility note:** the initial document mentions the `@theme` directive, which is a Tailwind CSS v4 pattern, while the repository configuration that was previously inspected indicates Tailwind CSS v3. Do not assume the version. Verify the dependency and actual configuration first. Use a token configuration method appropriate to the version actually installed; do not perform a major upgrade just to follow documentation examples.
 
-Prototype data lives in `resources/js/data/mock.js`. The MySQL database is introduced in the backend phase per `ROADMAP.md`.
+Booking data lives in the database via Laravel models and seeders. The Phase 1 prototype used `resources/js/data/mock.js` before it was removed.
 
 ## 5. Mobile-first rules
 
@@ -138,7 +138,7 @@ The `offDays` model is for the prototype only. The production exception model ba
 - Use Vue `<script setup>` and the Composition API.
 - One page component per screen in `resources/js/pages/Booking/`.
 - Reusable components such as service option, barber card, time slot, and step header are placed in `resources/js/components/`.
-- Store mock data in `resources/js/data/mock.js`.
+- Load booking data from the backend endpoints instead of mock files.
 - Follow the structure, aliases, and import patterns already used by the repository.
 - Avoid duplicating data and logic across screens.
 - Do not create fake APIs or backends based on `localStorage`.
@@ -147,37 +147,7 @@ The `offDays` model is for the prototype only. The production exception model ba
 
 ### Mock data shape
 
-`resources/js/data/mock.js` provides three stable arrays:
-
-```js
-export const services = [
-  { id: 'regular', name: 'Regular', description: 'Potong, cuci, hair tonic, styling', price: 60000, duration: 30 },
-  { id: 'exec', name: 'Executive', description: 'Potong, cuci, hair tonic, styling, shaving, scrub, handuk H/C', price: 110000, duration: 60 },
-  { id: 'execmsk', name: 'Executive Masker', description: 'Potong, cuci, hair tonic, styling, shaving, scrub, handuk H/C, masker', price: 150000, duration: 75 },
-  { id: 'shavehead', name: 'Shaving Head', description: 'Foam, shaving, handuk H/C', price: 100000, duration: 30 },
-  { id: 'shave', name: 'Shaving', description: 'Foam, shaving, handuk H/C, scrub', price: 60000, duration: 20 },
-  { id: 'full', name: 'Full service', description: 'Potong, cuci, hair tonic, styling, shaving, scrub, handuk H/C, masker, masker rambut', price: 170000, duration: 90 },
-]
-
-export const barbers = [
-  { id: 'any', name: 'Siapa saja', specialty: null, isAnyone: true, offDays: [] },
-  { id: 'bima', name: 'Bima', specialty: 'Fade', isAnyone: false, offDays: ['2026-12-11'] },
-  { id: 'yoga', name: 'Yoga', specialty: 'Classic', isAnyone: false, offDays: [] },
-  { id: 'rian', name: 'Rian', specialty: 'Kids', isAnyone: false, offDays: [] },
-  { id: 'doni', name: 'Doni', specialty: 'Undercut', isAnyone: false, offDays: [] },
-]
-
-export const timeSlots = [
-  // Example: { barberId: 'bima', date: '2026-12-12', time: '14.30', available: false }
-]
-```
-
-Data rules:
-- `price` is a number, not a formatted string.
-- `duration` in minutes.
-- `description` is short and in Indonesian.
-- `badge` is optional. Only the Regular service has the badge `Rekomendasi`.
-- Do not change the data shape without checking all components that use it.
+Mock data files have been removed. Services, barbers, and slots are loaded from the backend endpoints, and bookings are submitted to `POST /booking`.
 
 ## 9. Changes and Git
 
@@ -244,7 +214,7 @@ Git rules:
 
 The prototype is considered complete when:
 - The five customer flow screens in `PRD.md` can be reached in the correct order.
-- The flow can be demonstrated using mock data.
+- The flow can be demonstrated using backend data.
 - Service, barber, date, and time selections are reflected correctly in the summary.
 - Available, selected, and unavailable states are displayed clearly.
 - No backend features or panels exist outside prototype scope.
@@ -264,15 +234,15 @@ hairflystudio Booking is a mobile-first booking website for a single barbershop,
 
 ## 2. Current development phase
 
-**Active phase: Phase 2 — Backend and database foundation (in progress).**
+**Active phase: Phase 3 — Booking engine and real customer booking (in progress).**
 
-The customer booking prototype (Phase 1) is complete. Phase 2 builds the data schema and Laravel foundation without a booking engine, admin panel, or Phase 3+ features.
+The customer booking prototype (Phase 1) is complete. Phase 2 built the data schema and Laravel foundation. Phase 3 adds the booking engine, real booking storage, and backend-backed customer data.
 
 Follow the status and task order in `ROADMAP.md`. Do not start the next phase just because the work looks easy.
 
 During the prototype phase:
 - Build the five customer flow screens per `PRD.md`.
-- Use hardcoded mock data from `resources/js/data/mock.js`.
+- The Phase 1 prototype used hardcoded mock data; the mock data files have been removed and the booking screens now load data from the backend endpoints.
 - Focus on presentation, flow, and the local interaction validation needed for demonstration.
 - Do not add a database, migrations, authentication, a real booking backend, an admin panel, or a barber panel.
 - Do not add online payments, OTP, or WhatsApp automation.
@@ -349,7 +319,7 @@ Do not change the major version of a framework or add libraries without a clear 
 
 **Tailwind compatibility note:** the initial document mentions the `@theme` directive, which is a Tailwind CSS v4 pattern, while the repository configuration that was previously inspected indicates Tailwind CSS v3. Do not assume the version. Verify the dependency and actual configuration first. Use a token configuration method appropriate to the version actually installed; do not perform a major upgrade just to follow documentation examples.
 
-Prototype data lives in `resources/js/data/mock.js`. The MySQL database is introduced in the backend phase per `ROADMAP.md`.
+Booking data lives in the database via Laravel models and seeders. The Phase 1 prototype used `resources/js/data/mock.js` before it was removed.
 
 ## 5. Mobile-first rules
 
@@ -390,7 +360,7 @@ The `offDays` model is for the prototype only. The production exception model ba
 - Use Vue `<script setup>` and the Composition API.
 - One page component per screen in `resources/js/pages/Booking/`.
 - Reusable components such as service option, barber card, time slot, and step header are placed in `resources/js/components/`.
-- Store mock data in `resources/js/data/mock.js`.
+- Load booking data from the backend endpoints instead of mock files.
 - Follow the structure, aliases, and import patterns already used by the repository.
 - Avoid duplicating data and logic across screens.
 - Do not create fake APIs or backends based on `localStorage`.
@@ -399,37 +369,7 @@ The `offDays` model is for the prototype only. The production exception model ba
 
 ### Mock data shape
 
-`resources/js/data/mock.js` provides three stable arrays:
-
-```js
-export const services = [
-  { id: 'regular', name: 'Regular', description: 'Potong, cuci, hair tonic, styling', price: 60000, duration: 30 },
-  { id: 'exec', name: 'Executive', description: 'Potong, cuci, hair tonic, styling, shaving, scrub, handuk H/C', price: 110000, duration: 60 },
-  { id: 'execmsk', name: 'Executive Masker', description: 'Potong, cuci, hair tonic, styling, shaving, scrub, handuk H/C, masker', price: 150000, duration: 75 },
-  { id: 'shavehead', name: 'Shaving Head', description: 'Foam, shaving, handuk H/C', price: 100000, duration: 30 },
-  { id: 'shave', name: 'Shaving', description: 'Foam, shaving, handuk H/C, scrub', price: 60000, duration: 20 },
-  { id: 'full', name: 'Full service', description: 'Potong, cuci, hair tonic, styling, shaving, scrub, handuk H/C, masker, masker rambut', price: 170000, duration: 90 },
-]
-
-export const barbers = [
-  { id: 'any', name: 'Siapa saja', specialty: null, isAnyone: true, offDays: [] },
-  { id: 'bima', name: 'Bima', specialty: 'Fade', isAnyone: false, offDays: ['2026-12-11'] },
-  { id: 'yoga', name: 'Yoga', specialty: 'Classic', isAnyone: false, offDays: [] },
-  { id: 'rian', name: 'Rian', specialty: 'Kids', isAnyone: false, offDays: [] },
-  { id: 'doni', name: 'Doni', specialty: 'Undercut', isAnyone: false, offDays: [] },
-]
-
-export const timeSlots = [
-  // Example: { barberId: 'bima', date: '2026-12-12', time: '14.30', available: false }
-]
-```
-
-Data rules:
-- `price` is a number, not a formatted string.
-- `duration` in minutes.
-- `description` is short and in Indonesian.
-- `badge` is optional. Only the Regular service has the badge `Rekomendasi`.
-- Do not change the data shape without checking all components that use it.
+Mock data files have been removed. Services, barbers, and slots are loaded from the backend endpoints, and bookings are submitted to `POST /booking`.
 
 ## 9. Changes and Git
 
@@ -496,7 +436,7 @@ Git rules:
 
 The prototype is considered complete when:
 - The five customer flow screens in `PRD.md` can be reached in the correct order.
-- The flow can be demonstrated using mock data.
+- The flow can be demonstrated using backend data.
 - Service, barber, date, and time selections are reflected correctly in the summary.
 - Available, selected, and unavailable states are displayed clearly.
 - No backend features or panels exist outside prototype scope.

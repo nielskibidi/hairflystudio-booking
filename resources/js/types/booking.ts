@@ -1,5 +1,5 @@
 export interface Service {
-    id: string;
+    id: number;
     name: string;
     description: string;
     price: number;
@@ -8,23 +8,25 @@ export interface Service {
 }
 
 export interface Barber {
-    id: string;
+    id: string | number;
     name: string;
     specialty: string | null;
     isAnyone: boolean;
     offDays: string[];
 }
 
-export interface TimeSlot {
-    barberId: string;
-    date: string;
-    time: string;
-    available: boolean;
-}
-
 export interface CustomerDetails {
     name: string;
     phone: string;
+}
+
+export interface Slot {
+    time: string;
+    start_at: string;
+    end_at: string;
+    barber_id: number;
+    barber_name: string;
+    available: boolean;
 }
 
 export interface BookingSelection {
@@ -35,12 +37,22 @@ export interface BookingSelection {
     customer: CustomerDetails;
 }
 
-export interface BookingResult {
+export interface BookingSummary {
     code: string;
-    service: Service;
-    barber: Barber;
+    service: {
+        name: string;
+        price: number;
+        duration: number;
+    };
+    barber: {
+        name: string;
+    };
     date: string;
     time: string;
-    customer: CustomerDetails;
-    total: number;
+    price: number;
+    duration: number;
+    customer: {
+        name: string;
+        phone: string;
+    };
 }

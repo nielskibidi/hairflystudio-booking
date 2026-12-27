@@ -4,16 +4,25 @@ import InputField from '@/components/Booking/InputField.vue';
 import SocialLinks from '@/components/Booking/SocialLinks.vue';
 import StepHeader from '@/components/Booking/StepHeader.vue';
 import { useBookingFlow } from '@/composables/useBookingFlow';
-import { formatPhone } from '@/data/mock';
-import { Head, router } from '@inertiajs/vue3';
+import { formatPhone } from '@/utils/format';
+import { Head, router, useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 
 const flow = useBookingFlow();
-const { selectedService, selectedBarber, selectedDate, selectedTime, customer, setCustomer } = flow;
+const { selectedService, selectedBarber, selectedDate, selectedTime } = flow;
 
-const name = ref(customer.value.name);
-const phoneDigits = ref(customer.value.phone);
+const name = ref('');
+const phoneDigits = ref('');
 const phoneBlurred = ref(false);
+
+const form = useForm({
+    date: (selectedDate.value ?? '') as string,
+    service_id: (selectedService.value?.id ?? 0) as number,
+    barber_id: selectedBarber.value && !selectedBarber.value.isAnyone ? (selectedBarber.value.id as number) : null,
+    time: (selectedTime.value ?? '') as string,
+    name: '',
+    phone: '',
+});
 
 function normalizeDigits(raw: string): string {
     let digits = raw.replace(/\D/g, '');
@@ -56,6 +65,9 @@ const phoneError = computed(() => {
 
 const errors = ref<{ name?: string }>({});
 
+const hasServerErrors = computed(() => Object.keys(form.errors).length > 0);
+const serverErrorMessage = computed(() => Object.values(form.errors).join(' '));
+
 const canConfirm = computed(() => {
     return !!name.value.trim() && !!phoneDigits.value && !phoneError.value;
 });
@@ -91,8 +103,11 @@ function goBack() {
 
 function handleConfirm() {
     if (!validate()) return;
-    setCustomer({ name: name.value.trim(), phone: phoneDigits.value });
-    router.visit('/booking/confirmation');
+    form.fill({
+        name: name.value.trim(),
+        phone: phoneDigits.value,
+    });
+    form.post(route('booking.store'));
 }
 </script>
 
@@ -107,12 +122,16 @@ function handleConfirm() {
             </div>
             <div class="mx-auto mt-1 max-w-content text-caption text-paper/80">
                 <p>Sen–Kam &amp; Min: 07.00–22.00</p>
-                <p>Jumat: 13.00–22.00 – Sabtu: 07.00–18.00</p>
+                <p>Jumat: 13.00–22.00 · Sabtu: 07.00–18.00</p>
             </div>
         </header>
 
         <main class="mx-auto max-w-content px-5 pb-32 pt-6">
             <StepHeader :step="4" title="Isi data diri" :show-back="true" @back="goBack" />
+
+            <p v-if="hasServerErrors" class="mt-4 rounded-card border border-error/30 bg-error/5 px-4 py-3 text-caption text-error">
+                {{ serverErrorMessage }}
+            </p>
 
             <div class="flex flex-col gap-4">
                 <InputField label="Nama" v-model="name" placeholder="Nama kamu" required :error="errors.name" />

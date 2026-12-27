@@ -1,26 +1,17 @@
 <script setup lang="ts">
+import { fetchSlots } from '@/api/booking';
 import BottomActionBar from '@/components/Booking/BottomActionBar.vue';
 import DateSelector from '@/components/Booking/DateSelector.vue';
 import SocialLinks from '@/components/Booking/SocialLinks.vue';
 import StepHeader from '@/components/Booking/StepHeader.vue';
 import TimeSlot from '@/components/Booking/TimeSlot.vue';
 import { useBookingFlow } from '@/composables/useBookingFlow';
+import type { Barber, Slot } from '@/types/booking';
 import { Head, router } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 
 const flow = useBookingFlow();
-const {
-    selectedService,
-    selectedBarber,
-    selectedDate,
-    selectedTime,
-    setBarber,
-    setDate,
-    setTime,
-    getAvailableSlots,
-    isBarberAvailableOn,
-    allBarbersUnavailable,
-} = flow;
+const { selectedService, selectedBarber, selectedDate, selectedTime, setBarber, setDate, setTime } = flow;
 
 function localDateISO(offset = 0) {
     const d = new Date();
@@ -43,13 +34,35 @@ const dates = Array.from({ length: 7 }, (_, i) => {
 
 const unavailableMessage = ref<string | null>(null);
 
-const slots = computed(() => {
-    if (!selectedDate.value) return [];
-    const barberId = selectedBarber.value?.id ?? null;
-    return getAvailableSlots(selectedDate.value, barberId);
-});
+const slots = ref<Slot[]>([]);
+const slotsLoading = ref(false);
+const slotsError = ref<string | null>(null);
 
-// Watch must be registered before default date is set
+async function loadSlots() {
+    if (!selectedDate.value || !selectedService.value) {
+        slots.value = [];
+        return;
+    }
+    slotsLoading.value = true;
+    slotsError.value = null;
+    try {
+        const barberId = selectedBarber.value && !selectedBarber.value.isAnyone ? (selectedBarber.value.id as number) : null;
+        slots.value = await fetchSlots(selectedDate.value, selectedService.value.id, barberId);
+    } catch (e: any) {
+        slots.value = [];
+        slotsError.value = e?.message ?? 'Gagal memuat jam.';
+    } finally {
+        slotsLoading.value = false;
+    }
+}
+
+watch([selectedDate, selectedService, selectedBarber], loadSlots, { immediate: true });
+
+function isBarberAvailableOn(barber: Barber, date: string): boolean {
+    if (barber.isAnyone) return true;
+    return !barber.offDays.includes(date);
+}
+
 watch(
     selectedDate,
     (newDate) => {
@@ -61,9 +74,6 @@ watch(
                 setBarber(null);
                 setTime('');
             }
-        }
-        if (allBarbersUnavailable(newDate)) {
-            unavailableMessage.value = 'Belum ada barber yang buka di tanggal ini. Coba tanggal lain ya.';
         }
     },
     { immediate: true },
@@ -108,10 +118,11 @@ function goBack() {
                 {{ unavailableMessage }}
             </p>
 
-            <div v-if="allBarbersUnavailable(selectedDate ?? '')" class="mt-6 rounded-card border border-sand bg-paper p-6 text-center">
-                <p class="text-body text-espresso">Belum ada barber yang buka di tanggal ini. Coba tanggal lain ya.</p>
-            </div>
-
+            <p v-if="slotsLoading" class="mt-6 text-body text-mutedText">Memuat jam...</p>
+            <p v-else-if="slotsError" class="mt-6 text-body text-error">{{ slotsError }}</p>
+            <p v-else-if="slots.length === 0" class="mt-6 rounded-card border border-sand bg-paper p-6 text-center text-body text-espresso">
+                Belum ada jam yang tersedia. Coba tanggal lain ya.
+            </p>
             <div v-else class="mt-6 grid grid-cols-3 gap-2">
                 <TimeSlot
                     v-for="slot in slots"
